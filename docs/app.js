@@ -980,7 +980,7 @@ function renderEntry(entry, category) {
       continue;
     }
     const showPetLinks = entry.id === "pets";
-    const content = renderTable(table, table.related || entry.related, showPetLinks ? petLinks : petMapLinks, category === "shops");
+    const content = renderTable(table, table.related || entry.related, showPetLinks ? petLinks : petMapLinks, category === "shops" || table.showItemIcons === true);
     if (table.collapsed) {
       article.append(element("details", {class:"table-disclosure"}, element("summary", {}, table.title), content));
       continue;
