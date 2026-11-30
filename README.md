@@ -348,6 +348,13 @@ with restart and unlock/ownership-limit notes. Boat travel uses one trip per ste
 return journeys are separate and general movement between steps is not modeled.
 The shared Activity Queue preserves these same labels and restrictions.
 
+Activity Planner defaults to **Training activities**, meaning XP in the selected
+skill (or combat). **Other activities** contains utility tasks, trades, travel and
+cross-skill XP actions; **All activities** shows the full catalog. Piety training
+therefore shows its three bone-burying activities, with the 63 non-training
+entries still available separately. Editing a saved non-training step selects
+the matching view without changing the saved plan.
+
 Working drafts and up to 30 named plans stay in local storage. Shared plans use
 validated, versioned data in a URL fragment, including starting XP, base gear and
 inventory counts; the lookup username is not copied. Players enter all steps

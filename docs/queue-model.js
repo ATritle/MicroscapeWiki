@@ -8,6 +8,9 @@ for(let n=1;n<99;n++){points+=Math.floor(n+300*2**(n/7));thresholds[n+1]=Math.fl
 export const queueXpThreshold=n=>thresholds[n];
 export function queueLevel(xp){let n=1;while(n<99&&thresholds[n+1]<=xp)n++;return n;}
 const amount=(n,max=1e12)=>Number.isFinite(n)&&n>=0&&n<=max;
+// Training means XP in the activity's listed skill. Cross-skill actions such
+// as Dark Ritual belong with other activities in that skill's picker.
+export const isTrainingActivity=a=>Boolean(a.mob)||Number.isFinite(a.exp)&&a.exp>0;
 export function activityXpText(a,catalog){
   if(a.mob)return 'Combat XP estimate';
   const skill=id=>catalog.skills.find(s=>s.id===id)?.name||id;
