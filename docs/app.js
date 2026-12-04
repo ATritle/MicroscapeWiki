@@ -913,6 +913,32 @@ function renderTutorialScreenshot(source, screenshot, references) {
   );
 }
 
+function renderItemAbilityDetails(entry, effects, limits) {
+  const section = element("section", {class:"item-ability-details"},
+    element("h2", {}, "Ability effects and limit-break costs"),
+    ...(effects.description ? [element("p", {}, effects.description)] : []),
+    ...(limits.description ? [element("p", {}, limits.description)] : [])
+  );
+  for (const row of effects.rows) {
+    const name = row[0];
+    const target = effects.links?.find(([label]) => label === name)?.[1];
+    const details = element("section", {class:"item-ability"},
+      element("h3", {}, target ? entryLink(target, name) : name),
+      element("p", {}, row[1])
+    );
+    const facts = effects.columns.slice(2).map((label, index) =>
+      element("div", {}, element("dt", {}, label), element("dd", {}, row[index + 2])));
+    if (facts.length) details.append(element("dl", {class:"facts"}, ...facts));
+    const rows = limits.rows.filter(row => row[0] === name).map(row => row.slice(1));
+    if (rows.length) details.append(renderTable({
+      title:name + " limit-break costs", columns:limits.columns.slice(1), rows
+    }));
+    else details.append(element("p", {}, "No item copies are required for limit breaks for this ability."));
+    section.append(details);
+  }
+  return section;
+}
+
 function renderEntry(entry, category) {
   const article = element("article", {class:"article"},
     crumbs(category, entry.title)
@@ -974,7 +1000,14 @@ function renderEntry(entry, category) {
       ...(screenshotSource ? [renderTutorialScreenshot(screenshotSource, screenshot, inlineReferences)] : [])
     ));
   }
+  const abilityEffects = category === "items" && entry.tables?.find(table => table.title === "Ability effects");
+  const abilityLimits = abilityEffects && entry.tables?.find(table => table.generatedItemLimitBreaks);
   for (const table of entry.tables || []) {
+    if (abilityLimits && table === abilityLimits) continue;
+    if (abilityLimits && table === abilityEffects) {
+      article.append(renderItemAbilityDetails(entry, abilityEffects, abilityLimits));
+      continue;
+    }
     if (!table.rows.length && table.empty) {
       article.append(element("section", {}, element("h2", {}, table.title), element("p", {}, table.empty)));
       continue;
