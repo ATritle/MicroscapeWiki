@@ -1,0 +1,611 @@
+{
+  "checkedAt": "2026-12-04",
+  "officialGame": "https://microscape.cc/play/",
+  "clientBuild": "index-DtM1klQp.js",
+  "clientSha256": "fe44b7bc2ebbcc2cfbc620bc80827a5e3bcbdff6815a1fff5261943caa3e9835",
+  "verification": "The public game client retrieved December 4 has the same SHA-256 as the archived client. Investment rules and item/ability definitions match that build. No signed-in connection or character actions were used.",
+  "rules": {
+    "limitBreaks": "min(investmentTier, 2); investmentTier 0 has no paid break",
+    "copiesPerBreak": "investmentTier / number of limit breaks",
+    "levelCaps": "First at one quarter, second at three quarters of permanentUnlockLevel; round to nearest 5 for unlock levels 20+, otherwise nearest integer, using JavaScript Math.round.",
+    "totals": "Cumulative copies spent on this ability, excluding any copy kept equipped. Separate abilities require separate investments.",
+    "investmentTiming": "The client allows investing copies before reaching the current level cap. Investments raise the XP cap; ability XP must still be earned."
+  },
+  "abilities": [
+    {
+      "id": "anglersLuck",
+      "name": "Angler's Luck",
+      "onItem": "oldRod",
+      "investmentTier": 6,
+      "permanentUnlockLevel": 20
+    },
+    {
+      "id": "atAnyCost",
+      "name": "At Any Cost",
+      "onItem": "willowBow",
+      "investmentTier": 4000,
+      "permanentUnlockLevel": 20
+    },
+    {
+      "id": "baker",
+      "name": "Baker",
+      "onItem": "chefsHat",
+      "investmentTier": 100,
+      "permanentUnlockLevel": 10
+    },
+    {
+      "id": "berserk",
+      "name": "Berserk",
+      "onItem": "amuletOfStrength",
+      "investmentTier": 4000,
+      "permanentUnlockLevel": 45
+    },
+    {
+      "id": "bleedingEdge",
+      "name": "Bleeding Edge",
+      "onItem": "amuletOfProgress",
+      "investmentTier": 2,
+      "permanentUnlockLevel": 30
+    },
+    {
+      "id": "bloodWard",
+      "name": "Blood Ward",
+      "onItem": "bloodShard",
+      "investmentTier": 4,
+      "permanentUnlockLevel": 79
+    },
+    {
+      "id": "bloodscent",
+      "name": "Bloodscent",
+      "onItem": "dragonSword",
+      "investmentTier": 4,
+      "permanentUnlockLevel": 60
+    },
+    {
+      "id": "bountyHook",
+      "name": "Bounty Hook",
+      "onItem": "goldenRod",
+      "investmentTier": 10000,
+      "permanentUnlockLevel": 70
+    },
+    {
+      "id": "burstOfStrength",
+      "name": "Burst of Strength",
+      "onItem": "monkRobe",
+      "investmentTier": 300,
+      "permanentUnlockLevel": 15
+    },
+    {
+      "id": "chaosConduit",
+      "name": "Chaos Conduit",
+      "onItem": "chaosShard",
+      "investmentTier": 4,
+      "permanentUnlockLevel": 40
+    },
+    {
+      "id": "clarityOfThought",
+      "name": "Clarity of Thought",
+      "onItem": "monkRobe",
+      "investmentTier": 300,
+      "permanentUnlockLevel": 15
+    },
+    {
+      "id": "coalKeeper",
+      "name": "Coal Keeper",
+      "onItem": "heatGloves",
+      "investmentTier": 6,
+      "permanentUnlockLevel": 40
+    },
+    {
+      "id": "conserveAir",
+      "name": "Conserve Air",
+      "onItem": "amuletOfMagic",
+      "investmentTier": 360,
+      "permanentUnlockLevel": 20
+    },
+    {
+      "id": "conserveFire",
+      "name": "Conserve Fire",
+      "onItem": "amuletOfMagic",
+      "investmentTier": 480,
+      "permanentUnlockLevel": 20
+    },
+    {
+      "id": "crusader",
+      "name": "Crusader",
+      "onItem": "progrite2hSword",
+      "investmentTier": 8,
+      "permanentUnlockLevel": 50
+    },
+    {
+      "id": "cursedStrength",
+      "name": "Cursed Strength",
+      "onItem": "black2hSword",
+      "investmentTier": 10,
+      "permanentUnlockLevel": 35
+    },
+    {
+      "id": "darkTwist",
+      "name": "Dark Twist",
+      "onItem": "wizardsHatDark",
+      "investmentTier": 10,
+      "permanentUnlockLevel": 60
+    },
+    {
+      "id": "deathsBargain",
+      "name": "Death's Bargain",
+      "onItem": "skullShield",
+      "investmentTier": 6,
+      "permanentUnlockLevel": 50
+    },
+    {
+      "id": "dragonRage",
+      "name": "Dragon Rage",
+      "onItem": "dragonHelm",
+      "investmentTier": 2,
+      "permanentUnlockLevel": 60
+    },
+    {
+      "id": "dreadAura",
+      "name": "Dread Aura",
+      "onItem": "blackFullHelm",
+      "investmentTier": 20,
+      "permanentUnlockLevel": 50
+    },
+    {
+      "id": "drosswork",
+      "name": "Drosswork",
+      "onItem": "hammer",
+      "investmentTier": 30,
+      "permanentUnlockLevel": 30
+    },
+    {
+      "id": "empoweredMind",
+      "name": "Empowered Mind",
+      "onItem": "mindShard",
+      "investmentTier": 4,
+      "permanentUnlockLevel": 18
+    },
+    {
+      "id": "enlightened",
+      "name": "Enlightened",
+      "onItem": "amuletOfPower",
+      "investmentTier": 2400,
+      "permanentUnlockLevel": 60
+    },
+    {
+      "id": "fanaticism",
+      "name": "Fanaticism",
+      "onItem": "progriteScimitar",
+      "investmentTier": 560,
+      "permanentUnlockLevel": 40
+    },
+    {
+      "id": "fireBlast",
+      "name": "Fire Blast",
+      "onItem": "fireBattlestaff",
+      "investmentTier": 10000,
+      "permanentUnlockLevel": 60
+    },
+    {
+      "id": "fireBolt",
+      "name": "Fire Bolt",
+      "onItem": "fireStaff",
+      "investmentTier": 16000,
+      "permanentUnlockLevel": 50
+    },
+    {
+      "id": "fireStrike",
+      "name": "Fire Strike",
+      "onItem": "magicStaff",
+      "investmentTier": 13000,
+      "permanentUnlockLevel": 40
+    },
+    {
+      "id": "flameGlutton",
+      "name": "Flame Glutton",
+      "onItem": "ashGloves",
+      "investmentTier": 300,
+      "permanentUnlockLevel": 30
+    },
+    {
+      "id": "fletchersEye",
+      "name": "Fletcher's Eye",
+      "onItem": "fletchersCloak",
+      "investmentTier": 6,
+      "permanentUnlockLevel": 30
+    },
+    {
+      "id": "focus",
+      "name": "Focus",
+      "onItem": "wizardsRobe",
+      "investmentTier": 6,
+      "permanentUnlockLevel": 50
+    },
+    {
+      "id": "forbiddenMagic",
+      "name": "Forbidden Magic",
+      "onItem": "sanglewoodStaff",
+      "investmentTier": 2,
+      "permanentUnlockLevel": 75
+    },
+    {
+      "id": "gemcraft",
+      "name": "Gemcraft",
+      "onItem": "diamondAmulet",
+      "investmentTier": 50,
+      "permanentUnlockLevel": 30
+    },
+    {
+      "id": "gildedPockets",
+      "name": "Gilded Pockets",
+      "onItem": "scarabCache",
+      "investmentTier": 10,
+      "permanentUnlockLevel": 20
+    },
+    {
+      "id": "gracedAim",
+      "name": "Graced Aim",
+      "onItem": "mapleBow",
+      "investmentTier": 5000,
+      "permanentUnlockLevel": 25
+    },
+    {
+      "id": "greenThumb",
+      "name": "Green Thumb",
+      "onItem": "gardenersGloves",
+      "investmentTier": 6,
+      "permanentUnlockLevel": 20
+    },
+    {
+      "id": "ignitingShot",
+      "name": "Igniting Shot",
+      "onItem": "magicBow",
+      "investmentTier": 10000,
+      "permanentUnlockLevel": 40
+    },
+    {
+      "id": "illOmen",
+      "name": "Ill Omen",
+      "onItem": "cursedTalisman",
+      "investmentTier": 6,
+      "permanentUnlockLevel": 40
+    },
+    {
+      "id": "innerFurnace",
+      "name": "Inner Furnace",
+      "onItem": "dragonShield",
+      "investmentTier": 1,
+      "permanentUnlockLevel": 60
+    },
+    {
+      "id": "ironGut",
+      "name": "Iron Gut",
+      "onItem": "meatPie",
+      "investmentTier": 1000,
+      "permanentUnlockLevel": 30
+    },
+    {
+      "id": "lanternsGift",
+      "name": "Lantern's Gift",
+      "onItem": "mothLantern",
+      "investmentTier": 6,
+      "permanentUnlockLevel": 35
+    },
+    {
+      "id": "lightBite",
+      "name": "Light Bite",
+      "onItem": "fishingRod",
+      "investmentTier": 200,
+      "permanentUnlockLevel": 30
+    },
+    {
+      "id": "mixedEarth",
+      "name": "Mixed Earth",
+      "onItem": "pickaxe",
+      "investmentTier": 200,
+      "permanentUnlockLevel": 20
+    },
+    {
+      "id": "moltenReflection",
+      "name": "Molten Reflection",
+      "onItem": "magmaMirror",
+      "investmentTier": 6,
+      "permanentUnlockLevel": 35
+    },
+    {
+      "id": "mudwright",
+      "name": "Mudwright",
+      "onItem": "shovel",
+      "investmentTier": 250,
+      "permanentUnlockLevel": 30
+    },
+    {
+      "id": "paralyzeMonster",
+      "name": "Paralyze Monster",
+      "onItem": "evilAmulet",
+      "investmentTier": 4000,
+      "permanentUnlockLevel": 60
+    },
+    {
+      "id": "parry",
+      "name": "Parry",
+      "onItem": "battlestaff",
+      "investmentTier": 100,
+      "permanentUnlockLevel": 50
+    },
+    {
+      "id": "patronage",
+      "name": "Patronage",
+      "onItem": "royalCape",
+      "investmentTier": 4,
+      "permanentUnlockLevel": 30
+    },
+    {
+      "id": "penance",
+      "name": "Penance",
+      "onItem": "progriteMedHelm",
+      "investmentTier": 334,
+      "permanentUnlockLevel": 45
+    },
+    {
+      "id": "plumeCatcher",
+      "name": "Plume Catcher",
+      "onItem": "featheredCap",
+      "investmentTier": 100,
+      "permanentUnlockLevel": 30
+    },
+    {
+      "id": "protectorOfProgryn",
+      "name": "Protector of Progryn",
+      "onItem": "progriteFullHelm",
+      "investmentTier": 6,
+      "permanentUnlockLevel": 60
+    },
+    {
+      "id": "pulverizeIron",
+      "name": "Pulverize Iron",
+      "onItem": "ironbreakerPickaxe",
+      "investmentTier": 20,
+      "permanentUnlockLevel": 50
+    },
+    {
+      "id": "pyreshellWard",
+      "name": "Pyreshell Ward",
+      "onItem": "pyreshellShield",
+      "investmentTier": 10,
+      "permanentUnlockLevel": 60
+    },
+    {
+      "id": "quench",
+      "name": "Quench",
+      "onItem": "hellforgedHammer",
+      "investmentTier": 8,
+      "permanentUnlockLevel": 50
+    },
+    {
+      "id": "quickHex",
+      "name": "Quick Hex",
+      "onItem": "wizardsHatBlue",
+      "investmentTier": 14,
+      "permanentUnlockLevel": 25
+    },
+    {
+      "id": "rapidFire",
+      "name": "Rapid Fire",
+      "onItem": "magicBow",
+      "investmentTier": 10000,
+      "permanentUnlockLevel": 40
+    },
+    {
+      "id": "rapidHeal",
+      "name": "Rapid Heal",
+      "onItem": "holyAmulet",
+      "investmentTier": 1000,
+      "permanentUnlockLevel": 50
+    },
+    {
+      "id": "rasSplinter",
+      "name": "Ra's Splinter",
+      "onItem": "bluegoldAxe",
+      "investmentTier": 18,
+      "permanentUnlockLevel": 35
+    },
+    {
+      "id": "rubberBody",
+      "name": "Rubber Body",
+      "onItem": "slimeTorso",
+      "investmentTier": 4,
+      "permanentUnlockLevel": 40
+    },
+    {
+      "id": "sacredMarch",
+      "name": "Sacred March",
+      "onItem": "blessedGreaves",
+      "investmentTier": 20,
+      "permanentUnlockLevel": 20
+    },
+    {
+      "id": "sacredStrike",
+      "name": "Sacred Strike",
+      "onItem": "progriteDagger",
+      "investmentTier": 334,
+      "permanentUnlockLevel": 60
+    },
+    {
+      "id": "saltCure",
+      "name": "Salt Cure",
+      "onItem": "saltedMitts",
+      "investmentTier": 22,
+      "permanentUnlockLevel": 25
+    },
+    {
+      "id": "sanguineHarvest",
+      "name": "Sanguine Harvest",
+      "onItem": "sanguineBoots",
+      "investmentTier": 6,
+      "permanentUnlockLevel": 50
+    },
+    {
+      "id": "scarabsFeast",
+      "name": "Scarab's Feast",
+      "onItem": "khopeshOfBa",
+      "investmentTier": 8,
+      "permanentUnlockLevel": 50
+    },
+    {
+      "id": "scarabsPlea",
+      "name": "Scarab's Plea",
+      "onItem": "shellOfKa",
+      "investmentTier": 14,
+      "permanentUnlockLevel": 40
+    },
+    {
+      "id": "serpentsReturn",
+      "name": "Serpent's Return",
+      "onItem": "serpentQuiver",
+      "investmentTier": 66,
+      "permanentUnlockLevel": 45
+    },
+    {
+      "id": "shellPockets",
+      "name": "Shell Pockets",
+      "onItem": "scarabSatchel",
+      "investmentTier": 6,
+      "permanentUnlockLevel": 10
+    },
+    {
+      "id": "shepherd",
+      "name": "Shepherd",
+      "onItem": "ironShears",
+      "investmentTier": 100,
+      "permanentUnlockLevel": 30
+    },
+    {
+      "id": "shieldWall",
+      "name": "Shield Wall",
+      "onItem": "steelSqShield",
+      "investmentTier": 10000,
+      "permanentUnlockLevel": 40
+    },
+    {
+      "id": "sniper",
+      "name": "Sniper",
+      "onItem": "yewBow",
+      "investmentTier": 6000,
+      "permanentUnlockLevel": 30
+    },
+    {
+      "id": "softLanding",
+      "name": "Soft Landing",
+      "onItem": "rubberBoots",
+      "investmentTier": 2,
+      "permanentUnlockLevel": 20
+    },
+    {
+      "id": "soulHarvest",
+      "name": "Soul Harvest",
+      "onItem": "deathShard",
+      "investmentTier": 4,
+      "permanentUnlockLevel": 64
+    },
+    {
+      "id": "sourStomach",
+      "name": "Sour Stomach",
+      "onItem": "applePie",
+      "investmentTier": 1200,
+      "permanentUnlockLevel": 30
+    },
+    {
+      "id": "spellEcho",
+      "name": "Spell Echo",
+      "onItem": "darkWizardsRobe",
+      "investmentTier": 16,
+      "permanentUnlockLevel": 60
+    },
+    {
+      "id": "steadyAim",
+      "name": "Steady Aim",
+      "onItem": "shortbow",
+      "investmentTier": 1500,
+      "permanentUnlockLevel": 10
+    },
+    {
+      "id": "stoneskin",
+      "name": "Stoneskin",
+      "onItem": "amuletOfProtection",
+      "investmentTier": 1000,
+      "permanentUnlockLevel": 50
+    },
+    {
+      "id": "sweetTooth",
+      "name": "Sweet Tooth",
+      "onItem": "redberryPie",
+      "investmentTier": 800,
+      "permanentUnlockLevel": 30
+    },
+    {
+      "id": "swiftSands",
+      "name": "Swift Sands",
+      "onItem": "blinkBone",
+      "investmentTier": 10,
+      "permanentUnlockLevel": 30
+    },
+    {
+      "id": "telegrabLoot",
+      "name": "Telegrab Loot",
+      "onItem": "telekineticGloves",
+      "investmentTier": 16,
+      "permanentUnlockLevel": 60
+    },
+    {
+      "id": "thickSkin",
+      "name": "Thick Skin",
+      "onItem": "priestRobe",
+      "investmentTier": 100,
+      "permanentUnlockLevel": 10
+    },
+    {
+      "id": "tilDeathDoUsPart",
+      "name": "Til Death Do Us Part",
+      "onItem": "weddingBand",
+      "investmentTier": 4,
+      "permanentUnlockLevel": 40
+    },
+    {
+      "id": "timberOracle",
+      "name": "Timber Oracle",
+      "onItem": "loggingAxe",
+      "investmentTier": 500,
+      "permanentUnlockLevel": 30
+    },
+    {
+      "id": "toughArrows",
+      "name": "Tough Arrows",
+      "onItem": "oakBow",
+      "investmentTier": 3000,
+      "permanentUnlockLevel": 15
+    },
+    {
+      "id": "windBlast",
+      "name": "Wind Blast",
+      "onItem": "airBattlestaff",
+      "investmentTier": 8000,
+      "permanentUnlockLevel": 30
+    },
+    {
+      "id": "windBolt",
+      "name": "Wind Bolt",
+      "onItem": "airStaff",
+      "investmentTier": 14000,
+      "permanentUnlockLevel": 30
+    },
+    {
+      "id": "windStrike",
+      "name": "Wind Strike",
+      "onItem": "staff",
+      "investmentTier": 10000,
+      "permanentUnlockLevel": 20
+    }
+  ]
+}

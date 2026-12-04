@@ -3076,6 +3076,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Air Battlestaff listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Wind Blast",
+            "1 of 2",
+            "10",
+            "4,000",
+            "4,000"
+          ],
+          [
+            "Wind Blast",
+            "2 of 2",
+            "25",
+            "4,000",
+            "8,000"
+          ]
+        ],
+        "links": [
+          [
+            "Wind Blast",
+            "wind-blast"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -3108,6 +3142,10 @@
       "air-orb"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -3618,6 +3656,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Air Staff listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Wind Bolt",
+            "1 of 2",
+            "10",
+            "7,000",
+            "7,000"
+          ],
+          [
+            "Wind Bolt",
+            "2 of 2",
+            "25",
+            "7,000",
+            "14,000"
+          ]
+        ],
+        "links": [
+          [
+            "Wind Bolt",
+            "wind-bolt"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -3652,6 +3724,10 @@
       "cosmic-rune"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -4223,6 +4299,58 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Amulet of Magic listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Conserve Air",
+            "1 of 2",
+            "5",
+            "180",
+            "180"
+          ],
+          [
+            "Conserve Air",
+            "2 of 2",
+            "15",
+            "180",
+            "360"
+          ],
+          [
+            "Conserve Fire",
+            "1 of 2",
+            "5",
+            "240",
+            "240"
+          ],
+          [
+            "Conserve Fire",
+            "2 of 2",
+            "15",
+            "240",
+            "480"
+          ]
+        ],
+        "links": [
+          [
+            "Conserve Air",
+            "conserve-air"
+          ],
+          [
+            "Conserve Fire",
+            "conserve-fire"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -4315,6 +4443,10 @@
       ]
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Public game amulet data and original icons · November 24, 2026",
         "./assets/game-data/amulets-2026-11-24.json"
@@ -4502,6 +4634,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Amulet of Power listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Enlightened",
+            "1 of 2",
+            "15",
+            "1,200",
+            "1,200"
+          ],
+          [
+            "Enlightened",
+            "2 of 2",
+            "45",
+            "1,200",
+            "2,400"
+          ]
+        ],
+        "links": [
+          [
+            "Enlightened",
+            "enlightened"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -4528,6 +4694,10 @@
       }
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Public game amulet data and original icons · November 24, 2026",
         "./assets/game-data/amulets-2026-11-24.json"
@@ -4725,6 +4895,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Amulet of Progress listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Bleeding Edge",
+            "1 of 2",
+            "10",
+            "1",
+            "1"
+          ],
+          [
+            "Bleeding Edge",
+            "2 of 2",
+            "25",
+            "1",
+            "2"
+          ]
+        ],
+        "links": [
+          [
+            "Bleeding Edge",
+            "bleeding-edge"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -4751,6 +4955,10 @@
       }
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Public game amulet data and original icons · November 24, 2026",
         "./assets/game-data/amulets-2026-11-24.json"
@@ -4893,6 +5101,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Amulet of Protection listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Stoneskin",
+            "1 of 2",
+            "15",
+            "500",
+            "500"
+          ],
+          [
+            "Stoneskin",
+            "2 of 2",
+            "40",
+            "500",
+            "1,000"
+          ]
+        ],
+        "links": [
+          [
+            "Stoneskin",
+            "stoneskin"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -4919,6 +5161,10 @@
       }
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Public game amulet data and original icons · November 24, 2026",
         "./assets/game-data/amulets-2026-11-24.json"
@@ -5057,6 +5303,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Amulet of Strength listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Berserk",
+            "1 of 2",
+            "10",
+            "2,000",
+            "2,000"
+          ],
+          [
+            "Berserk",
+            "2 of 2",
+            "35",
+            "2,000",
+            "4,000"
+          ]
+        ],
+        "links": [
+          [
+            "Berserk",
+            "berserk"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -5083,6 +5363,10 @@
       }
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Public game amulet data and original icons · November 24, 2026",
         "./assets/game-data/amulets-2026-11-24.json"
@@ -5376,6 +5660,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Apple Pie listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Sour Stomach",
+            "1 of 2",
+            "10",
+            "600",
+            "600"
+          ],
+          [
+            "Sour Stomach",
+            "2 of 2",
+            "25",
+            "600",
+            "1,200"
+          ]
+        ],
+        "links": [
+          [
+            "Sour Stomach",
+            "sour-stomach"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -5402,6 +5720,10 @@
       }
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -5922,6 +6244,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Ash Gloves listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Flame Glutton",
+            "1 of 2",
+            "10",
+            "150",
+            "150"
+          ],
+          [
+            "Flame Glutton",
+            "2 of 2",
+            "25",
+            "150",
+            "300"
+          ]
+        ],
+        "links": [
+          [
+            "Flame Glutton",
+            "flame-glutton"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -5948,6 +6304,10 @@
       }
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -9487,6 +9847,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Battlestaff listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Parry",
+            "1 of 2",
+            "15",
+            "50",
+            "50"
+          ],
+          [
+            "Parry",
+            "2 of 2",
+            "40",
+            "50",
+            "100"
+          ]
+        ],
+        "links": [
+          [
+            "Parry",
+            "parry"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -9593,6 +9987,10 @@
       "shop-braffs-staves"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -10451,6 +10849,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Black 2h Sword listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Cursed Strength",
+            "1 of 2",
+            "10",
+            "5",
+            "5"
+          ],
+          [
+            "Cursed Strength",
+            "2 of 2",
+            "25",
+            "5",
+            "10"
+          ]
+        ],
+        "links": [
+          [
+            "Cursed Strength",
+            "cursed-strength"
+          ]
+        ]
+      },
+      {
         "title": "Combat drops",
         "columns": [
           "Encounter",
@@ -10489,6 +10921,10 @@
       "black-knight"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -10862,6 +11298,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Black Full Helm listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Dread Aura",
+            "1 of 2",
+            "15",
+            "10",
+            "10"
+          ],
+          [
+            "Dread Aura",
+            "2 of 2",
+            "40",
+            "10",
+            "20"
+          ]
+        ],
+        "links": [
+          [
+            "Dread Aura",
+            "dread-aura"
+          ]
+        ]
+      },
+      {
         "title": "Combat drops",
         "columns": [
           "Encounter",
@@ -10931,6 +11401,10 @@
       ]
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -12318,6 +12792,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Blessed Greaves listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Sacred March",
+            "1 of 2",
+            "5",
+            "10",
+            "10"
+          ],
+          [
+            "Sacred March",
+            "2 of 2",
+            "15",
+            "10",
+            "20"
+          ]
+        ],
+        "links": [
+          [
+            "Sacred March",
+            "sacred-march"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -12344,6 +12852,10 @@
       }
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -12508,6 +13020,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Blink Bone listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Swift Sands",
+            "1 of 2",
+            "10",
+            "5",
+            "5"
+          ],
+          [
+            "Swift Sands",
+            "2 of 2",
+            "25",
+            "5",
+            "10"
+          ]
+        ],
+        "links": [
+          [
+            "Swift Sands",
+            "swift-sands"
+          ]
+        ]
+      },
+      {
         "title": "Combat drops",
         "columns": [
           "Encounter",
@@ -12538,6 +13084,10 @@
       "tomb-sorcerer"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -13261,6 +13811,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Blood Shard listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Blood Ward",
+            "1 of 2",
+            "20",
+            "2",
+            "2"
+          ],
+          [
+            "Blood Ward",
+            "2 of 2",
+            "60",
+            "2",
+            "4"
+          ]
+        ],
+        "links": [
+          [
+            "Blood Ward",
+            "blood-ward"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -13296,6 +13880,10 @@
       "death-rune"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -14608,6 +15196,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Bluegold Axe listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Ra's Splinter",
+            "1 of 2",
+            "10",
+            "9",
+            "9"
+          ],
+          [
+            "Ra's Splinter",
+            "2 of 2",
+            "25",
+            "9",
+            "18"
+          ]
+        ],
+        "links": [
+          [
+            "Ra's Splinter",
+            "ras-splinter"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -14643,6 +15265,10 @@
       "del-sigil"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -15354,6 +15980,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Bow listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Steady Aim",
+            "1 of 2",
+            "3",
+            "750",
+            "750"
+          ],
+          [
+            "Steady Aim",
+            "2 of 2",
+            "8",
+            "750",
+            "1,500"
+          ]
+        ],
+        "links": [
+          [
+            "Steady Aim",
+            "steady-aim"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -15408,6 +16068,10 @@
       }
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -16926,6 +17590,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Logging Axe listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Timber Oracle",
+            "1 of 2",
+            "10",
+            "250",
+            "250"
+          ],
+          [
+            "Timber Oracle",
+            "2 of 2",
+            "25",
+            "250",
+            "500"
+          ]
+        ],
+        "links": [
+          [
+            "Timber Oracle",
+            "timber-oracle"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -16952,6 +17650,10 @@
       }
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -17650,6 +18352,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Hammer listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Drosswork",
+            "1 of 2",
+            "10",
+            "15",
+            "15"
+          ],
+          [
+            "Drosswork",
+            "2 of 2",
+            "25",
+            "15",
+            "30"
+          ]
+        ],
+        "links": [
+          [
+            "Drosswork",
+            "drosswork"
+          ]
+        ]
+      },
+      {
         "title": "Combat drops",
         "columns": [
           "Encounter",
@@ -17680,6 +18416,10 @@
       "drosswork"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -18163,6 +18903,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Pickaxe listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Mixed Earth",
+            "1 of 2",
+            "5",
+            "100",
+            "100"
+          ],
+          [
+            "Mixed Earth",
+            "2 of 2",
+            "15",
+            "100",
+            "200"
+          ]
+        ],
+        "links": [
+          [
+            "Mixed Earth",
+            "mixed-earth"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -18252,6 +19026,10 @@
       "fire-dwarf"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -21178,6 +21956,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Chaos Shard listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Chaos Conduit",
+            "1 of 2",
+            "10",
+            "2",
+            "2"
+          ],
+          [
+            "Chaos Conduit",
+            "2 of 2",
+            "30",
+            "2",
+            "4"
+          ]
+        ],
+        "links": [
+          [
+            "Chaos Conduit",
+            "chaos-conduit"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -21213,6 +22025,10 @@
       "death-rune"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -21290,6 +22106,40 @@
             "At maximum ability power: 50% chance to double experience from cooking bread.",
             "No additional skill or consumable requirement listed; effect conditions still apply.",
             "Ability level 10"
+          ]
+        ],
+        "links": [
+          [
+            "Baker",
+            "baker"
+          ]
+        ]
+      },
+      {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Chef's Hat listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Baker",
+            "1 of 2",
+            "3",
+            "50",
+            "50"
+          ],
+          [
+            "Baker",
+            "2 of 2",
+            "8",
+            "50",
+            "100"
           ]
         ],
         "links": [
@@ -21397,6 +22247,10 @@
       ]
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -29045,6 +29899,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Cursed Talisman listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Ill Omen",
+            "1 of 2",
+            "10",
+            "3",
+            "3"
+          ],
+          [
+            "Ill Omen",
+            "2 of 2",
+            "30",
+            "3",
+            "6"
+          ]
+        ],
+        "links": [
+          [
+            "Ill Omen",
+            "ill-omen"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -29123,6 +30011,10 @@
       "mummy"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -29540,6 +30432,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Dark Wizard's Hat listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Dark Twist",
+            "1 of 2",
+            "15",
+            "5",
+            "5"
+          ],
+          [
+            "Dark Twist",
+            "2 of 2",
+            "45",
+            "5",
+            "10"
+          ]
+        ],
+        "links": [
+          [
+            "Dark Twist",
+            "dark-twist"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -29632,6 +30558,10 @@
       ]
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -29747,6 +30677,40 @@
             "At maximum ability power: 75% chance when a spell hits for its max damage or more, to cast your next spell quickly.",
             "No additional skill or consumable requirement listed; effect conditions still apply.",
             "Ability level 60"
+          ]
+        ],
+        "links": [
+          [
+            "Spell Echo",
+            "spell-echo"
+          ]
+        ]
+      },
+      {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Dark Wizard's Robes listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Spell Echo",
+            "1 of 2",
+            "15",
+            "8",
+            "8"
+          ],
+          [
+            "Spell Echo",
+            "2 of 2",
+            "45",
+            "8",
+            "16"
           ]
         ],
         "links": [
@@ -29889,6 +30853,10 @@
       ]
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -30289,6 +31257,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Death Shard listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Soul Harvest",
+            "1 of 2",
+            "15",
+            "2",
+            "2"
+          ],
+          [
+            "Soul Harvest",
+            "2 of 2",
+            "50",
+            "2",
+            "4"
+          ]
+        ],
+        "links": [
+          [
+            "Soul Harvest",
+            "soul-harvest"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -30324,6 +31326,10 @@
       "death-rune"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -33593,6 +34599,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Diamond Amulet listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Gemcraft",
+            "1 of 2",
+            "10",
+            "25",
+            "25"
+          ],
+          [
+            "Gemcraft",
+            "2 of 2",
+            "25",
+            "25",
+            "50"
+          ]
+        ],
+        "links": [
+          [
+            "Gemcraft",
+            "gemcraft"
+          ]
+        ]
+      },
+      {
         "title": "Upgrade this amulet",
         "columns": [
           "Result",
@@ -33660,6 +34700,10 @@
       }
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Public game amulet data and original icons · November 24, 2026",
         "./assets/game-data/amulets-2026-11-24.json"
@@ -34600,6 +35644,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Dragon Helm listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Dragon Rage",
+            "1 of 2",
+            "15",
+            "1",
+            "1"
+          ],
+          [
+            "Dragon Rage",
+            "2 of 2",
+            "45",
+            "1",
+            "2"
+          ]
+        ],
+        "links": [
+          [
+            "Dragon Rage",
+            "dragon-rage"
+          ]
+        ]
+      },
+      {
         "title": "Conditional set bonuses",
         "columns": [
           "Ability",
@@ -34675,6 +35753,10 @@
       "king-onyx-dragon"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -34986,6 +36068,33 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Dragon Shield listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Inner Furnace",
+            "1 of 1",
+            "15",
+            "1",
+            "1"
+          ]
+        ],
+        "links": [
+          [
+            "Inner Furnace",
+            "inner-furnace"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -35020,6 +36129,10 @@
       "ball-of-wool"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -35390,6 +36503,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Dragon Sword listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Bloodscent",
+            "1 of 2",
+            "15",
+            "2",
+            "2"
+          ],
+          [
+            "Bloodscent",
+            "2 of 2",
+            "45",
+            "2",
+            "4"
+          ]
+        ],
+        "links": [
+          [
+            "Bloodscent",
+            "bloodscent"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -35446,6 +36593,10 @@
       "king-onyx-dragon"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -41588,6 +42739,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Evil Amulet listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Paralyze Monster",
+            "1 of 2",
+            "15",
+            "2,000",
+            "2,000"
+          ],
+          [
+            "Paralyze Monster",
+            "2 of 2",
+            "45",
+            "2,000",
+            "4,000"
+          ]
+        ],
+        "links": [
+          [
+            "Paralyze Monster",
+            "paralyze-monster"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -41614,6 +42799,10 @@
       }
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Public game amulet data and original icons · November 24, 2026",
         "./assets/game-data/amulets-2026-11-24.json"
@@ -45159,6 +46348,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Feathered Cap listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Plume Catcher",
+            "1 of 2",
+            "10",
+            "50",
+            "50"
+          ],
+          [
+            "Plume Catcher",
+            "2 of 2",
+            "25",
+            "50",
+            "100"
+          ]
+        ],
+        "links": [
+          [
+            "Plume Catcher",
+            "plume-catcher"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -45185,6 +46408,10 @@
       }
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -46756,6 +47983,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Fire Battlestaff listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Fire Blast",
+            "1 of 2",
+            "15",
+            "5,000",
+            "5,000"
+          ],
+          [
+            "Fire Blast",
+            "2 of 2",
+            "45",
+            "5,000",
+            "10,000"
+          ]
+        ],
+        "links": [
+          [
+            "Fire Blast",
+            "fire-blast"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -46801,6 +48062,10 @@
       "fire-orb"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -48694,6 +49959,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Fire Staff listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Fire Bolt",
+            "1 of 2",
+            "15",
+            "8,000",
+            "8,000"
+          ],
+          [
+            "Fire Bolt",
+            "2 of 2",
+            "40",
+            "8,000",
+            "16,000"
+          ]
+        ],
+        "links": [
+          [
+            "Fire Bolt",
+            "fire-bolt"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -48728,6 +50027,10 @@
       "cosmic-rune"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -51095,6 +52398,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Fishing Rod listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Light Bite",
+            "1 of 2",
+            "10",
+            "100",
+            "100"
+          ],
+          [
+            "Light Bite",
+            "2 of 2",
+            "25",
+            "100",
+            "200"
+          ]
+        ],
+        "links": [
+          [
+            "Light Bite",
+            "lightbite"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -51129,6 +52466,10 @@
       "bow-string"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -51553,6 +52894,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Fletcher's Cloak listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Fletcher's Eye",
+            "1 of 2",
+            "10",
+            "3",
+            "3"
+          ],
+          [
+            "Fletcher's Eye",
+            "2 of 2",
+            "25",
+            "3",
+            "6"
+          ]
+        ],
+        "links": [
+          [
+            "Fletcher's Eye",
+            "fletchers-eye"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -51608,6 +52983,10 @@
       "gurgle"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -54393,6 +55772,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Gardener's Gloves listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Green Thumb",
+            "1 of 2",
+            "5",
+            "3",
+            "3"
+          ],
+          [
+            "Green Thumb",
+            "2 of 2",
+            "15",
+            "3",
+            "6"
+          ]
+        ],
+        "links": [
+          [
+            "Green Thumb",
+            "green-thumb"
+          ]
+        ]
+      },
+      {
         "title": "Combat drops",
         "columns": [
           "Encounter",
@@ -54460,6 +55873,10 @@
       ]
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -57345,6 +58762,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Golden Rod listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Bounty Hook",
+            "1 of 2",
+            "20",
+            "5,000",
+            "5,000"
+          ],
+          [
+            "Bounty Hook",
+            "2 of 2",
+            "55",
+            "5,000",
+            "10,000"
+          ]
+        ],
+        "links": [
+          [
+            "Bounty Hook",
+            "bounty-hook"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -57391,6 +58842,10 @@
       }
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -60824,6 +62279,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Heat Gloves listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Coal Keeper",
+            "1 of 2",
+            "10",
+            "3",
+            "3"
+          ],
+          [
+            "Coal Keeper",
+            "2 of 2",
+            "30",
+            "3",
+            "6"
+          ]
+        ],
+        "links": [
+          [
+            "Coal Keeper",
+            "coal-keeper"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -60850,6 +62339,10 @@
       }
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -62209,6 +63702,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Holy Amulet listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Rapid Heal",
+            "1 of 2",
+            "15",
+            "500",
+            "500"
+          ],
+          [
+            "Rapid Heal",
+            "2 of 2",
+            "40",
+            "500",
+            "1,000"
+          ]
+        ],
+        "links": [
+          [
+            "Rapid Heal",
+            "rapid-heal"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -62242,6 +63769,10 @@
       "dim-holy-amulet"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Public game amulet data and original icons · November 24, 2026",
         "./assets/game-data/amulets-2026-11-24.json"
@@ -66192,6 +67723,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Ironbreaker Pickaxe listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Pulverize Iron",
+            "1 of 2",
+            "15",
+            "10",
+            "10"
+          ],
+          [
+            "Pulverize Iron",
+            "2 of 2",
+            "40",
+            "10",
+            "20"
+          ]
+        ],
+        "links": [
+          [
+            "Pulverize Iron",
+            "pulverize-iron"
+          ]
+        ]
+      },
+      {
         "title": "Combat drops",
         "columns": [
           "Encounter",
@@ -66230,6 +67795,10 @@
       "fire-dwarf"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -66550,6 +68119,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Iron Shears listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Shepherd",
+            "1 of 2",
+            "10",
+            "50",
+            "50"
+          ],
+          [
+            "Shepherd",
+            "2 of 2",
+            "25",
+            "50",
+            "100"
+          ]
+        ],
+        "links": [
+          [
+            "Shepherd",
+            "shepherd"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -66581,6 +68184,10 @@
       "iron-bar"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -67627,6 +69234,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Khopesh of Ba listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Scarab's Feast",
+            "1 of 2",
+            "15",
+            "4",
+            "4"
+          ],
+          [
+            "Scarab's Feast",
+            "2 of 2",
+            "40",
+            "4",
+            "8"
+          ]
+        ],
+        "links": [
+          [
+            "Scarab's Feast",
+            "scarabs-feast"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -67660,6 +69301,10 @@
       "ner-sigil"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -71750,6 +73395,58 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Magic Bow listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Igniting Shot",
+            "1 of 2",
+            "10",
+            "5,000",
+            "5,000"
+          ],
+          [
+            "Igniting Shot",
+            "2 of 2",
+            "30",
+            "5,000",
+            "10,000"
+          ],
+          [
+            "Rapid Fire",
+            "1 of 2",
+            "10",
+            "5,000",
+            "5,000"
+          ],
+          [
+            "Rapid Fire",
+            "2 of 2",
+            "30",
+            "5,000",
+            "10,000"
+          ]
+        ],
+        "links": [
+          [
+            "Igniting Shot",
+            "igniting-shot"
+          ],
+          [
+            "Rapid Fire",
+            "rapid-fire"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -71776,6 +73473,10 @@
       }
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -72276,6 +73977,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Magic Staff listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Fire Strike",
+            "1 of 2",
+            "10",
+            "6,500",
+            "6,500"
+          ],
+          [
+            "Fire Strike",
+            "2 of 2",
+            "30",
+            "6,500",
+            "13,000"
+          ]
+        ],
+        "links": [
+          [
+            "Fire Strike",
+            "fire-strike"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -72308,6 +74043,10 @@
       "molten-glass"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -72775,6 +74514,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Magma Mirror listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Molten Reflection",
+            "1 of 2",
+            "10",
+            "3",
+            "3"
+          ],
+          [
+            "Molten Reflection",
+            "2 of 2",
+            "25",
+            "3",
+            "6"
+          ]
+        ],
+        "links": [
+          [
+            "Molten Reflection",
+            "molten-reflection"
+          ]
+        ]
+      },
+      {
         "title": "Combat drops",
         "columns": [
           "Encounter",
@@ -72813,6 +74586,10 @@
       "fire-elemental"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -73409,6 +75186,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Maple Bow listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Graced Aim",
+            "1 of 2",
+            "5",
+            "2,500",
+            "2,500"
+          ],
+          [
+            "Graced Aim",
+            "2 of 2",
+            "20",
+            "2,500",
+            "5,000"
+          ]
+        ],
+        "links": [
+          [
+            "Graced Aim",
+            "graced-aim"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -73445,6 +75256,10 @@
       }
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -74304,6 +76119,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Meat Pie listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Iron Gut",
+            "1 of 2",
+            "10",
+            "500",
+            "500"
+          ],
+          [
+            "Iron Gut",
+            "2 of 2",
+            "25",
+            "500",
+            "1,000"
+          ]
+        ],
+        "links": [
+          [
+            "Iron Gut",
+            "iron-gut"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -74335,6 +76184,10 @@
       "iron-gut"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -74862,6 +76715,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Mind Shard listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Empowered Mind",
+            "1 of 2",
+            "5",
+            "2",
+            "2"
+          ],
+          [
+            "Empowered Mind",
+            "2 of 2",
+            "14",
+            "2",
+            "4"
+          ]
+        ],
+        "links": [
+          [
+            "Empowered Mind",
+            "empowered-mind"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -74897,6 +76784,10 @@
       "death-rune"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -76682,6 +78573,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Hellforged Hammer listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Quench",
+            "1 of 2",
+            "15",
+            "4",
+            "4"
+          ],
+          [
+            "Quench",
+            "2 of 2",
+            "40",
+            "4",
+            "8"
+          ]
+        ],
+        "links": [
+          [
+            "Quench",
+            "quench"
+          ]
+        ]
+      },
+      {
         "title": "Combat drops",
         "columns": [
           "Encounter",
@@ -76735,6 +78660,10 @@
       "quench"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -78502,6 +80431,58 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Monk's Robe listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Burst of Strength",
+            "1 of 2",
+            "4",
+            "150",
+            "150"
+          ],
+          [
+            "Burst of Strength",
+            "2 of 2",
+            "11",
+            "150",
+            "300"
+          ],
+          [
+            "Clarity of Thought",
+            "1 of 2",
+            "4",
+            "150",
+            "150"
+          ],
+          [
+            "Clarity of Thought",
+            "2 of 2",
+            "11",
+            "150",
+            "300"
+          ]
+        ],
+        "links": [
+          [
+            "Burst of Strength",
+            "burst-of-strength"
+          ],
+          [
+            "Clarity of Thought",
+            "clarity-of-thought"
+          ]
+        ]
+      },
+      {
         "title": "Combat drops",
         "columns": [
           "Encounter",
@@ -78563,6 +80544,10 @@
       "shop-brother-eustace"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -79240,6 +81225,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Moth Lantern listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Lantern's Gift",
+            "1 of 2",
+            "10",
+            "3",
+            "3"
+          ],
+          [
+            "Lantern's Gift",
+            "2 of 2",
+            "25",
+            "3",
+            "6"
+          ]
+        ],
+        "links": [
+          [
+            "Lantern's Gift",
+            "lanterns-gift"
+          ]
+        ]
+      },
+      {
         "title": "Combat drops",
         "columns": [
           "Encounter",
@@ -79270,6 +81289,10 @@
       "mothman"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -81887,6 +83910,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Oak Bow listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Tough Arrows",
+            "1 of 2",
+            "4",
+            "1,500",
+            "1,500"
+          ],
+          [
+            "Tough Arrows",
+            "2 of 2",
+            "11",
+            "1,500",
+            "3,000"
+          ]
+        ],
+        "links": [
+          [
+            "Tough Arrows",
+            "tough-arrows"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -81948,6 +84005,10 @@
       }
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -82737,6 +84798,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Old Rod listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Angler's Luck",
+            "1 of 2",
+            "5",
+            "3",
+            "3"
+          ],
+          [
+            "Angler's Luck",
+            "2 of 2",
+            "15",
+            "3",
+            "6"
+          ]
+        ],
+        "links": [
+          [
+            "Angler's Luck",
+            "anglers-luck"
+          ]
+        ]
+      },
+      {
         "title": "Combat drops",
         "columns": [
           "Encounter",
@@ -82767,6 +84862,10 @@
       "gurgle"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -90733,6 +92832,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Priest Robe listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Thick Skin",
+            "1 of 2",
+            "3",
+            "50",
+            "50"
+          ],
+          [
+            "Thick Skin",
+            "2 of 2",
+            "8",
+            "50",
+            "100"
+          ]
+        ],
+        "links": [
+          [
+            "Thick Skin",
+            "thick-skin"
+          ]
+        ]
+      },
+      {
         "title": "Shops",
         "columns": [
           "Shop",
@@ -90767,6 +92900,10 @@
       "shop-joans-garments"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -90944,6 +93081,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Progrite 2h Sword listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Crusader",
+            "1 of 2",
+            "15",
+            "4",
+            "4"
+          ],
+          [
+            "Crusader",
+            "2 of 2",
+            "40",
+            "4",
+            "8"
+          ]
+        ],
+        "links": [
+          [
+            "Crusader",
+            "crusader"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -91012,6 +93183,10 @@
       "king-onyx-dragon"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -91794,6 +93969,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Progrite Dagger listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Sacred Strike",
+            "1 of 2",
+            "15",
+            "167",
+            "167"
+          ],
+          [
+            "Sacred Strike",
+            "2 of 2",
+            "45",
+            "167",
+            "334"
+          ]
+        ],
+        "links": [
+          [
+            "Sacred Strike",
+            "sacred-strike"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -91852,6 +94061,10 @@
       "blue-dragon"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -92007,6 +94220,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Progrite Full Helm listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Protector of Progryn",
+            "1 of 2",
+            "15",
+            "3",
+            "3"
+          ],
+          [
+            "Protector of Progryn",
+            "2 of 2",
+            "45",
+            "3",
+            "6"
+          ]
+        ],
+        "links": [
+          [
+            "Protector of Progryn",
+            "protector-of-progryn"
+          ]
+        ]
+      },
+      {
         "title": "Conditional set bonuses",
         "columns": [
           "Ability",
@@ -92057,6 +94304,10 @@
       "greater-demon"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -92212,6 +94463,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Progrite Med Helm listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Penance",
+            "1 of 2",
+            "10",
+            "167",
+            "167"
+          ],
+          [
+            "Penance",
+            "2 of 2",
+            "35",
+            "167",
+            "334"
+          ]
+        ],
+        "links": [
+          [
+            "Penance",
+            "penance"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -92264,6 +94549,10 @@
       "lesser-demon"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -92548,6 +94837,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Progrite Scimitar listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Fanaticism",
+            "1 of 2",
+            "10",
+            "280",
+            "280"
+          ],
+          [
+            "Fanaticism",
+            "2 of 2",
+            "30",
+            "280",
+            "560"
+          ]
+        ],
+        "links": [
+          [
+            "Fanaticism",
+            "fanaticism"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -92580,6 +94903,10 @@
       "fanaticism"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -93472,6 +95799,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Pyreshell Shield listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Pyreshell Ward",
+            "1 of 2",
+            "15",
+            "5",
+            "5"
+          ],
+          [
+            "Pyreshell Ward",
+            "2 of 2",
+            "45",
+            "5",
+            "10"
+          ]
+        ],
+        "links": [
+          [
+            "Pyreshell Ward",
+            "pyreshell-ward"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -93504,6 +95865,10 @@
       "raw-frog"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -98106,6 +100471,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Redberry Pie listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Sweet Tooth",
+            "1 of 2",
+            "10",
+            "400",
+            "400"
+          ],
+          [
+            "Sweet Tooth",
+            "2 of 2",
+            "25",
+            "400",
+            "800"
+          ]
+        ],
+        "links": [
+          [
+            "Sweet Tooth",
+            "sweet-tooth"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -98137,6 +100536,10 @@
       "sweet-tooth"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -98586,6 +100989,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Royal Cape listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Patronage",
+            "1 of 2",
+            "10",
+            "2",
+            "2"
+          ],
+          [
+            "Patronage",
+            "2 of 2",
+            "25",
+            "2",
+            "4"
+          ]
+        ],
+        "links": [
+          [
+            "Patronage",
+            "patronage"
+          ]
+        ]
+      },
+      {
         "title": "Combat drops",
         "columns": [
           "Encounter",
@@ -98616,6 +101053,10 @@
       "gurgle"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -98886,6 +101327,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Rubber Boots listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Soft Landing",
+            "1 of 2",
+            "5",
+            "1",
+            "1"
+          ],
+          [
+            "Soft Landing",
+            "2 of 2",
+            "15",
+            "1",
+            "2"
+          ]
+        ],
+        "links": [
+          [
+            "Soft Landing",
+            "soft-landing"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -98941,6 +101416,10 @@
       "gurgle"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -100349,6 +102828,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Salted Mitts listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Salt Cure",
+            "1 of 2",
+            "5",
+            "11",
+            "11"
+          ],
+          [
+            "Salt Cure",
+            "2 of 2",
+            "20",
+            "11",
+            "22"
+          ]
+        ],
+        "links": [
+          [
+            "Salt Cure",
+            "salt-cure"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -100383,6 +102896,10 @@
       "del-sigil"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -100905,6 +103422,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Sanglewood Staff listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Forbidden Magic",
+            "1 of 2",
+            "20",
+            "1",
+            "1"
+          ],
+          [
+            "Forbidden Magic",
+            "2 of 2",
+            "55",
+            "1",
+            "2"
+          ]
+        ],
+        "links": [
+          [
+            "Forbidden Magic",
+            "forbidden-magic"
+          ]
+        ]
+      },
+      {
         "title": "Combat drops",
         "columns": [
           "Encounter",
@@ -100965,6 +103516,10 @@
       "forbidden-magic"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -101100,6 +103655,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Sanguine Boots listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Sanguine Harvest",
+            "1 of 2",
+            "15",
+            "3",
+            "3"
+          ],
+          [
+            "Sanguine Harvest",
+            "2 of 2",
+            "40",
+            "3",
+            "6"
+          ]
+        ],
+        "links": [
+          [
+            "Sanguine Harvest",
+            "sanguine-harvest"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -101154,6 +103743,10 @@
       "sanguine-harvest"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -102047,6 +104640,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Scarab Cache listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Gilded Pockets",
+            "1 of 2",
+            "5",
+            "5",
+            "5"
+          ],
+          [
+            "Gilded Pockets",
+            "2 of 2",
+            "15",
+            "5",
+            "10"
+          ]
+        ],
+        "links": [
+          [
+            "Gilded Pockets",
+            "gilded-pockets"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -102079,6 +104706,10 @@
       "ner-sigil"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -102204,6 +104835,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Scarab Satchel listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Shell Pockets",
+            "1 of 2",
+            "3",
+            "3",
+            "3"
+          ],
+          [
+            "Shell Pockets",
+            "2 of 2",
+            "8",
+            "3",
+            "6"
+          ]
+        ],
+        "links": [
+          [
+            "Shell Pockets",
+            "shell-pockets"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -102237,6 +104902,10 @@
       "del-sigil"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -103211,6 +105880,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Serpent Quiver listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Serpent's Return",
+            "1 of 2",
+            "10",
+            "33",
+            "33"
+          ],
+          [
+            "Serpent's Return",
+            "2 of 2",
+            "35",
+            "33",
+            "66"
+          ]
+        ],
+        "links": [
+          [
+            "Serpent's Return",
+            "serpents-return"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -103244,6 +105947,10 @@
       "coins"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -104096,6 +106803,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Shell of Ka listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Scarab's Plea",
+            "1 of 2",
+            "10",
+            "7",
+            "7"
+          ],
+          [
+            "Scarab's Plea",
+            "2 of 2",
+            "30",
+            "7",
+            "14"
+          ]
+        ],
+        "links": [
+          [
+            "Scarab's Plea",
+            "scarabs-plea"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -104129,6 +106870,10 @@
       "del-sigil"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -105577,6 +108322,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Skull Shield listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Death's Bargain",
+            "1 of 2",
+            "15",
+            "3",
+            "3"
+          ],
+          [
+            "Death's Bargain",
+            "2 of 2",
+            "40",
+            "3",
+            "6"
+          ]
+        ],
+        "links": [
+          [
+            "Death's Bargain",
+            "deaths-bargain"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -105631,6 +108410,10 @@
       "deaths-bargain"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -105757,6 +108540,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Slime Torso listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Rubber Body",
+            "1 of 2",
+            "10",
+            "2",
+            "2"
+          ],
+          [
+            "Rubber Body",
+            "2 of 2",
+            "30",
+            "2",
+            "4"
+          ]
+        ],
+        "links": [
+          [
+            "Rubber Body",
+            "rubber-body"
+          ]
+        ]
+      },
+      {
         "title": "Combat drops",
         "columns": [
           "Encounter",
@@ -105787,6 +108604,10 @@
       "gurgle"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -110810,6 +113631,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Staff listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Wind Strike",
+            "1 of 2",
+            "5",
+            "5,000",
+            "5,000"
+          ],
+          [
+            "Wind Strike",
+            "2 of 2",
+            "15",
+            "5,000",
+            "10,000"
+          ]
+        ],
+        "links": [
+          [
+            "Wind Strike",
+            "wind-strike"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -110908,6 +113763,10 @@
       "shop-merrics-magic"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -112809,6 +115668,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Shovel listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Mudwright",
+            "1 of 2",
+            "10",
+            "125",
+            "125"
+          ],
+          [
+            "Mudwright",
+            "2 of 2",
+            "25",
+            "125",
+            "250"
+          ]
+        ],
+        "links": [
+          [
+            "Mudwright",
+            "mudwright"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -112841,6 +115734,10 @@
       "willow-logs"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -113097,6 +115994,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Steel Sq Shield listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Shield Wall",
+            "1 of 2",
+            "10",
+            "5,000",
+            "5,000"
+          ],
+          [
+            "Shield Wall",
+            "2 of 2",
+            "30",
+            "5,000",
+            "10,000"
+          ]
+        ],
+        "links": [
+          [
+            "Shield Wall",
+            "shield-wall"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -113129,6 +116060,10 @@
       "steel-bar"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -118447,6 +121382,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Telekinetic Gloves listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Telegrab Loot",
+            "1 of 2",
+            "15",
+            "8",
+            "8"
+          ],
+          [
+            "Telegrab Loot",
+            "2 of 2",
+            "45",
+            "8",
+            "16"
+          ]
+        ],
+        "links": [
+          [
+            "Telegrab Loot",
+            "telegrab-loot"
+          ]
+        ]
+      },
+      {
         "title": "Combat drops",
         "columns": [
           "Encounter",
@@ -118496,6 +121465,10 @@
       "ice-warrior"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -126988,6 +129961,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Wedding Band listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Til Death Do Us Part",
+            "1 of 2",
+            "10",
+            "2",
+            "2"
+          ],
+          [
+            "Til Death Do Us Part",
+            "2 of 2",
+            "30",
+            "2",
+            "4"
+          ]
+        ],
+        "links": [
+          [
+            "Til Death Do Us Part",
+            "til-death-do-us-part"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -127043,6 +130050,10 @@
       "gurgle"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Public game ring data and original icons · November 24, 2026",
         "./assets/game-data/rings-2026-11-24.json"
@@ -127624,6 +130635,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Willow Bow listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "At Any Cost",
+            "1 of 2",
+            "5",
+            "2,000",
+            "2,000"
+          ],
+          [
+            "At Any Cost",
+            "2 of 2",
+            "15",
+            "2,000",
+            "4,000"
+          ]
+        ],
+        "links": [
+          [
+            "At Any Cost",
+            "at-any-cost"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -127660,6 +130705,10 @@
       }
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -129030,6 +132079,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Wizard's Hat listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Quick Hex",
+            "1 of 2",
+            "5",
+            "7",
+            "7"
+          ],
+          [
+            "Quick Hex",
+            "2 of 2",
+            "20",
+            "7",
+            "14"
+          ]
+        ],
+        "links": [
+          [
+            "Quick Hex",
+            "quick-hex"
+          ]
+        ]
+      },
+      {
         "title": "Combat drops",
         "columns": [
           "Encounter",
@@ -129060,6 +132143,10 @@
       "imp"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -129224,6 +132311,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Wizard's Robes listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Focus",
+            "1 of 2",
+            "15",
+            "3",
+            "3"
+          ],
+          [
+            "Focus",
+            "2 of 2",
+            "40",
+            "3",
+            "6"
+          ]
+        ],
+        "links": [
+          [
+            "Focus",
+            "focus"
+          ]
+        ]
+      },
+      {
         "title": "Combat drops",
         "columns": [
           "Encounter",
@@ -129313,6 +132434,10 @@
       "tomb-sorcerer"
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
@@ -130510,6 +133635,40 @@
         ]
       },
       {
+        "title": "Ability limit-break costs",
+        "generatedItemLimitBreaks": true,
+        "description": "Copies of Yew Bow listed below are consumed for each ability limit break. The total is per ability and excludes any copy you keep equipped. Each ability has its own investment; paying for one does not pay for another. Limit breaks raise the ability’s level cap, rather than the item’s stats, and do not grant ability XP. You can invest before reaching the displayed cap; keep leveling afterward to learn the ability permanently.",
+        "columns": [
+          "Ability",
+          "Limit break",
+          "Level cap before break",
+          "Copies consumed for this break",
+          "Total copies consumed"
+        ],
+        "rows": [
+          [
+            "Sniper",
+            "1 of 2",
+            "10",
+            "3,000",
+            "3,000"
+          ],
+          [
+            "Sniper",
+            "2 of 2",
+            "25",
+            "3,000",
+            "6,000"
+          ]
+        ],
+        "links": [
+          [
+            "Sniper",
+            "sniper"
+          ]
+        ]
+      },
+      {
         "title": "Activities and recipes",
         "columns": [
           "Activity",
@@ -130571,6 +133730,10 @@
       }
     ],
     "sources": [
+      [
+        "Item limit-break costs and client rules · December 4, 2026",
+        "./assets/game-data/item-limit-breaks-2026-12-04.json"
+      ],
       [
         "Equipment audit, definitions and original artwork · November 24, 2026",
         "./assets/game-data/equipment-2026-11-24.json"
