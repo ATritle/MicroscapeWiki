@@ -171,6 +171,8 @@ h3 { margin-bottom: 6px; font-size: 17px; }
 .pet-map-explainer { display: block; max-width: 92ch; }
 .leaderboard-controls { display: grid; grid-template-columns: 1fr 1.2fr 1fr auto; align-items: end; gap: 12px; margin: 24px 0 8px; }
 .leaderboard-controls label { display: grid; gap: 7px; font-size: 13px; font-weight: 600; min-width: 0; }
+.leaderboard-controls [hidden] { display: none; }
+.leaderboard-results [data-community-player] { min-width: 160px; }
 .leaderboard-controls input, .leaderboard-controls select { min-width: 0; width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--bg); color: var(--text); font: inherit; }
 .leaderboard-help, .leaderboard-status { color: var(--muted); font-size: 14px; }
 .leaderboard-status { margin: 20px 0; }

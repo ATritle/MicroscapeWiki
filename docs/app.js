@@ -1,6 +1,6 @@
 import {communityApiBase} from "./api-config.js?v=community-api-20261119";
 import {trackPageView} from "./analytics.js?v=ga4-20261123";
-import {renderLeaderboards} from "./leaderboards.js?v=ranked-communities-20261124";
+import {renderLeaderboards} from "./leaderboards.js?v=community-rankings-20261216";
 import {renderActivityPlanner} from "./queue-planner.js?v=activity-filter-20261129";
 import {renderMembershipQueue} from "./membership-queue.js?v=planner-icons-20261128";
 import { guides } from "./guides.js?v=all-activities-20261127";

@@ -39,7 +39,7 @@ export function pageMetadata(route, byId, groups) {
   const tools = {
     "live-drops":["Live Twitch Drops", "Find active Microscape Audience Favor festivals, Dungeon Key drops and Twitch channels offering 1.3× Energy."],
     "player-lookup":["Player Lookup", "Look up a Microscape player’s public skills, stats and equipped gear."],
-    leaderboards:["Leaderboards", "Browse official Microscape player rankings by total level or any skill, globally or within a Twitch community."],
+    leaderboards:["Leaderboards", "Browse Microscape player rankings with home communities, and compare Twitch communities by their ranked players’ combined total levels or any skill."],
     "activity-comparison":["Activity Comparison", "Compare Microscape training activities using your player’s levels and gear, with estimated XP per hour, hit chances and requirements."],
     "gear-comparison":["Gear and Loadout Comparison", "Compare a Microscape player’s equipment, abilities and potions. Preview gear, check requirements and estimate stats and combat XP per hour."],
     bazaar:["Live Bazaar", "Search Microscape Bazaar buy and sell orders, prices and trading guides."],

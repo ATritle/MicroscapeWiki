@@ -300,6 +300,23 @@ every minute while visible and cancels pending work when navigating away.
 `node scripts/check-leaderboards.mjs` verifies these rules. The local preview
 serves these same endpoints using only public game reads.
 
+The leaderboard also has a **Community rankings** view. Its wiki score sums
+the selected-skill levels (overall: total levels) of the top 100 returned
+players in each official community list. It shows the included player count,
+average level, tied ranks and 100-player cap. Failed community checks are
+excluded and make the comparison explicitly provisional. Search filters the
+display without renumbering ranks; each community links to its player board.
+
+The player table's **Community** column matches players against those same
+official lists, which represent home communities under the October 6 game
+rules. Public-profile allegiances are not used to infer a home. Missing or
+conflicting matches remain unavailable rather than selecting a community.
+`docs/community-rankings.js` reads at most four lists concurrently and retains
+successful lists for five minutes in memory (at most 260 lists). No user data
+is persisted and no profiles or authenticated game connections are queried.
+Page navigation and skill changes cancel remaining requests. The existing
+leaderboard check includes aggregation, cache, failure and UI regressions.
+
 ## Site analytics
 
 `docs/analytics.js` connects the separate Microscape Wiki GA4 property using the
