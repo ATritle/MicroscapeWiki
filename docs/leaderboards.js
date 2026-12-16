@@ -1,5 +1,5 @@
 import {communityApiBase} from "./api-config.js?v=community-api-20261119";
-import {collectCommunityBoards} from "./community-rankings.js?v=community-rankings-20261216";
+import {collectCommunityBoards} from "./community-rankings.js?v=community-averages-20261216";
 import {collectPlayerHomes} from "./player-home.js?v=home-achievements-20261216";
 export const leaderboardSkills = [["all","Overall · Total levels"],["attack","Attack"],["strength","Strength"],["defense","Defense"],["evilMagic","Evil Magic"],["ranged","Ranged"],["piety","Piety"],["woodcutting","Woodcutting"],["firemaking","Firemaking"],["fishing","Fishing"],["cooking","Cooking"],["mining","Mining"],["smithing","Smithing"],["crafting","Crafting"],["goodMagic","Good Magic"],["fletching","Fletching"],["herblaw","Herblaw"]];
 const numericId=/^[1-9][0-9]{0,24}$/;
@@ -42,12 +42,12 @@ export function renderLeaderboards({main,element:e,crumbs,footer,initialParams="
   const communityLabel=e("label",{},"Twitch community",communitySelect);
   communityLabel.hidden=currentView==="communities";
   main.append(e("article",{class:"leaderboards-page"},crumbs(null,"Leaderboards"),e("h1",{},"Leaderboards"),
-    e("p",{class:"intro"},"Compare players and Twitch communities by total levels or any skill. Open a community to see its player rankings."),
+    e("p",{class:"intro"},"Compare players by total levels or any skill, and communities by their ranked players’ average level. Open a community to see its player rankings."),
     e("div",{class:"actions","aria-label":"Leaderboard views"},playersTab,communitiesTab),
     e("div",{class:"leaderboard-controls"},e("label",{},"Find a community",communitySearch),communityLabel,e("label",{},"Rank by",skillSelect),refresh),
     communityStatus,status,standingsStatus,results,
     e("p",{class:"leaderboard-help"},"Ranks and levels come directly from the game for the selected community and skill. Overall means total skill levels. The public lists currently return up to 200 global players or 100 players per community, and may add a selected player’s row. Missing ranks are not treated as zero. This is not a complete player directory."),
-    e("p",{class:"leaderboard-help"},"Community totals add the levels of up to 100 ranked players returned for each community, not every member. They are a wiki comparison of the official lists, not an official game-wide community score. Tied totals share a rank. Failed checks are excluded and make ranks provisional."),
+    e("p",{class:"leaderboard-help"},"Community rank uses average level: combined total levels divided by ranked players included, or average skill level when a skill is selected. Higher averages rank first; equal averages share a rank. Averages use up to 100 players returned for each community, not every member. Ranks use unrounded averages; the table displays two decimal places. This is a wiki comparison of official lists. Failed checks are excluded and make ranks provisional."),
     e("p",{class:"leaderboard-help"},"The Community column first matches the game’s community highscores, then checks targeted player ranks for missing homes. A listed allegiance is only a candidate, never proof of a home. Smaller communities link to Twitch because their full rankings are not public. “Not returned” means the public checks could not identify a home; it does not mean the player has none."),
     e("p",{class:"leaderboard-help"},"Player ranks update every minute while this page is visible. Community totals and home-community matches refresh every five minutes. ",e("a",{href:"https://microscape.cc/play/",target:"_blank",rel:"noopener noreferrer"},"Open Microscape ↗"))),footer());
   function fillCommunities() {
@@ -131,9 +131,9 @@ export function renderLeaderboards({main,element:e,crumbs,footer,initialParams="
     if(!standings||standings.skillId!==currentSkill){results.replaceChildren(heading,e("p",{},standingsProgress||"Loading community rankings…"));return;}
     const q=communitySearch.value.trim().toLocaleLowerCase();
     const matches=standings.rows.filter(c=>!q||c.name.toLocaleLowerCase().includes(q)||c.channel?.includes(q));
-    const summary=e("p",{class:"leaderboard-help"},(standings.complete?"":"Provisional ranks · ")+number.format(standings.completed)+" of "+number.format(standings.total)+" communities checked successfully. Select a community to open its player rankings.");
-    const table=e("table",{},e("thead",{},e("tr",{},...["Rank","Community",currentSkill==="all"?"Combined total levels":"Combined skill levels","Ranked players included",currentSkill==="all"?"Average total level":"Average skill level"].map(label=>e("th",{scope:"col"},label)))),
-      e("tbody",{},...matches.map(c=>e("tr",{},e("td",{},"#"+number.format(c.rank)),e("td",{},e("a",{href:"/leaderboards/?"+new URLSearchParams({community:c.id,...(currentSkill!=="all"?{skill:currentSkill}:{})})},c.name)),e("td",{},number.format(c.totalLevel)),e("td",{},number.format(c.players)+(c.atLimit?" (100-player limit)":"")),e("td",{},number.format(Math.round(c.averageLevel*10)/10))))));
+    const summary=e("p",{class:"leaderboard-help"},(standings.complete?"":"Provisional ranks · ")+number.format(standings.completed)+" of "+number.format(standings.total)+" communities checked successfully. Ranked by highest "+(currentSkill==="all"?"average total level":"average skill level")+" per included player. Select a community to open its player rankings.");
+    const table=e("table",{},e("thead",{},e("tr",{},...["Rank","Community",currentSkill==="all"?"Average total level ↓":"Average skill level ↓","Ranked players included",currentSkill==="all"?"Combined total levels":"Combined skill levels"].map(label=>e("th",{scope:"col"},label)))),
+      e("tbody",{},...matches.map(c=>e("tr",{},e("td",{},"#"+number.format(c.rank)),e("td",{},e("a",{href:"/leaderboards/?"+new URLSearchParams({community:c.id,...(currentSkill!=="all"?{skill:currentSkill}:{})})},c.name)),e("td",{},c.averageLevel.toLocaleString("en",{minimumFractionDigits:2,maximumFractionDigits:2})),e("td",{},number.format(c.players)+(c.atLimit?" (100-player limit)":"")),e("td",{},number.format(c.totalLevel))))));
     results.replaceChildren(heading,summary,...(matches.length?[e("div",{class:"table-wrap",tabindex:"0",role:"region","aria-label":"Community rankings"},table)]:[e("p",{},"No communities match this search.")]));
   }
   async function loadStandings() {

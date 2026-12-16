@@ -17,9 +17,9 @@ export function summarizeCommunities(communities, boards, skillId) {
       homes.get(player.id).push(board.communityId);
     }
   }
-  rows.sort((a,b) => b.totalLevel - a.totalLevel || a.name.localeCompare(b.name));
-  let previousTotal, rank;
-  rows.forEach((row,index) => {if (row.totalLevel !== previousTotal) rank = index + 1; row.rank = rank; previousTotal = row.totalLevel;});
+  rows.sort((a,b) => b.averageLevel - a.averageLevel || a.name.localeCompare(b.name));
+  let previousAverage, rank;
+  rows.forEach((row,index) => {if (row.averageLevel !== previousAverage) rank = index + 1; row.rank = rank; previousAverage = row.averageLevel;});
   return {skillId, rows, homes, complete:boards.length === communities.length,
     checkedAt:boards.length ? Math.min(...boards.map(board => board.checkedAt)) : null};
 }

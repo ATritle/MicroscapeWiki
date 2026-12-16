@@ -8,8 +8,13 @@ const board=(communityId,ranking,skillId="all")=>({communityId,skillId,checkedAt
 const player=(id,rank,level)=>({id,rank,level,name:"Player "+id});
 const boards=[board("701",[player("10",1,50),player("20",2,40),player("90",999,99999)]),board("702",[player("30",1,90)]),board("703",[player("40",1,60)])];
 const summary=summarizeCommunities(communities,boards,"all");
-assert.deepEqual(summary.rows.map(r=>[r.name,r.totalLevel,r.rank]),[["Alpha",90,1],["Beta",90,1],["Gamma",60,3]]);
-assert.equal(summary.rows[0].averageLevel,45);assert.equal(summary.rows[0].players,2);
+assert.deepEqual(summary.rows.map(r=>[r.name,r.totalLevel,r.averageLevel,r.rank]),[["Beta",90,90,1],["Gamma",60,60,2],["Alpha",90,45,3]],"Rank by per-player average, not community size or combined totals");
+assert.equal(summary.rows[2].averageLevel,45);assert.equal(summary.rows[2].players,2);
+const tied=summarizeCommunities(communities,[boards[0],board("702",[player("30",1,45)]),board("703",[player("40",1,30)])],"all");
+assert.deepEqual(tied.rows.map(r=>r.rank),[1,1,3],"Equal averages tie even with different player counts and totals");
+const precise=summarizeCommunities(communities,[board("701",Array.from({length:99},(_,i)=>player(String(i+1),i+1,i===0?2:1))),board("702",Array.from({length:100},(_,i)=>player(String(i+101),i+1,i===0?2:1)))],"all");
+assert.equal(precise.rows[0].id,"701","Unrounded averages determine ordering even when both display as 1.01");assert.deepEqual(precise.rows.map(r=>r.rank),[1,2]);
+const skillAverage=summarizeCommunities(communities,boards.map(b=>({...b,skillId:"fishing"})),"fishing");assert.deepEqual(skillAverage.rows.map(r=>r.id),["702","703","701"]);
 assert.deepEqual(summary.homes.get("10"),["701"]);assert(!summary.homes.has("90"),"Selected-player rows beyond rank 100 do not inflate totals");
 assert(summary.complete);assert(!summarizeCommunities(communities,boards.slice(0,2),"all").complete);
 assert.throws(()=>summarizeCommunities(communities,[boards[0],boards[0]],"all"),/unreadable/);
@@ -48,7 +53,8 @@ try {
  assert.equal(tab.getAttribute("aria-pressed"),"true");assert(window.location.search.includes("view=communities"));
  assert.equal(document.querySelectorAll('[aria-label="Community rankings"] tbody tr').length,3);
  const search=document.querySelector('input[type="search"]');search.value="gamma";search.dispatchEvent(new window.Event("input"));
- const row=document.querySelector('[aria-label="Community rankings"] tbody tr');assert(row.textContent.includes("#3"));assert(row.textContent.includes("Gamma"));
+ const row=document.querySelector('[aria-label="Community rankings"] tbody tr');assert(row.textContent.includes("#2"));assert(row.textContent.includes("Gamma"));
+ assert.deepEqual([...row.querySelectorAll('td')].map(c=>c.textContent),["#2","Gamma","60.00","1","60"]);
  assert.equal(document.querySelectorAll('[aria-label="Community rankings"] tbody tr').length,1,"Search keeps original ranks rather than renumbering results");
 } finally {dispose?.();Object.assign(globalThis,old);}
 console.log("Passed: community totals, ties, averages, top-100 limits, selected-row exclusion, ambiguous homes, partial failures, bounded requests, cache expiry, manual refresh, cancellation, linked home-community column, view switching and ranked search.");

@@ -1,6 +1,6 @@
 import {communityApiBase} from "./api-config.js?v=community-api-20261119";
 import {trackPageView} from "./analytics.js?v=ga4-20261123";
-import {renderLeaderboards} from "./leaderboards.js?v=home-achievements-20261216";
+import {renderLeaderboards} from "./leaderboards.js?v=community-averages-20261216";
 import {renderActivityPlanner} from "./queue-planner.js?v=activity-filter-20261129";
 import {renderMembershipQueue} from "./membership-queue.js?v=planner-icons-20261128";
 import { guides } from "./guides.js?v=all-activities-20261127";
@@ -10,7 +10,7 @@ import { tutorials } from "./tutorials.js?v=release-20261119";
 import { buildPetEntries } from "./pets.js?v=release-20261119";
 import { itemIcons, itemIconGroups } from "./item-icons.js?v=equipment-20261124";
 import { renderPlayerLookup } from "./player-lookup.js?v=planner-icons-20261128";
-import {publicUrl, legacyRoute, pageMetadata, updateMetadata} from "./seo.js?v=home-achievements-20261216";
+import {publicUrl, legacyRoute, pageMetadata, updateMetadata} from "./seo.js?v=community-averages-20261216";
 import {lookupXpPlayer, lookupXpSuggestions, xpPlayerProgress, xpSkills} from "./xp-player.js?v=hypothetical-20261121";
 import {spriteMotion,prepareSpriteFrame,stopSpritePreviews} from "./sprite-animation.js?v=equipment-20261124";
 import {renderWorldMap} from "./world-map.js?v=map-food-search-20261121";
