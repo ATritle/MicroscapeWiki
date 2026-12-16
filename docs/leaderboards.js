@@ -1,5 +1,6 @@
 import {communityApiBase} from "./api-config.js?v=community-api-20261119";
 import {collectCommunityBoards} from "./community-rankings.js?v=community-rankings-20261216";
+import {collectPlayerHomes} from "./player-home.js?v=home-achievements-20261216";
 export const leaderboardSkills = [["all","Overall · Total levels"],["attack","Attack"],["strength","Strength"],["defense","Defense"],["evilMagic","Evil Magic"],["ranged","Ranged"],["piety","Piety"],["woodcutting","Woodcutting"],["firemaking","Firemaking"],["fishing","Fishing"],["cooking","Cooking"],["mining","Mining"],["smithing","Smithing"],["crafting","Crafting"],["goodMagic","Good Magic"],["fletching","Fletching"],["herblaw","Herblaw"]];
 const numericId=/^[1-9][0-9]{0,24}$/;
 const number=new Intl.NumberFormat("en");
@@ -25,6 +26,8 @@ export function renderLeaderboards({main,element:e,crumbs,footer,initialParams="
   if(!skills.has(currentSkill))currentSkill="all";
   let communities=[],disposed=false,controller,communityController,lastSnapshot;
   let standings,standingsController,standingsStarted=0,standingsProgress="",forceStandings=false;
+  let homesController,forceHomes=false;
+  const targetedHomes=new Map();
   let revealSelection=player!=="0",revealFrame;
   const communitySearch=e("input",{type:"search",placeholder:"Search ranked communities…","aria-label":"Find a Twitch community"});
   const communitySelect=e("select",{"aria-label":"Twitch community"},e("option",{value:"all"},"All communities · Global"));
@@ -45,7 +48,7 @@ export function renderLeaderboards({main,element:e,crumbs,footer,initialParams="
     communityStatus,status,standingsStatus,results,
     e("p",{class:"leaderboard-help"},"Ranks and levels come directly from the game for the selected community and skill. Overall means total skill levels. The public lists currently return up to 200 global players or 100 players per community, and may add a selected player’s row. Missing ranks are not treated as zero. This is not a complete player directory."),
     e("p",{class:"leaderboard-help"},"Community totals add the levels of up to 100 ranked players returned for each community, not every member. They are a wiki comparison of the official lists, not an official game-wide community score. Tied totals share a rank. Failed checks are excluded and make ranks provisional."),
-    e("p",{class:"leaderboard-help"},"The Community column is matched from the game’s community highscores, which use a player’s home community. It does not indicate their current world or all their allegiances. An unlisted match is shown as unavailable."),
+    e("p",{class:"leaderboard-help"},"The Community column first matches the game’s community highscores, then checks targeted player ranks for missing homes. A listed allegiance is only a candidate, never proof of a home. Smaller communities link to Twitch because their full rankings are not public. “Not returned” means the public checks could not identify a home; it does not mean the player has none."),
     e("p",{class:"leaderboard-help"},"Player ranks update every minute while this page is visible. Community totals and home-community matches refresh every five minutes. ",e("a",{href:"https://microscape.cc/play/",target:"_blank",rel:"noopener noreferrer"},"Open Microscape ↗"))),footer());
   function fillCommunities() {
     const q=communitySearch.value.trim().toLocaleLowerCase();
@@ -74,6 +77,7 @@ export function renderLeaderboards({main,element:e,crumbs,footer,initialParams="
         e("td",{},e("a",{href:"/player-lookup/?"+new URLSearchParams({name:row.name})},row.name),...(row.id===player?[e("span",{class:"leaderboard-selected-label"},"Selected player")]:[])),communityCell(row,snapshot),e("td",{},number.format(row.level))))));
     results.replaceChildren(heading,caption,e("div",{class:"table-wrap",tabindex:"0",role:"region","aria-label":"Player rankings"},table));
     updateCommunityCells();
+    loadHomes();
     if(revealSelection&&selected&&!globalThis.__WIKI_PRERENDER__) {
       cancelAnimationFrame(revealFrame);
       revealFrame=requestAnimationFrame(()=>{
@@ -92,17 +96,34 @@ export function renderLeaderboards({main,element:e,crumbs,footer,initialParams="
     if(ids.length===1) {
       const community=communities.find(c=>c.id===ids[0]);
       cell.append(e("a",{href:"/leaderboards/?"+new URLSearchParams({community:ids[0],...(snapshot.skillId!=="all"?{skill:snapshot.skillId}:{})})},community?.name||"Selected community"));
-    } else cell.textContent=standingsController?"Checking…":ids.length>1?"Multiple matches; refresh to verify":"Unavailable";
+      cell.setAttribute("data-home-verified","");
+    } else {
+      const fallback=targetedHomes.get(row.id);
+      if(fallback?.status==="verified") {
+        const home=fallback.community,label=home.name||"Community "+home.id;
+        if(typeof home.channel==="string"&&/^[a-z0-9_]{1,25}$/.test(home.channel))cell.append(e("a",{href:"https://www.twitch.tv/"+home.channel,target:"_blank",rel:"noopener noreferrer"},label+" ↗"));
+        else cell.append(e("span",{},label));
+        cell.setAttribute("data-home-verified","");
+      }else cell.textContent=standingsController||homesController&&!fallback?"Checking…":fallback?.status==="not-returned"?"Not returned":fallback?.status==="ambiguous"||ids.length>1?"Multiple matches; refresh to verify":"Unavailable";
+    }
     return cell;
   }
   function updateCommunityCells() {
     if(currentView!=="players"||!lastSnapshot)return;
     for(const cell of results.querySelectorAll("[data-community-player]")) {
       const row=lastSnapshot.ranking.find(row=>row.id===cell.getAttribute("data-community-player"));
-      if(row)cell.replaceChildren(...communityCell(row,lastSnapshot).childNodes);
+      if(row){const replacement=communityCell(row,lastSnapshot);cell.replaceChildren(...replacement.childNodes);cell.toggleAttribute("data-home-verified",replacement.hasAttribute("data-home-verified"));}
     }
     const coverage=results.querySelector(".leaderboard-community-coverage");
-    if(coverage)coverage.textContent=standingsController?" Home communities: checking…":" Home communities matched: "+results.querySelectorAll("[data-community-player] a").length+" / "+lastSnapshot.ranking.length+".";
+    if(coverage)coverage.textContent=" Home communities matched: "+results.querySelectorAll("[data-home-verified]").length+" / "+lastSnapshot.ranking.length+(standingsController?" · Checking community lists…":homesController?" · Checking additional homes…":".");
+  }
+  async function loadHomes() {
+    if(disposed||homesController||standingsController||currentView!=="players"||!lastSnapshot||lastSnapshot.communityId!=="all"||standings?.skillId!==lastSnapshot.skillId)return;
+    const ids=lastSnapshot.ranking.filter(row=>(standings.homes.get(row.id)||[]).length!==1).map(row=>row.id);
+    if(!ids.length)return;
+    const request=new AbortController();homesController=request;const force=forceHomes;forceHomes=false;updateCommunityCells();
+    try{await collectPlayerHomes({ids,signal:request.signal,force,readHome:(id,signal)=>read("player-home-community.json",{id},signal),onProgress:({id,data,error})=>{if(disposed||homesController!==request)return;targetedHomes.set(id,error?{status:"unavailable"}:data);updateCommunityCells();}});}
+    catch{}finally{if(homesController===request){homesController=null;updateCommunityCells();}}
   }
   function drawStandings() {
     status.textContent="Community comparison from official player rankings";
@@ -129,7 +150,7 @@ export function renderLeaderboards({main,element:e,crumbs,footer,initialParams="
       standings=data;standingsProgress="";
       standingsStatus.textContent="Community lists checked "+(data.checkedAt?new Date(data.checkedAt).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}):"just now")+" · "+data.completed+" / "+data.total+" available"+(data.complete?"":" · Some communities could not be checked; ranks are provisional. Refresh to retry.");
     } catch(error) {if(!disposed&&standingsController===request&&error.name!=="AbortError")standingsStatus.textContent="Community rankings are temporarily unavailable. Refresh to retry.";}
-    finally {if(standingsController===request){standingsController=null;updateCommunityCells();if(currentView==="communities")drawStandings();}}
+    finally {if(standingsController===request){standingsController=null;updateCommunityCells();if(currentView==="communities")drawStandings();else loadHomes();}}
   }
   function changeView(view) {
     currentView=view;playersTab.setAttribute("aria-pressed",String(view==="players"));communitiesTab.setAttribute("aria-pressed",String(view==="communities"));communityLabel.hidden=view==="communities";syncUrl();
@@ -164,10 +185,10 @@ export function renderLeaderboards({main,element:e,crumbs,footer,initialParams="
   }
   communitySearch.addEventListener("input",()=>{fillCommunities();if(currentView==="communities")drawStandings();});
   communitySelect.addEventListener("change",()=>{currentCommunity=communitySelect.value;syncUrl();load();});
-  skillSelect.addEventListener("change",()=>{standingsController?.abort();standingsController=null;standings=null;currentSkill=skillSelect.value;syncUrl();load();loadStandings();});
+  skillSelect.addEventListener("change",()=>{homesController?.abort();homesController=null;standingsController?.abort();standingsController=null;standings=null;currentSkill=skillSelect.value;syncUrl();load();loadStandings();});
   playersTab.addEventListener("click",()=>changeView("players"));communitiesTab.addEventListener("click",()=>changeView("communities"));
-  refresh.addEventListener("click",()=>{forceStandings=true;standingsStarted=0;standingsController?.abort();standingsController=null;if(!communityController)loadCommunities();load();loadStandings();});
+  refresh.addEventListener("click",()=>{forceHomes=true;homesController?.abort();homesController=null;forceStandings=true;standingsStarted=0;standingsController?.abort();standingsController=null;if(!communityController)loadCommunities();load();loadStandings();});
   const resume=()=>{if(!document.hidden)load();};
   let timer;if(!globalThis.__WIKI_PRERENDER__){if(currentCommunity!=="all")fillCommunities();loadCommunities();load();timer=setInterval(resume,60_000);document.addEventListener("visibilitychange",resume);}
-  return ()=>{disposed=true;controller?.abort();communityController?.abort();standingsController?.abort();if(revealFrame!=null)cancelAnimationFrame(revealFrame);clearInterval(timer);document.removeEventListener("visibilitychange",resume);};
+  return ()=>{disposed=true;controller?.abort();communityController?.abort();standingsController?.abort();homesController?.abort();if(revealFrame!=null)cancelAnimationFrame(revealFrame);clearInterval(timer);document.removeEventListener("visibilitychange",resume);};
 }

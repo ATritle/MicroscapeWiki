@@ -2,7 +2,7 @@
 // Twitch credentials on Cloudflare; this project contains neither.
 import {marketHistoryResponse,HistoryError} from "./market-history.js";
 import {rankingsResponse,RankingsError} from "./leaderboards.js";
-const rankingPaths = new Set(["/communities.json","/leaderboard.json","/player-ranks.json"]);
+const rankingPaths = new Set(["/communities.json","/leaderboard.json","/player-ranks.json","/player-home-community.json"]);
 const paths = new Set(["/drops.json", "/drops-backup.json", "/mzdunk.json", "/player.json", "/player-search.json", "/bazaar.json", "/bazaar-history.json", ...rankingPaths]);
 const origins = new Set(["https://microscapewiki.com", "https://www.microscapewiki.com"]);
 const itemIdPattern = /^[a-zA-Z0-9_-]{1,80}$/;

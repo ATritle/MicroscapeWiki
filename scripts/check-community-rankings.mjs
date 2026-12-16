@@ -32,7 +32,7 @@ const old={window:globalThis.window,document:globalThis.document,fetch:globalThi
 const {window,document}=parseHTML("<html><body><main></main></body></html>");
 window.location=new URL("https://microscapewiki.com/leaderboards/");window.history={replaceState(_state,_title,url){window.location=new URL(url,window.location);}};
 globalThis.window=window;globalThis.document=document;globalThis.setInterval=()=>0;globalThis.clearInterval=()=>{};
-globalThis.fetch=async(input)=>{const u=new URL(input);if(u.pathname.endsWith("communities.json"))return Response.json({checkedAt:100,communities});const id=u.searchParams.get("community");return Response.json(id==="all"?board("all",[player("10",1,50)]):boards.find(b=>b.communityId===id));};
+globalThis.fetch=async(input)=>{const u=new URL(input);if(u.pathname.endsWith("communities.json"))return Response.json({checkedAt:100,communities});if(u.pathname.endsWith("player-home-community.json")){const id=u.searchParams.get("id");return Response.json({checkedAt:100,playerId:id,status:id==="99"?"verified":"not-returned",community:id==="99"?{id:"799",name:"Small Home",channel:"small_home",overallRank:1}:null});}const id=u.searchParams.get("community");return Response.json(id==="all"?board("all",[player("10",1,50),player("99",2,45),player("98",3,44)]):boards.find(b=>b.communityId===id));};
 const e=(tag,attrs={},...children)=>{const node=document.createElement(tag);for(const [key,value]of Object.entries(attrs))node.setAttribute(key,value);node.append(...children);return node;};
 const main=document.querySelector("main");let dispose;
 try {
@@ -41,6 +41,9 @@ try {
  assert.deepEqual([...document.querySelectorAll('[aria-label="Player rankings"] th')].map(n=>n.textContent),["Rank","Player","Community","Total level"]);
  assert.equal(document.querySelector('[data-community-player="10"] a').textContent,"Alpha");
  assert(document.querySelector('[data-community-player="10"] a').getAttribute("href").includes("community=701"));
+ assert.equal(document.querySelector('[data-community-player="99"] a').getAttribute("href"),"https://www.twitch.tv/small_home","Targeted homes without public boards link to their channel");
+ assert.equal(document.querySelector('[data-community-player="98"]').textContent,"Not returned","Unconfirmed candidates must not become a guessed home");
+ assert.match(document.querySelector('.leaderboard-community-coverage').textContent,/2 \/ 3/);
  const tab=[...document.querySelectorAll("button")].find(b=>b.textContent==="Community rankings");tab.click();
  assert.equal(tab.getAttribute("aria-pressed"),"true");assert(window.location.search.includes("view=communities"));
  assert.equal(document.querySelectorAll('[aria-label="Community rankings"] tbody tr').length,3);

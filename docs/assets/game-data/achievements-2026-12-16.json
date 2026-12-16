@@ -1,0 +1,2354 @@
+{
+  "checkedAt": "2026-12-16",
+  "source": "https://microscape.cc/play/assets/index-BsSHHy-E.js",
+  "sha256": "228bbcdac7deb74e394e283dc124611450abc4dd7f9d7ba98fb141846f649878",
+  "groups": [
+    [
+      "general",
+      "General"
+    ],
+    [
+      "ability-magic",
+      "Spell & Prayer Mastery"
+    ],
+    [
+      "ability-other-1",
+      "Abilities Mastery I"
+    ],
+    [
+      "ability-other-2",
+      "Abilities Mastery II"
+    ],
+    [
+      "ability-other-3",
+      "Abilities Mastery III"
+    ],
+    [
+      "skills-apprentice",
+      "Skills: Apprentice"
+    ],
+    [
+      "skills-expert",
+      "Skills: Expert"
+    ],
+    [
+      "monster-mastery",
+      "Monster Mastery"
+    ],
+    [
+      "boss-mastery",
+      "Boss Mastery"
+    ],
+    [
+      "drop-collection",
+      "Drop Collection"
+    ],
+    [
+      "pet-collection",
+      "Pet Collection"
+    ]
+  ],
+  "achievements": [
+    {
+      "id": "milestone-first-weapon",
+      "name": "Equipped and Ready",
+      "description": "Equip your first weapon or tool",
+      "category": "general",
+      "requirement": {
+        "type": "any-weapon-equipped"
+      },
+      "rewards": {
+        "items": [
+          {
+            "itemId": "audienceFavor",
+            "quantity": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "milestone-journey-begins",
+      "name": "The Journey Begins",
+      "description": "Reach level 10 in any skill",
+      "category": "general",
+      "requirement": {
+        "type": "skill-level-any",
+        "level": 10
+      },
+      "rewards": {
+        "items": [
+          {
+            "itemId": "bazaarInvite",
+            "quantity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "milestone-first-ability",
+      "name": "Awakening Power",
+      "description": "Limit break your first ability",
+      "category": "general",
+      "requirement": {
+        "type": "any-ability-limit-broken"
+      },
+      "rewards": {
+        "items": [
+          {
+            "itemId": "audienceFavor",
+            "quantity": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "milestone-expert",
+      "name": "Rising Star",
+      "description": "Reach level 75 in any skill",
+      "category": "general",
+      "requirement": {
+        "type": "skill-level-any",
+        "level": 75
+      },
+      "rewards": {
+        "items": [
+          {
+            "itemId": "audienceFavor",
+            "quantity": 9
+          }
+        ]
+      }
+    },
+    {
+      "id": "mastery-mouse",
+      "name": "Mouse Mastery",
+      "description": "Defeat 200 mice",
+      "category": "monster-mastery",
+      "requirement": {
+        "type": "monster-kills",
+        "targets": [
+          "mouse"
+        ],
+        "count": 200
+      }
+    },
+    {
+      "id": "mastery-chicken",
+      "name": "Chicken Mastery",
+      "description": "Defeat 200 chickens",
+      "category": "monster-mastery",
+      "requirement": {
+        "type": "monster-kills",
+        "targets": [
+          "chicken"
+        ],
+        "count": 200
+      }
+    },
+    {
+      "id": "mastery-giant-rat",
+      "name": "Giant Rat Mastery",
+      "description": "Defeat 1000 giant rats",
+      "category": "monster-mastery",
+      "requirement": {
+        "type": "monster-kills",
+        "targets": [
+          "giant-rat"
+        ],
+        "count": 1000
+      }
+    },
+    {
+      "id": "mastery-cow",
+      "name": "Cow Mastery",
+      "description": "Defeat 1000 cows",
+      "category": "monster-mastery",
+      "requirement": {
+        "type": "monster-kills",
+        "targets": [
+          "cow"
+        ],
+        "count": 1000
+      }
+    },
+    {
+      "id": "mastery-imp",
+      "name": "Imp Mastery",
+      "description": "Defeat 1000 imps",
+      "category": "monster-mastery",
+      "requirement": {
+        "type": "monster-kills",
+        "targets": [
+          "imp"
+        ],
+        "count": 1000
+      }
+    },
+    {
+      "id": "mastery-insect-swarm",
+      "name": "Insect Swarm Mastery",
+      "description": "Defeat 1000 insect swarms",
+      "category": "monster-mastery",
+      "requirement": {
+        "type": "monster-kills",
+        "targets": [
+          "insect-swarm"
+        ],
+        "count": 1000
+      }
+    },
+    {
+      "id": "mastery-giant-scorpion",
+      "name": "Titan Scorpion Mastery",
+      "description": "Defeat 2500 titan scorpions",
+      "category": "monster-mastery",
+      "requirement": {
+        "type": "monster-kills",
+        "targets": [
+          "giant-scorpion"
+        ],
+        "count": 2500
+      }
+    },
+    {
+      "id": "mastery-goblin",
+      "name": "Goblin Mastery",
+      "description": "Defeat 2500 goblins",
+      "category": "monster-mastery",
+      "requirement": {
+        "type": "monster-kills",
+        "targets": [
+          "goblin"
+        ],
+        "count": 2500
+      }
+    },
+    {
+      "id": "mastery-snake",
+      "name": "Snake Mastery",
+      "description": "Defeat 2500 snakes",
+      "category": "monster-mastery",
+      "requirement": {
+        "type": "monster-kills",
+        "targets": [
+          "snake"
+        ],
+        "count": 2500
+      }
+    },
+    {
+      "id": "mastery-monk",
+      "name": "Monk Mastery",
+      "description": "Defeat 2500 monks",
+      "category": "monster-mastery",
+      "requirement": {
+        "type": "monster-kills",
+        "targets": [
+          "monk"
+        ],
+        "count": 2500
+      }
+    },
+    {
+      "id": "mastery-crocodile",
+      "name": "Crocodile Mastery",
+      "description": "Defeat 2500 crocodiles",
+      "category": "monster-mastery",
+      "requirement": {
+        "type": "monster-kills",
+        "targets": [
+          "crocodile-safe"
+        ],
+        "count": 2500
+      }
+    },
+    {
+      "id": "mastery-skeleton",
+      "name": "Skeleton Mastery",
+      "description": "Defeat 2500 skeletons",
+      "category": "monster-mastery",
+      "requirement": {
+        "type": "monster-kills",
+        "targets": [
+          "skeleton"
+        ],
+        "count": 2500
+      }
+    },
+    {
+      "id": "mastery-cave-slime",
+      "name": "Cave Slime Mastery",
+      "description": "Defeat 2500 cave slimes",
+      "category": "monster-mastery",
+      "requirement": {
+        "type": "monster-kills",
+        "targets": [
+          "cave-slime"
+        ],
+        "count": 2500
+      }
+    },
+    {
+      "id": "mastery-bear",
+      "name": "Bear Mastery",
+      "description": "Defeat 2500 bears",
+      "category": "monster-mastery",
+      "requirement": {
+        "type": "monster-kills",
+        "targets": [
+          "bear"
+        ],
+        "count": 2500
+      }
+    },
+    {
+      "id": "mastery-ghost",
+      "name": "Ghost Mastery",
+      "description": "Defeat 2500 ghosts",
+      "category": "monster-mastery",
+      "requirement": {
+        "type": "monster-kills",
+        "targets": [
+          "ghost"
+        ],
+        "count": 2500
+      }
+    },
+    {
+      "id": "mastery-fire-dwarf",
+      "name": "Fire Dwarf Mastery",
+      "description": "Defeat 5000 fire dwarves",
+      "category": "monster-mastery",
+      "requirement": {
+        "type": "monster-kills",
+        "targets": [
+          "fire-dwarf"
+        ],
+        "count": 5000
+      }
+    },
+    {
+      "id": "mastery-mummy",
+      "name": "Mummy Mastery",
+      "description": "Defeat 5000 mummies",
+      "category": "monster-mastery",
+      "requirement": {
+        "type": "monster-kills",
+        "targets": [
+          "mummy"
+        ],
+        "count": 5000
+      }
+    },
+    {
+      "id": "mastery-black-knight",
+      "name": "Black Knight Mastery",
+      "description": "Defeat 5000 black knights",
+      "category": "monster-mastery",
+      "requirement": {
+        "type": "monster-kills",
+        "targets": [
+          "black-knight"
+        ],
+        "count": 5000
+      }
+    },
+    {
+      "id": "mastery-moss-giant",
+      "name": "Moss Giant Mastery",
+      "description": "Defeat 5000 moss giants",
+      "category": "monster-mastery",
+      "requirement": {
+        "type": "monster-kills",
+        "targets": [
+          "moss-giant"
+        ],
+        "count": 5000
+      }
+    },
+    {
+      "id": "mastery-giant-snake",
+      "name": "Giant Snake Mastery",
+      "description": "Defeat 5000 giant snakes",
+      "category": "monster-mastery",
+      "requirement": {
+        "type": "monster-kills",
+        "targets": [
+          "giant-snake"
+        ],
+        "count": 5000
+      }
+    },
+    {
+      "id": "mastery-ice-warrior",
+      "name": "Ice Warrior Mastery",
+      "description": "Defeat 5000 ice warriors",
+      "category": "monster-mastery",
+      "requirement": {
+        "type": "monster-kills",
+        "targets": [
+          "ice-warrior"
+        ],
+        "count": 5000
+      }
+    },
+    {
+      "id": "mastery-pit-guardian",
+      "name": "Pit Guardian Mastery",
+      "description": "Defeat 5000 pit guardians",
+      "category": "monster-mastery",
+      "requirement": {
+        "type": "monster-kills",
+        "targets": [
+          "pit-guardian"
+        ],
+        "count": 5000
+      }
+    },
+    {
+      "id": "mastery-fire-elemental",
+      "name": "Fire Elemental Mastery",
+      "description": "Defeat 5000 fire elementals",
+      "category": "monster-mastery",
+      "requirement": {
+        "type": "monster-kills",
+        "targets": [
+          "fire-elemental",
+          "fire-elemental-safe"
+        ],
+        "count": 5000
+      }
+    },
+    {
+      "id": "mastery-corrupted-druid",
+      "name": "Corrupted Druid Mastery",
+      "description": "Defeat 5000 corrupted druids",
+      "category": "monster-mastery",
+      "requirement": {
+        "type": "monster-kills",
+        "targets": [
+          "corrupted-druid"
+        ],
+        "count": 5000
+      }
+    },
+    {
+      "id": "mastery-ice-giant",
+      "name": "Ice Giant Mastery",
+      "description": "Defeat 7500 ice giants",
+      "category": "monster-mastery",
+      "requirement": {
+        "type": "monster-kills",
+        "targets": [
+          "ice-giant"
+        ],
+        "count": 7500
+      }
+    },
+    {
+      "id": "mastery-tomb-sorcerer",
+      "name": "Tomb Sorcerer Mastery",
+      "description": "Defeat 7500 tomb sorcerers",
+      "category": "monster-mastery",
+      "requirement": {
+        "type": "monster-kills",
+        "targets": [
+          "tomb-sorcerer"
+        ],
+        "count": 7500
+      }
+    },
+    {
+      "id": "mastery-druid-warrior",
+      "name": "Druid Warrior Mastery",
+      "description": "Defeat 7500 druid warriors",
+      "category": "monster-mastery",
+      "requirement": {
+        "type": "monster-kills",
+        "targets": [
+          "druid-warrior"
+        ],
+        "count": 7500
+      }
+    },
+    {
+      "id": "mastery-lesser-demon",
+      "name": "Lesser Demon Mastery",
+      "description": "Defeat 7500 lesser demons",
+      "category": "monster-mastery",
+      "requirement": {
+        "type": "monster-kills",
+        "targets": [
+          "lesser-demon-safe"
+        ],
+        "count": 7500
+      }
+    },
+    {
+      "id": "mastery-mothman",
+      "name": "Mothman Mastery",
+      "description": "Defeat the Mothman 100 times",
+      "category": "boss-mastery",
+      "requirement": {
+        "type": "monster-kills",
+        "targets": [
+          "mothman"
+        ],
+        "count": 100
+      }
+    },
+    {
+      "id": "mastery-cockatrice",
+      "name": "Cockatrice Mastery",
+      "description": "Defeat the Cockatrice 100 times",
+      "category": "boss-mastery",
+      "requirement": {
+        "type": "monster-kills",
+        "targets": [
+          "cockatrice"
+        ],
+        "count": 100
+      }
+    },
+    {
+      "id": "mastery-sandworm",
+      "name": "Sandworm Mastery",
+      "description": "Defeat the Sandworm 100 times",
+      "category": "boss-mastery",
+      "requirement": {
+        "type": "monster-kills",
+        "targets": [
+          "sandworm"
+        ],
+        "count": 100
+      }
+    },
+    {
+      "id": "mastery-turkey",
+      "name": "Turkey Mastery",
+      "description": "Defeat the Turkey 100 times",
+      "category": "boss-mastery",
+      "requirement": {
+        "type": "monster-kills",
+        "targets": [
+          "turkey"
+        ],
+        "count": 100
+      }
+    },
+    {
+      "id": "mastery-king-onyx-dragon",
+      "name": "King Onyx Dragon Mastery",
+      "description": "Defeat the King Onyx Dragon 10 times",
+      "category": "boss-mastery",
+      "requirement": {
+        "type": "monster-kills",
+        "targets": [
+          "king-onyx-dragon"
+        ],
+        "count": 10
+      }
+    },
+    {
+      "id": "mastery-morvane",
+      "name": "Morvane Mastery",
+      "description": "Defeat Morvane 10 times",
+      "category": "boss-mastery",
+      "requirement": {
+        "type": "monster-kills",
+        "targets": [
+          "morvane"
+        ],
+        "count": 10
+      }
+    },
+    {
+      "id": "mastery-gurgle",
+      "name": "Gurgle Mastery",
+      "description": "Defeat Gurgle 10 times",
+      "category": "boss-mastery",
+      "requirement": {
+        "type": "monster-kills",
+        "targets": [
+          "gurgle"
+        ],
+        "count": 10
+      }
+    },
+    {
+      "id": "collection-lucky-paw",
+      "name": "Find a Lucky Paw",
+      "description": "Find a Lucky Paw as a drop from an enemy",
+      "category": "drop-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "luckyPaw"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "collection-wizards-hat-blue",
+      "name": "Find a Blue Wizard Hat",
+      "description": "Find a Blue Wizard Hat as a drop from an enemy",
+      "category": "drop-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "wizardsHatBlue"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "collection-titanium-ring",
+      "name": "Find a Titanium Ring",
+      "description": "Find a Titanium Ring as a drop from an enemy",
+      "category": "drop-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "titaniumRing"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "collection-scarab-satchel",
+      "name": "Find a Scarab Satchel",
+      "description": "Find a Scarab Satchel from the temple chest",
+      "category": "drop-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "scarabSatchel"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "collection-blue-flame",
+      "name": "Find a Blue Flame",
+      "description": "Find a Blue Flame as a drop from an enemy",
+      "category": "drop-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "blueFlame"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "collection-fire-dwarf-gloves",
+      "name": "Find Fire Dwarf Gloves",
+      "description": "Find the Fire Dwarf Gloves as a drop from an enemy",
+      "category": "drop-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "fireDwarfGloves"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "collection-black-armor",
+      "name": "Find a Black Armor",
+      "description": "Find the Black Armor as a drop from an enemy",
+      "category": "drop-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "blackArmor"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "collection-black-full-helm",
+      "name": "Find a Black Full Helm",
+      "description": "Find the Black Full Helm as a drop from an enemy",
+      "category": "drop-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "blackFullHelm"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "collection-black-2h-sword",
+      "name": "Find a Black 2H Sword",
+      "description": "Find the Black 2H Sword as a drop from an enemy",
+      "category": "drop-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "black2hSword"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "collection-bluegold-axe",
+      "name": "Find a Bluegold Axe",
+      "description": "Find a Bluegold Axe from the temple chest",
+      "category": "drop-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "bluegoldAxe"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "collection-salted-mitts",
+      "name": "Find Salted Mitts",
+      "description": "Find Salted Mitts from the temple chest",
+      "category": "drop-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "saltedMitts"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "collection-shell-of-ka",
+      "name": "Find the Shell of Ka",
+      "description": "Find the Shell of Ka from the temple chest",
+      "category": "drop-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "shellOfKa"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "collection-telekinetic-gloves",
+      "name": "Find Telekinetic Gloves",
+      "description": "Find the Telekinetic Gloves as a drop from an enemy",
+      "category": "drop-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "telekineticGloves"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "collection-moth-lantern",
+      "name": "Find a Moth Lantern",
+      "description": "Find a Moth Lantern as a drop from an enemy",
+      "category": "drop-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "mothLantern"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "collection-jacko-lantern",
+      "name": "Find a Jack-o'-Lantern",
+      "description": "Find a Jack-o'-Lantern as a drop from an enemy",
+      "category": "drop-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "jackoLantern"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "collection-explorers-hat",
+      "name": "Find an Explorer's Hat",
+      "description": "Find an Explorer's Hat as a drop from an enemy",
+      "category": "drop-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "explorersHat"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "collection-magma-mirror",
+      "name": "Find a Magma Mirror",
+      "description": "Find a Magma Mirror as a drop from an enemy",
+      "category": "drop-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "magmaMirror"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "collection-blink-bone",
+      "name": "Find a Blink Bone",
+      "description": "Find a Blink Bone as a drop from an enemy",
+      "category": "drop-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "blinkBone"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "collection-khopesh-of-ba",
+      "name": "Find the Khopesh of Ba",
+      "description": "Find the Khopesh of Ba from the temple chest",
+      "category": "drop-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "khopeshOfBa"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "collection-scarab-cache",
+      "name": "Find a Scarab Cache",
+      "description": "Find a Scarab Cache from the temple chest",
+      "category": "drop-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "scarabCache"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "collection-ring-of-gluttony",
+      "name": "Find a Ring of Gluttony",
+      "description": "Find a Ring of Gluttony as a drop from an enemy",
+      "category": "drop-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "ringOfGluttony"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "collection-progrite-2h-sword",
+      "name": "Find a Progrite 2H Sword",
+      "description": "Find a Progrite 2H Sword as a drop from an enemy",
+      "category": "drop-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "progrite2hSword"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "ability-wind-strike",
+      "name": "Wind Strike",
+      "description": "Fully learn the Wind Strike spell by investing the required items and earning enough experience.",
+      "category": "ability-magic",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "windStrike"
+      }
+    },
+    {
+      "id": "ability-fire-strike",
+      "name": "Fire Strike",
+      "description": "Fully learn the Fire Strike spell by investing the required items and earning enough experience.",
+      "category": "ability-magic",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "fireStrike"
+      }
+    },
+    {
+      "id": "ability-wind-bolt",
+      "name": "Wind Bolt",
+      "description": "Fully learn the Wind Bolt spell by investing the required items and earning enough experience.",
+      "category": "ability-magic",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "windBolt"
+      }
+    },
+    {
+      "id": "ability-fire-bolt",
+      "name": "Fire Bolt",
+      "description": "Fully learn the Fire Bolt spell by investing the required items and earning enough experience.",
+      "category": "ability-magic",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "fireBolt"
+      }
+    },
+    {
+      "id": "ability-wind-blast",
+      "name": "Wind Blast",
+      "description": "Fully learn the Wind Blast spell by investing the required items and earning enough experience.",
+      "category": "ability-magic",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "windBlast"
+      }
+    },
+    {
+      "id": "ability-fire-blast",
+      "name": "Fire Blast",
+      "description": "Fully learn the Fire Blast spell by investing the required items and earning enough experience.",
+      "category": "ability-magic",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "fireBlast"
+      }
+    },
+    {
+      "id": "ability-wind-wave",
+      "name": "Wind Wave",
+      "description": "Fully learn the Wind Wave spell by investing the required items and earning enough experience.",
+      "category": "ability-magic",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "windWave"
+      }
+    },
+    {
+      "id": "ability-fire-wave",
+      "name": "Fire Wave",
+      "description": "Fully learn the Fire Wave spell by investing the required items and earning enough experience.",
+      "category": "ability-magic",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "fireWave"
+      }
+    },
+    {
+      "id": "ability-thick-skin",
+      "name": "Thick Skin",
+      "description": "Fully learn the Thick Skin prayer by investing the required items and earning enough experience.",
+      "category": "ability-magic",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "thickSkin"
+      }
+    },
+    {
+      "id": "ability-burst-of-strength",
+      "name": "Burst of Strength",
+      "description": "Fully learn the Burst of Strength prayer by investing the required items and earning enough experience.",
+      "category": "ability-magic",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "burstOfStrength"
+      }
+    },
+    {
+      "id": "ability-clarity-of-thought",
+      "name": "Clarity of Thought",
+      "description": "Fully learn the Clarity of Thought prayer by investing the required items and earning enough experience.",
+      "category": "ability-magic",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "clarityOfThought"
+      }
+    },
+    {
+      "id": "ability-rapid-heal",
+      "name": "Rapid Heal",
+      "description": "Fully learn the Rapid Heal prayer by investing the required items and earning enough experience.",
+      "category": "ability-magic",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "rapidHeal"
+      }
+    },
+    {
+      "id": "ability-paralyze-monster",
+      "name": "Paralyze Monster",
+      "description": "Fully learn the Paralyze Monster prayer by investing the required items and earning enough experience.",
+      "category": "ability-magic",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "paralyzeMonster"
+      }
+    },
+    {
+      "id": "ability-baker",
+      "name": "Baker",
+      "description": "Fully learn the Baker ability by investing the required items and earning enough experience.",
+      "category": "ability-other-1",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "baker"
+      }
+    },
+    {
+      "id": "ability-shepherd",
+      "name": "Shepherd",
+      "description": "Fully learn the Shepherd ability by investing the required items and earning enough experience.",
+      "category": "ability-other-1",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "shepherd"
+      }
+    },
+    {
+      "id": "ability-light-bite",
+      "name": "Light Bite",
+      "description": "Fully learn the Light Bite ability by investing the required items and earning enough experience.",
+      "category": "ability-other-1",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "lightBite"
+      }
+    },
+    {
+      "id": "ability-plume-catcher",
+      "name": "Plume Catcher",
+      "description": "Fully learn the Plume Catcher ability by investing the required items and earning enough experience.",
+      "category": "ability-other-1",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "plumeCatcher"
+      }
+    },
+    {
+      "id": "ability-mudwright",
+      "name": "Mudwright",
+      "description": "Fully learn the Mudwright ability by investing the required items and earning enough experience.",
+      "category": "ability-other-1",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "mudwright"
+      }
+    },
+    {
+      "id": "ability-timber-oracle",
+      "name": "Timber Oracle",
+      "description": "Fully learn the Timber Oracle ability by investing the required items and earning enough experience.",
+      "category": "ability-other-1",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "timberOracle"
+      }
+    },
+    {
+      "id": "ability-drosswork",
+      "name": "Drosswork",
+      "description": "Fully learn the Drosswork ability by investing the required items and earning enough experience.",
+      "category": "ability-other-1",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "drosswork"
+      }
+    },
+    {
+      "id": "ability-mixed-earth",
+      "name": "Mixed Earth",
+      "description": "Fully learn the Mixed Earth ability by investing the required items and earning enough experience.",
+      "category": "ability-other-1",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "mixedEarth"
+      }
+    },
+    {
+      "id": "ability-pulverize-iron",
+      "name": "Pulverize Iron",
+      "description": "Fully learn the Pulverize Iron ability by investing the required items and earning enough experience.",
+      "category": "ability-other-1",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "pulverizeIron"
+      }
+    },
+    {
+      "id": "ability-green-thumb",
+      "name": "Green Thumb",
+      "description": "Fully learn the Green Thumb ability by investing the required items and earning enough experience.",
+      "category": "ability-other-1",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "greenThumb"
+      }
+    },
+    {
+      "id": "ability-salt-cure",
+      "name": "Salt Cure",
+      "description": "Fully learn the Salt Cure ability by investing the required items and earning enough experience.",
+      "category": "ability-other-1",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "saltCure"
+      }
+    },
+    {
+      "id": "ability-flame-glutton",
+      "name": "Flame Glutton",
+      "description": "Fully learn the Flame Glutton ability by investing the required items and earning enough experience.",
+      "category": "ability-other-1",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "flameGlutton"
+      }
+    },
+    {
+      "id": "ability-coal-keeper",
+      "name": "Coal Keeper",
+      "description": "Fully learn the Coal Keeper ability by investing the required items and earning enough experience.",
+      "category": "ability-other-1",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "coalKeeper"
+      }
+    },
+    {
+      "id": "ability-conserve-fire",
+      "name": "Conserve Fire",
+      "description": "Fully learn the Conserve Fire ability by investing the required items and earning enough experience.",
+      "category": "ability-other-1",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "conserveFire"
+      }
+    },
+    {
+      "id": "ability-conserve-air",
+      "name": "Conserve Air",
+      "description": "Fully learn the Conserve Air ability by investing the required items and earning enough experience.",
+      "category": "ability-other-1",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "conserveAir"
+      }
+    },
+    {
+      "id": "ability-quick-hex",
+      "name": "Quick Hex",
+      "description": "Fully learn Quick Hex by investing the required items and earning enough experience.",
+      "category": "ability-other-1",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "quickHex"
+      }
+    },
+    {
+      "id": "ability-focus",
+      "name": "Focus",
+      "description": "Fully learn the Focus ability by investing the required items and earning enough experience.",
+      "category": "ability-other-1",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "focus"
+      }
+    },
+    {
+      "id": "ability-stoneskin",
+      "name": "Stoneskin",
+      "description": "Fully learn the Stoneskin ability by investing the required items and earning enough experience.",
+      "category": "ability-other-1",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "stoneskin"
+      }
+    },
+    {
+      "id": "ability-steady-aim",
+      "name": "Steady Aim",
+      "description": "Fully learn the Steady Aim ability by investing the required items and earning enough experience.",
+      "category": "ability-other-1",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "steadyAim"
+      }
+    },
+    {
+      "id": "ability-tough-arrows",
+      "name": "Tough Arrows",
+      "description": "Fully learn the Tough Arrows ability by investing the required items and earning enough experience.",
+      "category": "ability-other-1",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "toughArrows"
+      }
+    },
+    {
+      "id": "ability-at-any-cost",
+      "name": "At Any Cost",
+      "description": "Fully learn the At Any Cost ability by investing the required items and earning enough experience.",
+      "category": "ability-other-1",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "atAnyCost"
+      }
+    },
+    {
+      "id": "ability-shell-pockets",
+      "name": "Shell Pockets",
+      "description": "Fully learn the Shell Pockets ability by investing the required items and earning enough experience.",
+      "category": "ability-other-1",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "shellPockets"
+      }
+    },
+    {
+      "id": "ability-sacred-march",
+      "name": "Sacred March",
+      "description": "Fully learn the Sacred March ability by investing the required items and earning enough experience.",
+      "category": "ability-other-1",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "sacredMarch"
+      }
+    },
+    {
+      "id": "ability-iron-gut",
+      "name": "Iron Gut",
+      "description": "Fully learn the Iron Gut ability by investing the required items and earning enough experience.",
+      "category": "ability-other-1",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "ironGut"
+      }
+    },
+    {
+      "id": "ability-sweet-tooth",
+      "name": "Sweet Tooth",
+      "description": "Fully learn the Sweet Tooth ability by investing the required items and earning enough experience.",
+      "category": "ability-other-1",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "sweetTooth"
+      }
+    },
+    {
+      "id": "ability-sour-stomach",
+      "name": "Sour Stomach",
+      "description": "Fully learn the Sour Stomach ability by investing the required items and earning enough experience.",
+      "category": "ability-other-1",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "sourStomach"
+      }
+    },
+    {
+      "id": "ability-soft-landing",
+      "name": "Soft Landing",
+      "description": "Fully learn the Soft Landing ability by investing the required items and earning enough experience.",
+      "category": "ability-other-1",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "softLanding"
+      }
+    },
+    {
+      "id": "ability-rubber-body",
+      "name": "Rubber Body",
+      "description": "Fully learn the Rubber Body ability by investing the required items and earning enough experience.",
+      "category": "ability-other-1",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "rubberBody"
+      }
+    },
+    {
+      "id": "ability-graced-aim",
+      "name": "Graced Aim",
+      "description": "Fully learn the Graced Aim ability by investing the required items and earning enough experience.",
+      "category": "ability-other-2",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "gracedAim"
+      }
+    },
+    {
+      "id": "ability-sniper",
+      "name": "Sniper",
+      "description": "Fully learn the Sniper ability by investing the required items and earning enough experience.",
+      "category": "ability-other-2",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "sniper"
+      }
+    },
+    {
+      "id": "ability-bounty-hook",
+      "name": "Bounty Hook",
+      "description": "Fully learn the Bounty Hook ability by investing the required items and earning enough experience.",
+      "category": "ability-other-2",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "bountyHook"
+      }
+    },
+    {
+      "id": "ability-shield-wall",
+      "name": "Shield Wall",
+      "description": "Fully learn the Shield Wall ability by investing the required items and earning enough experience.",
+      "category": "ability-other-2",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "shieldWall"
+      }
+    },
+    {
+      "id": "ability-gemcraft",
+      "name": "Gemcraft",
+      "description": "Fully learn the Gemcraft ability by investing the required items and earning enough experience.",
+      "category": "ability-other-2",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "gemcraft"
+      }
+    },
+    {
+      "id": "ability-berserk",
+      "name": "Berserk",
+      "description": "Fully learn the Berserk ability by investing the required items and earning enough experience.",
+      "category": "ability-other-2",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "berserk"
+      }
+    },
+    {
+      "id": "ability-gilded-pockets",
+      "name": "Gilded Pockets",
+      "description": "Fully learn the Gilded Pockets ability by investing the required items and earning enough experience.",
+      "category": "ability-other-2",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "gildedPockets"
+      }
+    },
+    {
+      "id": "ability-telegrab-loot",
+      "name": "Telegrab Loot",
+      "description": "Fully learn the Telegrab Loot ability by investing the required items and earning enough experience.",
+      "category": "ability-other-2",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "telegrabLoot"
+      }
+    },
+    {
+      "id": "ability-lanterns-gift",
+      "name": "Lantern's Gift",
+      "description": "Fully learn the Lantern's Gift ability by investing the required items and earning enough experience.",
+      "category": "ability-other-2",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "lanternsGift"
+      }
+    },
+    {
+      "id": "ability-ras-splinter",
+      "name": "Ra's Splinter",
+      "description": "Fully learn the Ra's Splinter ability by investing the required items and earning enough experience.",
+      "category": "ability-other-2",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "rasSplinter"
+      }
+    },
+    {
+      "id": "ability-quench",
+      "name": "Quench",
+      "description": "Fully learn the Quench ability by investing the required items and earning enough experience.",
+      "category": "ability-other-2",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "quench"
+      }
+    },
+    {
+      "id": "ability-dread-aura",
+      "name": "Dread Aura",
+      "description": "Fully learn the Dread Aura ability by investing the required items and earning enough experience.",
+      "category": "ability-other-2",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "dreadAura"
+      }
+    },
+    {
+      "id": "ability-cursed-strength",
+      "name": "Cursed Strength",
+      "description": "Fully learn the Cursed Strength ability by investing the required items and earning enough experience.",
+      "category": "ability-other-2",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "cursedStrength"
+      }
+    },
+    {
+      "id": "ability-parry",
+      "name": "Parry",
+      "description": "Fully learn the Parry ability by investing the required items and earning enough experience.",
+      "category": "ability-other-2",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "parry"
+      }
+    },
+    {
+      "id": "ability-scarabs-feast",
+      "name": "Scarab's Feast",
+      "description": "Fully learn the Scarab's Feast ability by investing the required items and earning enough experience.",
+      "category": "ability-other-2",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "scarabsFeast"
+      }
+    },
+    {
+      "id": "ability-scarabs-plea",
+      "name": "Scarab's Plea",
+      "description": "Fully learn the Scarab's Plea ability by investing the required items and earning enough experience.",
+      "category": "ability-other-2",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "scarabsPlea"
+      }
+    },
+    {
+      "id": "ability-pyreshell-ward",
+      "name": "Pyreshell Ward",
+      "description": "Fully learn the Pyreshell Ward ability by investing the required items and earning enough experience.",
+      "category": "ability-other-2",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "pyreshellWard"
+      }
+    },
+    {
+      "id": "ability-molten-reflection",
+      "name": "Molten Reflection",
+      "description": "Fully learn the Molten Reflection ability by investing the required items and earning enough experience.",
+      "category": "ability-other-2",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "moltenReflection"
+      }
+    },
+    {
+      "id": "ability-dark-twist",
+      "name": "Dark Twist",
+      "description": "Fully learn the Dark Twist ability by investing the required items and earning enough experience.",
+      "category": "ability-other-2",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "darkTwist"
+      }
+    },
+    {
+      "id": "ability-ill-omen",
+      "name": "Ill Omen",
+      "description": "Fully learn the Ill Omen ability by investing the required items and earning enough experience.",
+      "category": "ability-other-2",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "illOmen"
+      }
+    },
+    {
+      "id": "ability-sanguine-harvest",
+      "name": "Sanguine Harvest",
+      "description": "Fully learn the Sanguine Harvest ability by investing the required items and earning enough experience.",
+      "category": "ability-other-2",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "sanguineHarvest"
+      }
+    },
+    {
+      "id": "ability-empowered-mind",
+      "name": "Empowered Mind",
+      "description": "Fully learn the Empowered Mind ability by investing the required items and earning enough experience.",
+      "category": "ability-other-2",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "empoweredMind"
+      }
+    },
+    {
+      "id": "ability-chaos-conduit",
+      "name": "Chaos Conduit",
+      "description": "Fully learn the Chaos Conduit ability by investing the required items and earning enough experience.",
+      "category": "ability-other-2",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "chaosConduit"
+      }
+    },
+    {
+      "id": "ability-soul-harvest",
+      "name": "Soul Harvest",
+      "description": "Fully learn the Soul Harvest ability by investing the required items and earning enough experience.",
+      "category": "ability-other-2",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "soulHarvest"
+      }
+    },
+    {
+      "id": "ability-blood-ward",
+      "name": "Blood Ward",
+      "description": "Fully learn the Blood Ward ability by investing the required items and earning enough experience.",
+      "category": "ability-other-2",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "bloodWard"
+      }
+    },
+    {
+      "id": "ability-rapid-fire",
+      "name": "Rapid Fire",
+      "description": "Fully learn the Rapid Fire ability by investing the required items and earning enough experience.",
+      "category": "ability-other-3",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "rapidFire"
+      }
+    },
+    {
+      "id": "ability-igniting-shot",
+      "name": "Igniting Shot",
+      "description": "Fully learn the Igniting Shot ability by investing the required items and earning enough experience.",
+      "category": "ability-other-3",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "ignitingShot"
+      }
+    },
+    {
+      "id": "ability-enlightened",
+      "name": "Enlightened",
+      "description": "Fully learn the Enlightened ability by investing the required items and earning enough experience.",
+      "category": "ability-other-3",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "enlightened"
+      }
+    },
+    {
+      "id": "ability-swift-sands",
+      "name": "Swift Sands",
+      "description": "Fully learn the Swift Sands ability by investing the required items and earning enough experience.",
+      "category": "ability-other-3",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "swiftSands"
+      }
+    },
+    {
+      "id": "ability-serpents-return",
+      "name": "Serpent's Return",
+      "description": "Fully learn the Serpent's Return ability by investing the required items and earning enough experience.",
+      "category": "ability-other-3",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "serpentsReturn"
+      }
+    },
+    {
+      "id": "ability-sacred-strike",
+      "name": "Sacred Strike",
+      "description": "Fully learn the Sacred Strike ability by investing the required items and earning enough experience.",
+      "category": "ability-other-3",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "sacredStrike"
+      }
+    },
+    {
+      "id": "ability-penance",
+      "name": "Penance",
+      "description": "Fully learn the Penance ability by investing the required items and earning enough experience.",
+      "category": "ability-other-3",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "penance"
+      }
+    },
+    {
+      "id": "ability-fanaticism",
+      "name": "Fanaticism",
+      "description": "Fully learn the Fanaticism ability by investing the required items and earning enough experience.",
+      "category": "ability-other-3",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "fanaticism"
+      }
+    },
+    {
+      "id": "ability-protector-of-progryn",
+      "name": "Protector of Progryn",
+      "description": "Fully learn the Protector of Progryn ability by investing the required items and earning enough experience.",
+      "category": "ability-other-3",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "protectorOfProgryn"
+      }
+    },
+    {
+      "id": "ability-patronage",
+      "name": "Patronage",
+      "description": "Fully learn the Patronage ability by investing the required items and earning enough experience.",
+      "category": "ability-other-3",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "patronage"
+      }
+    },
+    {
+      "id": "ability-til-death-do-us-part",
+      "name": "Til Death Do Us Part",
+      "description": "Fully learn the Til Death Do Us Part ability by investing the required items and earning enough experience.",
+      "category": "ability-other-3",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "tilDeathDoUsPart"
+      }
+    },
+    {
+      "id": "ability-forbidden-magic",
+      "name": "Forbidden Magic",
+      "description": "Fully learn the Forbidden Magic ability by investing the required items and earning enough experience.",
+      "category": "ability-other-3",
+      "requirement": {
+        "type": "ability-unlock",
+        "abilityId": "forbiddenMagic"
+      }
+    },
+    {
+      "id": "apprentice-woodcutting",
+      "name": "Woodcutting Apprentice",
+      "description": "Reach level 30 in Woodcutting",
+      "category": "skills-apprentice",
+      "requirement": {
+        "type": "skill-level",
+        "skill": "woodcutting",
+        "level": 30
+      }
+    },
+    {
+      "id": "apprentice-firemaking",
+      "name": "Firemaking Apprentice",
+      "description": "Reach level 30 in Firemaking",
+      "category": "skills-apprentice",
+      "requirement": {
+        "type": "skill-level",
+        "skill": "firemaking",
+        "level": 30
+      }
+    },
+    {
+      "id": "apprentice-fishing",
+      "name": "Fishing Apprentice",
+      "description": "Reach level 30 in Fishing",
+      "category": "skills-apprentice",
+      "requirement": {
+        "type": "skill-level",
+        "skill": "fishing",
+        "level": 30
+      }
+    },
+    {
+      "id": "apprentice-cooking",
+      "name": "Cooking Apprentice",
+      "description": "Reach level 30 in Cooking",
+      "category": "skills-apprentice",
+      "requirement": {
+        "type": "skill-level",
+        "skill": "cooking",
+        "level": 30
+      }
+    },
+    {
+      "id": "apprentice-mining",
+      "name": "Mining Apprentice",
+      "description": "Reach level 30 in Mining",
+      "category": "skills-apprentice",
+      "requirement": {
+        "type": "skill-level",
+        "skill": "mining",
+        "level": 30
+      }
+    },
+    {
+      "id": "apprentice-smithing",
+      "name": "Smithing Apprentice",
+      "description": "Reach level 30 in Smithing",
+      "category": "skills-apprentice",
+      "requirement": {
+        "type": "skill-level",
+        "skill": "smithing",
+        "level": 30
+      }
+    },
+    {
+      "id": "apprentice-crafting",
+      "name": "Crafting Apprentice",
+      "description": "Reach level 30 in Crafting",
+      "category": "skills-apprentice",
+      "requirement": {
+        "type": "skill-level",
+        "skill": "crafting",
+        "level": 30
+      }
+    },
+    {
+      "id": "apprentice-good-magic",
+      "name": "Good Magic Apprentice",
+      "description": "Reach level 30 in Good Magic",
+      "category": "skills-apprentice",
+      "requirement": {
+        "type": "skill-level",
+        "skill": "goodMagic",
+        "level": 30
+      }
+    },
+    {
+      "id": "apprentice-fletching",
+      "name": "Fletching Apprentice",
+      "description": "Reach level 30 in Fletching",
+      "category": "skills-apprentice",
+      "requirement": {
+        "type": "skill-level",
+        "skill": "fletching",
+        "level": 30
+      }
+    },
+    {
+      "id": "apprentice-herblaw",
+      "name": "Herblaw Apprentice",
+      "description": "Reach level 30 in Herblaw",
+      "category": "skills-apprentice",
+      "requirement": {
+        "type": "skill-level",
+        "skill": "herblaw",
+        "level": 30
+      }
+    },
+    {
+      "id": "apprentice-piety",
+      "name": "Piety Apprentice",
+      "description": "Reach level 30 in Piety",
+      "category": "skills-apprentice",
+      "requirement": {
+        "type": "skill-level",
+        "skill": "piety",
+        "level": 30
+      }
+    },
+    {
+      "id": "expert-woodcutting",
+      "name": "Woodcutting Expert",
+      "description": "Reach level 75 in Woodcutting",
+      "category": "skills-expert",
+      "requirement": {
+        "type": "skill-level",
+        "skill": "woodcutting",
+        "level": 75
+      }
+    },
+    {
+      "id": "expert-firemaking",
+      "name": "Firemaking Expert",
+      "description": "Reach level 75 in Firemaking",
+      "category": "skills-expert",
+      "requirement": {
+        "type": "skill-level",
+        "skill": "firemaking",
+        "level": 75
+      }
+    },
+    {
+      "id": "expert-fishing",
+      "name": "Fishing Expert",
+      "description": "Reach level 75 in Fishing",
+      "category": "skills-expert",
+      "requirement": {
+        "type": "skill-level",
+        "skill": "fishing",
+        "level": 75
+      }
+    },
+    {
+      "id": "expert-cooking",
+      "name": "Cooking Expert",
+      "description": "Reach level 75 in Cooking",
+      "category": "skills-expert",
+      "requirement": {
+        "type": "skill-level",
+        "skill": "cooking",
+        "level": 75
+      }
+    },
+    {
+      "id": "expert-mining",
+      "name": "Mining Expert",
+      "description": "Reach level 75 in Mining",
+      "category": "skills-expert",
+      "requirement": {
+        "type": "skill-level",
+        "skill": "mining",
+        "level": 75
+      }
+    },
+    {
+      "id": "expert-smithing",
+      "name": "Smithing Expert",
+      "description": "Reach level 75 in Smithing",
+      "category": "skills-expert",
+      "requirement": {
+        "type": "skill-level",
+        "skill": "smithing",
+        "level": 75
+      }
+    },
+    {
+      "id": "expert-crafting",
+      "name": "Crafting Expert",
+      "description": "Reach level 75 in Crafting",
+      "category": "skills-expert",
+      "requirement": {
+        "type": "skill-level",
+        "skill": "crafting",
+        "level": 75
+      }
+    },
+    {
+      "id": "expert-good-magic",
+      "name": "Good Magic Expert",
+      "description": "Reach level 75 in Good Magic",
+      "category": "skills-expert",
+      "requirement": {
+        "type": "skill-level",
+        "skill": "goodMagic",
+        "level": 75
+      }
+    },
+    {
+      "id": "expert-fletching",
+      "name": "Fletching Expert",
+      "description": "Reach level 75 in Fletching",
+      "category": "skills-expert",
+      "requirement": {
+        "type": "skill-level",
+        "skill": "fletching",
+        "level": 75
+      }
+    },
+    {
+      "id": "expert-herblaw",
+      "name": "Herblaw Expert",
+      "description": "Reach level 75 in Herblaw",
+      "category": "skills-expert",
+      "requirement": {
+        "type": "skill-level",
+        "skill": "herblaw",
+        "level": 75
+      }
+    },
+    {
+      "id": "expert-piety",
+      "name": "Piety Expert",
+      "description": "Reach level 75 in Piety",
+      "category": "skills-expert",
+      "requirement": {
+        "type": "skill-level",
+        "skill": "piety",
+        "level": 75
+      }
+    },
+    {
+      "id": "pet-otter",
+      "isFeat": true,
+      "name": "Otter",
+      "description": "Find Otter the capybara while fishing. A special item is required before this pet becomes obtainable.",
+      "category": "pet-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "petOtter"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "pet-winkle",
+      "name": "Winkle",
+      "description": "Find Winkle the butterfly while woodcutting. A special item is required before this pet becomes obtainable.",
+      "category": "pet-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "petWinkle"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "pet-tinderling",
+      "name": "Tinderling",
+      "description": "Find the Tinderling while firemaking. A special item is required before this pet becomes obtainable.",
+      "category": "pet-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "petTinderling"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "pet-bog",
+      "name": "Bog",
+      "description": "Find Bog the frog while fishing. A special item is required before this pet becomes obtainable.",
+      "category": "pet-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "petBog"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "pet-pickle",
+      "name": "Pickles",
+      "description": "Find Pickles the cat while cooking. A special item is required before this pet becomes obtainable.",
+      "category": "pet-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "petPickles"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "pet-golem-core",
+      "name": "Golem Core",
+      "description": "Find the Golem Core while mining. A special item is required before this pet becomes obtainable.",
+      "category": "pet-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "petGolemCore"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "pet-scoops",
+      "name": "Scoop",
+      "description": "Find Scoop the platypus while crafting. A special item is required before this pet becomes obtainable.",
+      "category": "pet-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "petScoop"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "pet-riddle",
+      "name": "Riddle",
+      "description": "Find Riddle the magical book while being a good mage. A special item is required before this pet becomes obtainable.",
+      "category": "pet-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "petRiddle"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "pet-fibs",
+      "name": "Fibs",
+      "description": "Find Fibs the squirrel while fletching. A special item is required before this pet becomes obtainable.",
+      "category": "pet-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "petFibs"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "pet-hubble",
+      "name": "Hubble",
+      "description": "Find Hubble the slime while brewing potions. A special item is required before this pet becomes obtainable.",
+      "category": "pet-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "petHubble"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "pet-peace-moth",
+      "name": "Peace Moth",
+      "description": "Find the Peace Moth while practicing piety. A special item is required before this pet becomes obtainable.",
+      "category": "pet-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "petPeaceMoth"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "pet-hilda",
+      "name": "Hilda",
+      "description": "Find Hilda the enchanted hammer while smithing. A special item is required before this pet becomes obtainable.",
+      "category": "pet-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "petHilda"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "pet-clement",
+      "isFeat": true,
+      "name": "Clement",
+      "description": "Find Clement the capybara while practicing piety. A special item is required before this pet becomes obtainable.",
+      "category": "pet-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "petClement"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "pet-stump",
+      "isFeat": true,
+      "name": "Stump",
+      "description": "Find Stump the capybara while woodcutting. A special item is required before this pet becomes obtainable.",
+      "category": "pet-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "petStump"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "pet-cinder",
+      "isFeat": true,
+      "name": "Cinder",
+      "description": "Find Cinder the capybara while firemaking. A special item is required before this pet becomes obtainable.",
+      "category": "pet-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "petCinder"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "pet-biscuit",
+      "isFeat": true,
+      "name": "Biscuit",
+      "description": "Find Biscuit the capybara while cooking. A special item is required before this pet becomes obtainable.",
+      "category": "pet-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "petBiscuit"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "pet-pebble",
+      "isFeat": true,
+      "name": "Pebble",
+      "description": "Find Pebble the capybara while mining. A special item is required before this pet becomes obtainable.",
+      "category": "pet-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "petPebble"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "pet-smudge",
+      "isFeat": true,
+      "name": "Smudge",
+      "description": "Find Smudge the capybara while smithing. A special item is required before this pet becomes obtainable.",
+      "category": "pet-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "petSmudge"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "pet-stitch",
+      "isFeat": true,
+      "name": "Stitch",
+      "description": "Find Stitch the capybara while crafting. A special item is required before this pet becomes obtainable.",
+      "category": "pet-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "petStitch"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "pet-merlin",
+      "isFeat": true,
+      "name": "Merlin",
+      "description": "Find Merlin the capybara while being a good mage. A special item is required before this pet becomes obtainable.",
+      "category": "pet-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "petMerlin"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "pet-quill",
+      "isFeat": true,
+      "name": "Quill",
+      "description": "Find Quill the capybara while fletching. A special item is required before this pet becomes obtainable.",
+      "category": "pet-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "petQuill"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "pet-sage",
+      "isFeat": true,
+      "name": "Sage",
+      "description": "Find Sage the capybara while brewing potions. A special item is required before this pet becomes obtainable.",
+      "category": "pet-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "petSage"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "pet-beatrix",
+      "name": "Beatrix",
+      "description": "Find Beatrix the bee while slaying bears. A special item is required before this pet becomes obtainable.",
+      "category": "pet-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "petBeatrix"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "pet-murk",
+      "name": "Murk",
+      "description": "Find Murk the toad while fishing. A special item is required before this pet becomes obtainable.",
+      "category": "pet-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "petMurk"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "pet-mossy",
+      "name": "Mossy",
+      "description": "Find Mossy the golem core while mining. A special item is required before this pet becomes obtainable.",
+      "category": "pet-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "petMossy"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "pet-ember",
+      "name": "Ember",
+      "description": "Find Ember while firemaking. A special item is required before this pet becomes obtainable.",
+      "category": "pet-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "petEmber"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "pet-crumpet",
+      "name": "Crumpet",
+      "description": "Find Crumpet the cat while cooking. A special item is required before this pet becomes obtainable.",
+      "category": "pet-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "petCrumpet"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "pet-sandy",
+      "name": "Sandy",
+      "description": "Find Sandy the platypus while crafting. A special item is required before this pet becomes obtainable.",
+      "category": "pet-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "petSandy"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "pet-scribble",
+      "name": "Scribble",
+      "description": "Find Scribble the magical book while being a good mage. A special item is required before this pet becomes obtainable.",
+      "category": "pet-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "petScribble"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "pet-chia",
+      "name": "Chia",
+      "description": "Find Chia the squirrel while fletching. A special item is required before this pet becomes obtainable.",
+      "category": "pet-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "petChia"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "pet-amber",
+      "name": "Amber",
+      "description": "Find Amber the butterfly while woodcutting. A special item is required before this pet becomes obtainable.",
+      "category": "pet-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "petAmber"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "pet-mercy",
+      "name": "Mercy",
+      "description": "Find Mercy the moth while practicing piety. A special item is required before this pet becomes obtainable.",
+      "category": "pet-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "petMercy"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "pet-gloop",
+      "name": "Gloop",
+      "description": "Find Gloop the slime while brewing potions. A special item is required before this pet becomes obtainable.",
+      "category": "pet-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "petGloop"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "pet-greta",
+      "name": "Greta",
+      "description": "Find Greta the enchanted hammer while smithing. A special item is required before this pet becomes obtainable.",
+      "category": "pet-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "petGreta"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "pet-blue-lobster",
+      "isFeat": true,
+      "name": "Blob",
+      "description": "Fish up the one in two million blue lobster while catching lobsters.",
+      "category": "pet-collection",
+      "requirement": {
+        "type": "item-obtainments",
+        "targets": [
+          "petBlueLobster"
+        ],
+        "count": 1
+      }
+    }
+  ]
+}

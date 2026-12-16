@@ -1,6 +1,6 @@
 import {communityApiBase} from "./api-config.js?v=community-api-20261119";
 import {trackPageView} from "./analytics.js?v=ga4-20261123";
-import {renderLeaderboards} from "./leaderboards.js?v=community-rankings-20261216";
+import {renderLeaderboards} from "./leaderboards.js?v=home-achievements-20261216";
 import {renderActivityPlanner} from "./queue-planner.js?v=activity-filter-20261129";
 import {renderMembershipQueue} from "./membership-queue.js?v=planner-icons-20261128";
 import { guides } from "./guides.js?v=all-activities-20261127";
@@ -10,7 +10,7 @@ import { tutorials } from "./tutorials.js?v=release-20261119";
 import { buildPetEntries } from "./pets.js?v=release-20261119";
 import { itemIcons, itemIconGroups } from "./item-icons.js?v=equipment-20261124";
 import { renderPlayerLookup } from "./player-lookup.js?v=planner-icons-20261128";
-import {publicUrl, legacyRoute, pageMetadata, updateMetadata} from "./seo.js?v=rankings-20261124";
+import {publicUrl, legacyRoute, pageMetadata, updateMetadata} from "./seo.js?v=home-achievements-20261216";
 import {lookupXpPlayer, lookupXpSuggestions, xpPlayerProgress, xpSkills} from "./xp-player.js?v=hypothetical-20261121";
 import {spriteMotion,prepareSpriteFrame,stopSpritePreviews} from "./sprite-animation.js?v=equipment-20261124";
 import {renderWorldMap} from "./world-map.js?v=map-food-search-20261121";
@@ -25,6 +25,7 @@ const groups = {
   shops: { title: "Shops & vendors", icon: "¤", blurb: "Find shopkeepers, locations, exact stock and prices, NPC trades, salon services and dungeon coin exchanges." },
   abilities: { title: "Abilities", icon: "ϟ", blurb: "Equipment requirements and limit break costs." },
   pets: { title: "Pets", icon: "✿", blurb: "Companions, pet maps, eligible tasks and drop odds." },
+  achievements: { title: "Achievements", icon: "✦", blurb: "Browse every Tome of Knowledge achievement and feat, with requirements, item rewards and related game entries." },
   bazaar: { title: "Bazaar", icon: "¤", blurb: "Live buy/sell orders, recorded price trends, interactive market charts and the trading guide." },
   reference: { title: "Game mechanics", icon: "◈", blurb: "Pet maps, titles, healing and equipment bonuses." }
 };
@@ -49,7 +50,7 @@ const mzDunkProfile = {
   avatarUrl:"https://static-cdn.jtvnw.net/jtv_user_pictures/dee8469b-4733-492c-a17a-e2a4a1100630-profile_image-300x300.png"
 };
 const mzDunkStatusMaxAge = 10 * 60_000;
-const topicOrder = ["skills", "items", "foes", "locations", "shops", "abilities", "pets", "bazaar", "reference"];
+const topicOrder = ["skills", "items", "foes", "locations", "shops", "abilities", "pets", "achievements", "bazaar", "reference"];
 const featured = ["release-changes", "getting-started", "energy", "dungeons", "bazaar", "activity-queue"];
 const displayCount = 36;
 let referenceLoadFailed = false;
@@ -559,6 +560,8 @@ function renderList(category, query) {
     const data = index.get(entry.id);
     return tokens.every(token => data.full.includes(token));
   });
+  const achievementGroups=["General","Spell & Prayer Mastery","Abilities Mastery I","Abilities Mastery II","Abilities Mastery III","Skills: Apprentice","Skills: Expert","Monster Mastery","Boss Mastery","Drop Collection","Pet Collection"];
+  if(category === "achievements")matching.sort((a,b)=>achievementGroups.indexOf(a.group)-achievementGroups.indexOf(b.group));
   if (category === "pets") {
     const companionType = entry => new Map(entry.facts || []).get("Skill") || "Other";
     const archived = entry => entry.group === "Archived beta companions";
@@ -577,7 +580,7 @@ function renderList(category, query) {
     matching.sort((a, b) => score(a) - score(b) || a.title.localeCompare(b.title));
   }
   const filters = [...new Set(matching.map(entry => isSearch ? entry.category : entry.group).filter(Boolean))];
-  if (category !== "skills") filters.sort((a,b) => (isSearch ? groups[a].title.localeCompare(groups[b].title) : a.localeCompare(b)));
+  if (category !== "skills" && category !== "achievements") filters.sort((a,b) => (isSearch ? groups[a].title.localeCompare(groups[b].title) : a.localeCompare(b)));
   let filter = "";
   let limit = displayCount;
   const filterBar = element("div", {class:"filters", role:"group", "aria-label":"Filter entries"});
@@ -585,8 +588,13 @@ function renderList(category, query) {
   const grid = element("div", {class:"entry-grid"});
   const empty = element("p", {class:"empty"}, isSearch ? "No entries match. Try a different name or a shorter search." : "No entries match this filter.");
   const more = element("button", {class:"button more", type:"button"}, "Show more");
+  const achievementSearch=category === "achievements" ? element("input",{type:"search",value:query||"",placeholder:"Search achievements, targets or requirements…","aria-label":"Search achievements"}) : null;
+  const achievementType=category === "achievements" ? element("select",{"aria-label":"Achievement type"},element("option",{value:""},"All achievements & feats"),element("option",{value:"regular"},"Regular achievements"),element("option",{value:"feat"},"Feats")) : null;
   function update() {
-    const filtered = matching.filter(entry => !filter || (isSearch ? entry.category : entry.group) === filter);
+    const achievementTokens=normalize(achievementSearch?.value||"").split(" ").filter(Boolean);
+    const filtered = matching.filter(entry => (!filter || (isSearch ? entry.category : entry.group) === filter)
+      && achievementTokens.every(token=>index.get(entry.id).full.includes(token))
+      && (!achievementType?.value || entry.achievement?.isFeat === (achievementType.value === "feat")));
     count.textContent = number.format(filtered.length) + (filtered.length === 1 ? " entry" : " entries") + (isSearch && query ? " for “" + query + "”" : "")
       + (category === "pets" ? " · Sorted by companion type, then name" : "");
     grid.replaceChildren(...filtered.slice(0,limit).map(entry => {
@@ -626,6 +634,11 @@ function renderList(category, query) {
   update();
   main.append(crumbs(null, name), element("h1", {}, name));
   if (category) main.append(element("p", {class:"intro"}, groups[category].blurb));
+  if (category === "achievements") {
+    main.append(element("p",{class:"notice"},"Open the Tome of Knowledge → Achievements in game to check your progress. The current game files define 184 regular achievements and 12 feats. Feats appear in game only after you earn them and do not count toward the regular completion percentage. Only four achievements list individual item rewards. This catalog lists requirements, not your character’s completion status."),
+      element("div",{class:"leaderboard-controls"},element("label",{},"Find an achievement",achievementSearch),element("label",{},"Type",achievementType)));
+    for(const control of [achievementSearch,achievementType])control.addEventListener("input",()=>{limit=displayCount;update();});
+  }
   if (category === "locations") {
     const map=renderWorldMap({element,entryUrl:id=>publicUrl(entryUrl(id),byId),initialQuery:query});
     main.append(map.node,element("h2",{},"Browse all locations"));

@@ -1,5 +1,13 @@
 # Community API gateway
 
+`/player-home-community.json?id=PLAYER_ID` is a public read-only fallback for
+players missing from community leaderboards. It reads the player's public
+allegiance candidates, then requires a positive `user-ranks` overall rank to
+confirm a home. Up to 24 unique candidates are checked with three requests at a
+time. Only the confirmed community ID, public name/channel and rank are returned;
+the profile and candidate list are omitted. Missing and conflicting results remain
+unresolved. Responses cache for five minutes; failures are not cached.
+
 Cloudflare Pages advanced-mode Function. Build output: `api-gateway`.
 Configure a service binding named `LIVE_DROPS` to the existing
 `microscape-live-drops` Worker, then deploy. No credentials are copied here.

@@ -10,7 +10,7 @@ const manifest = JSON.parse(await fs.readFile(path.join(root,"seo-manifest.json"
 const paths = new Set(manifest.map(page=>page.path));
 const reference = JSON.parse(await fs.readFile(new URL("../docs/reference.json",import.meta.url),"utf8"));
 const byId = new Map(reference.map(entry=>[entry.id,entry]));
-const groups = Object.fromEntries(["items","skills","foes","locations","shops","abilities","pets","reference","guides","tutorials","bazaar"].map(id=>[id,{}]));
+const groups = Object.fromEntries(["items","skills","foes","locations","shops","abilities","pets","achievements","reference","guides","tutorials","bazaar"].map(id=>[id,{}]));
 assert(manifest.length > 750);
 assert.equal(paths.size,manifest.length);
 const titles = new Set();

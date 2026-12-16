@@ -317,6 +317,33 @@ is persisted and no profiles or authenticated game connections are queried.
 Page navigation and skill changes cancel remaining requests. The existing
 leaderboard check includes aggregation, cache, failure and UI regressions.
 
+<!-- home-achievements-20261216 -->
+
+## Tome achievements and missing home communities
+
+The Compendium's `/achievements/` category lists all 196 Tome of Knowledge
+definitions: 184 regular achievements and 12 feats. Readers can search, filter by
+Tome group or feat type, and open an individual page for requirements, item
+rewards and related links. Feats do not count toward the game's regular completion
+percentage. Only four definitions list individual item rewards. No player
+completion data is inferred. The literal client definitions and source hash are
+preserved in `docs/assets/game-data/achievements-2026-12-16.json`; regenerate the
+catalog with `node scripts/build-achievements.mjs` and verify it with
+`node scripts/check-achievements.mjs`.
+
+Missing global leaderboard homes use `/player-home-community.json?id=PLAYER_ID`
+after the ranked-community lists finish. `api-gateway/player-home.js` checks up to
+24 public allegiance candidates, accepting a home only when the game's targeted
+`user-ranks` returns a positive overall rank. An allegiance alone is not proof.
+Small homes link to Twitch because their public boards can be empty; they are not
+added to the ranked-community selector or the community totals. Unconfirmed homes
+say “Not returned.” The browser requests at most two players at once, reuses
+five-minute results and cancels pending work on navigation. Only confirmed home
+fields are returned, never the raw profile or candidate list. The leaderboard
+check includes these fallback regressions.
+
+<!-- end-home-achievements-20261216 -->
+
 ## Site analytics
 
 `docs/analytics.js` connects the separate Microscape Wiki GA4 property using the

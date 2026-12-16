@@ -38,3 +38,4 @@ try {
 } finally {globalThis.fetch=oldFetch;globalThis.caches=oldCaches;}
 console.log("Passed: ranked-community directory, obsolete unfiltered cache isolation, all 16 skills, exact/global/community/selected-player ranks, empty ranks, private field omission, filter validation, isolated caches, CORS and uncached failures. No authentication or character mutations.");
 await import("./check-community-rankings.mjs");
+await import("./check-player-home.mjs");

@@ -45,7 +45,7 @@ export function pageMetadata(route, byId, groups) {
     bazaar:["Live Bazaar", "Search Microscape Bazaar buy and sell orders, prices and trading guides."],
     search:["Search the Wiki", "Search Microscape guides, items, skills, pets, foes and locations."]
   };
-  const suffix = {items:"Stats, Requirements & Sources", foes:"Stats, Locations & Drops", pets:"How to Get, Tasks & Drop Odds", skills:"Level Unlocks & Training", abilities:"Effects & Requirements", shops:"Stock, Prices & Location", locations:"Travel, Enemies & Skilling", tutorials:"Boss Guide"};
+  const suffix = {achievements:"Requirements & Rewards", items:"Stats, Requirements & Sources", foes:"Stats, Locations & Drops", pets:"How to Get, Tasks & Drop Odds", skills:"Level Unlocks & Training", abilities:"Effects & Requirements", shops:"Stock, Prices & Location", locations:"Travel, Enemies & Skilling", tutorials:"Boss Guide"};
   const name = entry?.title || group?.title || tools[view]?.[0] || (!view ? "MzDunk’s Microscape Wiki" : "Page not found");
   const title = !view ? "Microscape Wiki — Guides, Items & Tools | MzDunk’s Community" : (group ? "Browse " : "") + name + (entry && suffix[entry.category] ? " — " + suffix[entry.category] : "") + " | Microscape Wiki";
   let description = entry ? name + ": " + (entry.summary || "Find " + (suffix[entry.category] || "game information and guides") + " for " + name + " in Microscape.")
