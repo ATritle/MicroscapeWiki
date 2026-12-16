@@ -1,0 +1,65 @@
+@font-face { font-family: TomeGame; src: url('./assets/tome/liebencloude-CIGttLsi.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: TomeHeader; src: url('./assets/tome/compass-MHk7gsnS.ttf') format('truetype'); font-display: swap; }
+.tome-toolbar { display: flex; align-items: end; gap: 12px; max-width: 810px; margin: 0 auto; }
+.tome-toolbar label { display: grid; gap: 5px; flex: 1; font-size: 13px; color: var(--muted); }
+.tome-toolbar input { width: 100%; min-width: 0; padding: 10px 13px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 7px; }
+.tome-search-status { min-height: 0; margin: 8px 0; color: var(--muted); font-size: 13px; }
+.tome-search-status:empty { margin: 0; }
+.tome-viewport { overflow-x: auto; padding: 18px 0 8px; }
+.tome-stage { width: min(100%, 952px); min-width: 760px; margin: 0 auto; container-type: inline-size; }
+.achievement-tome { background: url('./assets/tome/tome-BqoUkv4Y.png') center / 100% 100% no-repeat; aspect-ratio: 952 / 620; width: 100%; position: relative; image-rendering: pixelated; font: clamp(17px, 2.31cqi, 22px)/1.15 TomeGame, Candara, sans-serif; color: #252525; color-scheme: light; }
+.tome-paper { position: absolute; inset: 5.645% 12.815% 11.29%; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 9.18%; }
+.tome-page { min-width: 0; height: 100%; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #9b6d34 transparent; padding: 0 3px 12px; }
+.tome-page p { margin: 12px 0; }
+.tome-page a { color: #634113; text-decoration-color: #63411380; text-underline-offset: 2px; }
+.tome-page a:hover { color: #210000; }
+.tome-page :is(a,button,summary):focus-visible { outline: 2px solid #8a311e; outline-offset: -2px; border-radius: 2px; }
+.tome-page .tome-title { font: clamp(22px,2.94cqi,28px)/1.1 TomeHeader, serif; color: #210000; margin: 0 0 18px; letter-spacing: 0; }
+.tome-flavor { color: #573c00; font-style: italic; }
+.tome-divider { height: 12px; background: url('./assets/tome/divider-tan.png') center / auto 100% no-repeat; margin: 12px 4px; image-rendering: pixelated; }
+.tome-cover-count { display: grid; text-align: center; gap: 4px; margin: 34px 0 28px; }
+.tome-cover-count > span:first-child { font: clamp(46px,6.3cqi,60px)/1 TomeHeader, serif; color: #fff; text-shadow: 2px 2px 2px #000c; }
+.tome-cover-count > small { font: inherit; color: #573c00; }
+.tome-cover-help { font-size: .9em; color: #573c00; }
+.tome-category-heading, .tome-page h3 { font: inherit; font-weight: normal; color: #fff; text-shadow: 1px 1px #0009; margin: 12px 0 6px; padding: 0 4px; }
+.tome-category-heading { margin-top: 0; }
+.tome-category { border: 0; margin: 0; padding: 0; }
+.tome-category > summary, .tome-achievement-row { display: flex; align-items: center; width: 100%; gap: 8px; padding: 4px; cursor: pointer; text-align: left; border: 0; border-radius: 0 4px 4px 0; background: transparent; font: inherit; color: inherit; }
+.tome-category > summary { list-style: none; }
+.tome-category > summary::-webkit-details-marker { display: none; }
+.tome-category > summary:hover, .tome-achievement-row:hover, .tome-achievement-row[aria-current] { background: #fff3; }
+.tome-icon { width: clamp(26px,3.36cqi,32px); height: clamp(26px,3.36cqi,32px); object-fit: contain; flex-shrink: 0; image-rendering: pixelated; }
+.tome-category-label, .tome-achievement-row > span:not(.tome-chevron) { display: grid; min-width: 0; flex: 1; }
+.tome-category-label > span { white-space: nowrap; }
+.tome-category-label small, .tome-achievement-row small { font: inherit; font-size: .7em; color: #684920; margin-top: 2px; }
+.tome-chevron { color: #fff; text-shadow: 1px 1px #0009; flex: 0 0 auto; }
+.tome-category[open] > summary > .tome-chevron { transform: rotate(90deg); }
+.tome-achievement-list { padding: 4px 0 10px 9px; margin-left: 14px; border-left: 1px solid #9d6b3855; }
+.tome-achievement-row { align-items: start; font-size: .9em; padding-top: 7px; padding-bottom: 7px; }
+.tome-achievement-row small { font-size: .8em; }
+.tome-detail-group { color: #573c00; font-size: .85em; }
+.tome-achievement-heading { display: flex; align-items: center; gap: 10px; }
+.tome-achievement-heading p { margin: 4px 0; }
+.tome-facts { display: block; border: 0; background: none; margin: 8px 0; padding: 0 4px; font-size: .87em; }
+.tome-facts dt { color: #573c00; margin-top: 9px; font-weight: normal; }
+.tome-facts dd { margin: 2px 0 0; color: #252525; }
+.tome-page .table-wrap { border: 0; border-radius: 0; background: transparent; margin: 8px 0; }
+.tome-page table { width: 100%; font: inherit; font-size: .85em; }
+.tome-page th, .tome-page td { background: transparent; color: #252525; border-color: #9d6b3855; padding: 7px 4px; }
+.tome-page th { color: #573c00; font-weight: normal; }
+.tome-page tr, .tome-page tbody tr:nth-child(odd), .tome-page tbody tr:nth-child(even), .tome-page tbody tr:hover { background: transparent; }
+.tome-page .table-item-link { gap: 4px; font: inherit; }
+.tome-page .table-item-link img { width: 22px; height: 22px; }
+.tome-related { display: flex; flex-direction: column; gap: 6px; padding: 4px; }
+.tome-full-link, .tome-sources { font-size: .85em; }
+.tome-sources summary { cursor: pointer; color: #573c00; }
+.tome-sources ul { padding-left: 18px; }
+.tome-sources li { margin: 6px 0; }
+.tome-bookmark { position: absolute; top: var(--bookmark-top); left: 4px; width: 80px; overflow: hidden; transform-origin: right; }
+.tome-bookmark.is-current { left: 20px; }
+.tome-bookmark > img:first-child { width: 192px; max-width: none; height: 64px; display: block; }
+.tome-bookmark > .tome-bookmark-icon { position: absolute; width: 32px; height: 32px; top: 50%; left: 60%; transform: translate(-50%,-50%); image-rendering: pixelated; }
+.tome-bookmark:hover > img:first-child { filter: brightness(1.2); }
+.tome-bookmark:active { transform: scale(.95); }
+.tome-catalog-note { font-size: 12px; color: var(--muted); text-align: center; margin-top: 8px; }
+@media (max-width: 600px) { .tome-toolbar { align-items: stretch; flex-direction: column; } .tome-toolbar .button { align-self: flex-start; } .tome-viewport { margin-right: -16px; } }

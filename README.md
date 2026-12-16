@@ -338,6 +338,15 @@ preserved in `docs/assets/game-data/achievements-2026-12-16.json`; regenerate th
 catalog with `node scripts/build-achievements.mjs` and verify it with
 `node scripts/check-achievements.mjs`.
 
+The Achievements directory now uses the original Tome book artwork and game fonts.
+Categories expand on the right page; selecting an achievement fills the left page
+with its requirements, rewards, how-to details, sources and linked entries. Search
+filters across all 196 entries, including feats. The `category`, `achievement` and
+`q` query parameters retain book selections in shareable links. The complete wiki
+articles remain available at their existing URLs. Assets and original client/CSS
+source hashes are documented in `docs/assets/tome/README.md`. Run
+`node scripts/check-achievements-book.mjs` to verify the book interactions.
+
 Missing global leaderboard homes use `/player-home-community.json?id=PLAYER_ID`
 after the ranked-community lists finish. `api-gateway/player-home.js` checks up to
 24 public allegiance candidates, accepting a home only when the game's targeted

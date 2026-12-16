@@ -36,6 +36,7 @@ jobs:
       - run: node scripts/check-bazaar.mjs
       - run: node scripts/check-leaderboards.mjs
       - run: node scripts/check-achievements.mjs
+      - run: node scripts/check-achievements-book.mjs
       - run: node scripts/check-market-trends.mjs
       - run: node scripts/check-own-market-history.mjs
       - uses: actions/configure-pages@v5

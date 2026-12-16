@@ -1,6 +1,7 @@
 import {communityApiBase} from "./api-config.js?v=community-api-20261119";
 import {trackPageView} from "./analytics.js?v=ga4-20261123";
 import {renderLeaderboards} from "./leaderboards.js?v=community-sorting-20261216";
+import {renderAchievementsBook} from "./achievements-book.js?v=tome-book-20261216";
 import {renderActivityPlanner} from "./queue-planner.js?v=activity-filter-20261129";
 import {renderMembershipQueue} from "./membership-queue.js?v=planner-icons-20261128";
 import { guides } from "./guides.js?v=all-activities-20261127";
@@ -1109,6 +1110,7 @@ function render({focus = false} = {}) {
     initialName:new URLSearchParams(params).get("name") || "", comparisonOnly:activityComparison,loadoutOnly:gearComparison
   });
   else if (entry) renderEntry(entry, currentCategory);
+  else if (category === "achievements") renderAchievementsBook({main,element,crumbs,footer,byId,entryLink,renderTable,initialParams:params});
   else if (view === "search" || category) renderList(category, query);
   else main.append(crumbs(null, "Page unavailable"), element("h1", {}, "Page unavailable"),
     element("p", {class:"intro"}, referenceLoadFailed ? "The reference catalog could not load." : "This entry could not be found."),
