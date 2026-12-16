@@ -37,7 +37,8 @@ const old={window:globalThis.window,document:globalThis.document,fetch:globalThi
 const {window,document}=parseHTML("<html><body><main></main></body></html>");
 window.location=new URL("https://microscapewiki.com/leaderboards/");window.history={replaceState(_state,_title,url){window.location=new URL(url,window.location);}};
 globalThis.window=window;globalThis.document=document;globalThis.setInterval=()=>0;globalThis.clearInterval=()=>{};
-globalThis.fetch=async(input)=>{const u=new URL(input);if(u.pathname.endsWith("communities.json"))return Response.json({checkedAt:100,communities});if(u.pathname.endsWith("player-home-community.json")){const id=u.searchParams.get("id");return Response.json({checkedAt:100,playerId:id,status:id==="99"?"verified":"not-returned",community:id==="99"?{id:"799",name:"Small Home",channel:"small_home",overallRank:1}:null});}const id=u.searchParams.get("community");return Response.json(id==="all"?board("all",[player("10",1,50),player("99",2,45),player("98",3,44)]):boards.find(b=>b.communityId===id));};
+let uiReads=0;
+globalThis.fetch=async(input)=>{uiReads++;const u=new URL(input);if(u.pathname.endsWith("communities.json"))return Response.json({checkedAt:100,communities});if(u.pathname.endsWith("player-home-community.json")){const id=u.searchParams.get("id");return Response.json({checkedAt:100,playerId:id,status:id==="99"?"verified":"not-returned",community:id==="99"?{id:"799",name:"Small Home",channel:"small_home",overallRank:1}:null});}const id=u.searchParams.get("community"),data=id==="all"?board("all",[player("10",1,50),player("99",2,45),player("98",3,44)]):boards.find(b=>b.communityId===id);return Response.json({...data,skillId:u.searchParams.get("skill")||"all"});};
 const e=(tag,attrs={},...children)=>{const node=document.createElement(tag);for(const [key,value]of Object.entries(attrs))node.setAttribute(key,value);node.append(...children);return node;};
 const main=document.querySelector("main");let dispose;
 try {
@@ -52,9 +53,28 @@ try {
  const tab=[...document.querySelectorAll("button")].find(b=>b.textContent==="Community rankings");tab.click();
  assert.equal(tab.getAttribute("aria-pressed"),"true");assert(window.location.search.includes("view=communities"));
  assert.equal(document.querySelectorAll('[aria-label="Community rankings"] tbody tr').length,3);
+ const names=()=>[...document.querySelectorAll('[aria-label="Community rankings"] tbody tr')].map(row=>row.querySelectorAll('td')[1].textContent);
+ const sort=key=>document.querySelector('[data-community-sort="'+key+'"]');
+ assert.deepEqual(names(),["Beta","Gamma","Alpha"]);
+ const readsBeforeSort=uiReads;
+ sort('total').click();assert.deepEqual(names(),["Alpha","Beta","Gamma"]);assert.equal(sort('total').parentElement.getAttribute('aria-sort'),'descending');
+ assert(window.location.search.includes('sort=total'));assert(window.location.search.includes('order=desc'));
+ sort('total').click();assert.deepEqual(names(),["Gamma","Alpha","Beta"]);assert.equal(sort('total').parentElement.getAttribute('aria-sort'),'ascending');
+ sort('players').click();assert.deepEqual(names(),["Alpha","Beta","Gamma"]);
+ sort('players').click();assert.deepEqual(names(),["Beta","Gamma","Alpha"]);
+ sort('name').click();assert.deepEqual(names(),["Alpha","Beta","Gamma"]);sort('name').click();assert.deepEqual(names(),["Gamma","Beta","Alpha"]);
+ sort('rank').click();assert.deepEqual(names(),["Beta","Gamma","Alpha"]);
+ sort('average').click();assert.deepEqual(names(),["Beta","Gamma","Alpha"]);sort('average').click();assert.deepEqual(names(),["Alpha","Gamma","Beta"]);
+ assert.equal(uiReads,readsBeforeSort,"Sorting uses the current snapshot without new API calls");
  const search=document.querySelector('input[type="search"]');search.value="gamma";search.dispatchEvent(new window.Event("input"));
  const row=document.querySelector('[aria-label="Community rankings"] tbody tr');assert(row.textContent.includes("#2"));assert(row.textContent.includes("Gamma"));
  assert.deepEqual([...row.querySelectorAll('td')].map(c=>c.textContent),["#2","Gamma","60.00","1","60"]);
  assert.equal(document.querySelectorAll('[aria-label="Community rankings"] tbody tr').length,1,"Search keeps original ranks rather than renumbering results");
+ search.value='';search.dispatchEvent(new window.Event('input'));assert.deepEqual(names(),["Alpha","Gamma","Beta"],"Search preserves selected sort");
+ const skillControl=document.querySelector('[aria-label="Rank by skill"]');for(const option of skillControl.querySelectorAll('option'))option.removeAttribute('selected');skillControl.querySelector('[value="fishing"]').setAttribute('selected','');skillControl.dispatchEvent(new window.Event('change'));await new Promise(resolve=>setTimeout(resolve,40));
+ assert.deepEqual(names(),["Alpha","Gamma","Beta"],"Skill changes preserve sort direction");assert.equal(sort('average').getAttribute('aria-label'),'Sort by Average skill level');assert.equal(document.querySelectorAll('[aria-sort]').length,1);
+ const refreshButton=[...document.querySelectorAll('button')].find(b=>b.textContent==='Refresh rankings');refreshButton.click();await new Promise(resolve=>setTimeout(resolve,40));assert.deepEqual(names(),["Alpha","Gamma","Beta"],"Refresh preserves sort direction");
+ dispose();main.replaceChildren();dispose=renderLeaderboards({main,element:e,crumbs:()=>e('nav'),footer:()=>e('footer'),initialParams:'view=communities&sort=players&order=asc'});await new Promise(resolve=>setTimeout(resolve,40));assert.deepEqual(names(),["Beta","Gamma","Alpha"],"Shared URLs restore sorting");
+ dispose();main.replaceChildren();dispose=renderLeaderboards({main,element:e,crumbs:()=>e('nav'),footer:()=>e('footer'),initialParams:'view=communities&sort=invalid&order=invalid'});await new Promise(resolve=>setTimeout(resolve,40));assert.deepEqual(names(),["Beta","Gamma","Alpha"],"Invalid sorts use the default average descending");
 } finally {dispose?.();Object.assign(globalThis,old);}
 console.log("Passed: community totals, ties, averages, top-100 limits, selected-row exclusion, ambiguous homes, partial failures, bounded requests, cache expiry, manual refresh, cancellation, linked home-community column, view switching and ranked search.");

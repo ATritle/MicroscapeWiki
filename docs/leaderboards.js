@@ -21,6 +21,9 @@ export function renderLeaderboards({main,element:e,crumbs,footer,initialParams="
   const params=new URLSearchParams(initialParams),skills=new Map(leaderboardSkills);
   let currentCommunity=params.get("community")||"all",currentSkill=params.get("skill")||"all";
   let currentView=params.get("view")==="communities"?"communities":"players";
+  const sortKeys=new Set(["average","players","total","name","rank"]);
+  let communitySort=sortKeys.has(params.get("sort"))?params.get("sort"):"average";
+  let communityOrder=["asc","desc"].includes(params.get("order"))?params.get("order"):(["name","rank"].includes(communitySort)?"asc":"desc");
   const player=numericId.test(params.get("player")||"")?params.get("player"):"0";
   if(currentCommunity!=="all"&&!numericId.test(currentCommunity))currentCommunity="all";
   if(!skills.has(currentSkill))currentSkill="all";
@@ -61,6 +64,7 @@ export function renderLeaderboards({main,element:e,crumbs,footer,initialParams="
   }
   function syncUrl() {
     const q=new URLSearchParams();if(currentView==="communities")q.set("view","communities");if(currentCommunity!=="all"&&currentView==="players")q.set("community",currentCommunity);if(currentSkill!=="all")q.set("skill",currentSkill);if(player!=="0"&&currentView==="players")q.set("player",player);
+    if(currentView==="communities"&&(communitySort!=="average"||communityOrder!=="desc")){q.set("sort",communitySort);q.set("order",communityOrder);}
     window.history.replaceState(null,"","/leaderboards/"+(q.size?"?"+q:""));
   }
   function draw(snapshot) {
@@ -125,16 +129,27 @@ export function renderLeaderboards({main,element:e,crumbs,footer,initialParams="
     try{await collectPlayerHomes({ids,signal:request.signal,force,readHome:(id,signal)=>read("player-home-community.json",{id},signal),onProgress:({id,data,error})=>{if(disposed||homesController!==request)return;targetedHomes.set(id,error?{status:"unavailable"}:data);updateCommunityCells();}});}
     catch{}finally{if(homesController===request){homesController=null;updateCommunityCells();}}
   }
-  function drawStandings() {
+  function drawStandings(focusKey=document.activeElement?.getAttribute("data-community-sort")) {
     status.textContent="Community comparison from official player rankings";
     const heading=e("h2",{},"Community rankings · "+skills.get(currentSkill));
     if(!standings||standings.skillId!==currentSkill){results.replaceChildren(heading,e("p",{},standingsProgress||"Loading community rankings…"));return;}
     const q=communitySearch.value.trim().toLocaleLowerCase();
-    const matches=standings.rows.filter(c=>!q||c.name.toLocaleLowerCase().includes(q)||c.channel?.includes(q));
-    const summary=e("p",{class:"leaderboard-help"},(standings.complete?"":"Provisional ranks · ")+number.format(standings.completed)+" of "+number.format(standings.total)+" communities checked successfully. Ranked by highest "+(currentSkill==="all"?"average total level":"average skill level")+" per included player. Select a community to open its player rankings.");
-    const table=e("table",{},e("thead",{},e("tr",{},...["Rank","Community",currentSkill==="all"?"Average total level ↓":"Average skill level ↓","Ranked players included",currentSkill==="all"?"Combined total levels":"Combined skill levels"].map(label=>e("th",{scope:"col"},label)))),
+    const fields={average:"averageLevel",players:"players",total:"totalLevel",name:"name",rank:"rank"};
+    const matches=standings.rows.filter(c=>!q||c.name.toLocaleLowerCase().includes(q)||c.channel?.includes(q)).sort((a,b)=>{
+      const field=fields[communitySort],comparison=field==="name"?a.name.localeCompare(b.name):a[field]-b[field];
+      return (communityOrder==="asc"?comparison:-comparison)||a.name.localeCompare(b.name)||a.id.localeCompare(b.id);
+    });
+    const columns=[["rank","Rank"],["name","Community"],["average",currentSkill==="all"?"Average total level":"Average skill level"],["players","Ranked players included"],["total",currentSkill==="all"?"Combined total levels":"Combined skill levels"]];
+    const summary=e("p",{class:"leaderboard-help",role:"status","aria-live":"polite"},(standings.complete?"":"Provisional ranks · ")+number.format(standings.completed)+" of "+number.format(standings.total)+" communities checked successfully. Community rank is based on highest "+(currentSkill==="all"?"average total level":"average skill level")+" per included player. Display sorted by "+columns.find(([key])=>key===communitySort)[1].toLowerCase()+" ("+(communitySort==="name"?(communityOrder==="asc"?"A–Z":"Z–A"):(communityOrder==="asc"?"lowest first":"highest first"))+"). Click a column heading to sort; click again to reverse.");
+    const table=e("table",{},e("thead",{},e("tr",{},...columns.map(([key,label])=>{
+      const active=communitySort===key,th=e("th",{scope:"col",...(active?{"aria-sort":communityOrder==="asc"?"ascending":"descending"}:{})});
+      const button=e("button",{type:"button",class:"market-header-button","data-community-sort":key,"data-active-sort":String(active),"aria-label":"Sort by "+label},label,e("span",{"aria-hidden":"true"},active?(communityOrder==="asc"?"▲":"▼"):"↕"));
+      button.addEventListener("click",()=>{communityOrder=active?(communityOrder==="asc"?"desc":"asc"):["name","rank"].includes(key)?"asc":"desc";communitySort=key;syncUrl();drawStandings(key);});
+      th.append(button);return th;
+    }))),
       e("tbody",{},...matches.map(c=>e("tr",{},e("td",{},"#"+number.format(c.rank)),e("td",{},e("a",{href:"/leaderboards/?"+new URLSearchParams({community:c.id,...(currentSkill!=="all"?{skill:currentSkill}:{})})},c.name)),e("td",{},c.averageLevel.toLocaleString("en",{minimumFractionDigits:2,maximumFractionDigits:2})),e("td",{},number.format(c.players)+(c.atLimit?" (100-player limit)":"")),e("td",{},number.format(c.totalLevel))))));
     results.replaceChildren(heading,summary,...(matches.length?[e("div",{class:"table-wrap",tabindex:"0",role:"region","aria-label":"Community rankings"},table)]:[e("p",{},"No communities match this search.")]));
+    if(sortKeys.has(focusKey))results.querySelector('[data-community-sort="'+focusKey+'"]')?.focus({preventScroll:true});
   }
   async function loadStandings() {
     if(!communities.length||disposed||standingsController)return;

@@ -309,6 +309,11 @@ combined levels and 100-player cap. Failed community checks are
 excluded and make the comparison explicitly provisional. Search filters the
 display without renumbering ranks; each community links to its player board.
 
+Community table headings sort average level, combined levels, player count,
+community name or rank; a second click reverses direction. Average descending is
+the default. Sorting survives searches, refreshes, skill changes and shared
+`sort`/`order` URL parameters. The Rank column keeps its average-based ranking.
+
 The player table's **Community** column matches players against those same
 official lists, which represent home communities under the October 6 game
 rules. Missing matches use targeted rank checks as described below; a public
