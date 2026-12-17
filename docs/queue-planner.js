@@ -1,5 +1,5 @@
 import {MAX_STEPS,MAX_ACTIONS,cleanPlan,newPlan,estimateQueue,encodePlan,decodePlan,queueLevel,queueXpThreshold,alchemyItems,queueActivity,activityXpText,activityPlanningNotes,isTrainingActivity} from './queue-model.js?v=activity-filter-20261129';
-import {activitiesForSkill} from './activity-comparison.js?v=equipment-20261124';
+import {activitiesForSkill} from './activity-comparison.js?v=patch-20261217';
 import {lookupXpPlayer,lookupXpSuggestions} from './xp-player.js?v=hypothetical-20261121';
 const draftKey='microscape-wiki-queue-draft-v1',savesKey='microscape-wiki-queue-saves-v1';
 const fmt=n=>new Intl.NumberFormat('en',{maximumFractionDigits:1}).format(n);
@@ -12,7 +12,7 @@ export function renderActivityPlanner({e,byId,entryUrl}){
   const loading=e('p',{role:'status'},'Loading the activity planner…');node.append(loading);
   let disposed=false,request,timer,suggestionRequest;
   if(globalThis.__WIKI_PRERENDER__){loading.textContent='Choose activities, estimate XP and time, and budget materials across your plan. The interactive planner loads in your browser.';return {node,dispose(){}};}
-  fetch(new URL('./queue-catalog.json?v=planner-icons-20261128',import.meta.url)).then(r=>{if(!r.ok)throw Error('The activity planner could not load. Please refresh to try again.');return r.json();}).then(catalog=>{
+  fetch(new URL('./queue-catalog.json?v=patch-20261217',import.meta.url)).then(r=>{if(!r.ok)throw Error('The activity planner could not load. Please refresh to try again.');return r.json();}).then(catalog=>{
     if(disposed)return;loading.remove();
     let plan=newPlan(catalog),undo=[],saved=[],selected,editing=null,limit=24,profileName='Manual starting stats';
     const status=e('p',{class:'queue-status',role:'status'}),error=e('p',{class:'queue-error',role:'alert'});error.hidden=true;

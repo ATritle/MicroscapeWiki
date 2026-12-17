@@ -76,6 +76,7 @@ export const guides = [
       ["Create a buy order", "Choose Buy Items, select the item, and enter the quantity and price per item you are offering. The game checks that you have enough coins for quantity multiplied by price. Coins are held in escrow while the order is open. For example, 100 items at 10 coins each requires 1,000 coins before posting."],
       ["Clicking an existing order", "Selecting another player's listing opens a confirmation to create an order on the opposite side, with its price and remaining quantity filled in. You still review and place your own order. This does not immediately buy from that particular person or guarantee them as your trading partner."],
       ["Matching and trade times", "A matched indicator means the market found a compatible buyer or seller. The individual order page displays its scheduled trade time, while My Orders shows a countdown to your next trade. These are server-supplied times. A match is not a completed transaction: check History for trades that have actually executed. Orders can fill in parts, with the remaining quantity continuing on the market."],
+      ["Your last 200 trades", "Since the December 17 update, My Orders keeps your last 200 trades, increased from 50. Open its History section to review completed transactions. This personal history is separate from the wiki’s public market history and charts. The patch also fixes some Bazaar error cases."],
       ["Cancellation and the waiting period", "The confirmation warns that a new order may be committed for up to 30 minutes. If the game permits immediate cancellation, untraded escrow returns straight away. Otherwise, cancellation is scheduled for the time shown in the dialog, and the order stays available to trade until then. Cancelling does not reverse completed trades. A pending cancellation can be undone through the order's controls."],
       ["Automatic cancellation or leaving an order open", "When placing an order, choose whether to leave the unfilled remainder listed or cancel it automatically at the displayed cutoff. Automatic cancellation returns untraded items for sell orders or unspent coins for buy orders. This setting does not guarantee a fill by that time."],
       ["Editing a committed order", "While immediate cancellation is unavailable, the client blocks lowering the remaining quantity. It also blocks raising a sell price or lowering a buy price. A seller can improve an offer by lowering the price, and a buyer can improve it by raising the price; quantity can increase if the additional items or coins are available. Use the cancellation controls for changes that the edit dialog does not allow."],
@@ -86,7 +87,7 @@ export const guides = [
     ],
     facts: [["System checked", "November 20, 2026"], ["Selling tax shown", "5%"], ["Base order slots", "6"], ["Membership slots", "+5"], ["Maximum permits", "4"]],
     related: ["bazaar-invite", "bazaar-permit", "item-audience-favor", "falcrest-reach-temple", "getting-started", "vendor"],
-    sources: [["November 19 launch trading rules", patches], ["Archived factual Bazaar mechanics · November 20", "./assets/game-data/bazaar-2026-11-20.json"], ["Current official game and Bazaar", official + "play/"]]
+    sources: [["December 17 Bazaar history update and November 19 trading rules", patches], ["Archived factual Bazaar mechanics · November 20", "./assets/game-data/bazaar-2026-11-20.json"], ["Current official game and Bazaar", official + "play/"]]
   },
   {
     id: "activity-queue",
@@ -100,12 +101,13 @@ export const guides = [
       ["Available equipment", "The game’s public profile does not include the player’s inventory. Loadout choices are therefore limited to current equipped items plus any extra equipment the player manually confirms they own. Availability is checked for this visit and is not inferred from gear in a saved or shared queue. Look up the player and confirm any additional items again after reloading. Item quantities, potion charges and level requirements are not verified. This filter applies to loadout equipment, not future activity outputs or inventory targets."],
       ["Configure a loadout", "Name the setup and choose equipment for each slot directly in the wiki. Item icons, page links and required levels help you check your choices. Empty slots mean unequip, rather than keep equipment from a previous step. A two-handed weapon and shield cannot be selected together. Existing plans keep their gear, but selections outside your available list are flagged and must be replaced or confirmed before saving loadout edits or copying the in-game setup."],
       ["Recreate the setup in-game", "Before starting the game’s queue, equip the items you chose and save that setup in one of your four Equipment loadout slots. Select that saved loadout for the corresponding in-game queue step. The wiki configuration is a manual reference and never changes your character."],
-      ["Login and resource queues are different", "Queued for login appears before you connect. The game keeps your queue ticket and checks again at intervals supplied by the server. Once inside, a resource queue means all usable spots at an activity are occupied. The developer’s launch notes confirm that resource queues are intentional. These are separate from the member activity queue described below."],
-      ["Check whether a queue is running", "Look for the running-queue indicator near the upper-right corner or review the queue summary in Activity & Loot. Start with a short queue so you can verify each step has the supplies and requirements it needs."],
+      ["Login and resource queues are different", "Queued for login appears before you connect. The game keeps your queue ticket and checks again at intervals supplied by the server. Once inside, a resource queue means all usable spots at an activity are occupied. The developer’s launch notes confirm that resource queues are intentional. The December 17 patch raises world population caps without adding worlds; lower-looking occupancy indicators do not necessarily mean fewer players. These are separate from the member activity queue described below."],
+      ["Starting with an unusable first step", "Since December 17, Start Queue skips the first step if it cannot start and moves on to the following step. It previously refused to start in that situation. The first step now follows the same skipping behavior as later steps. Check that each activity has the supplies and requirements it needs before starting."],
+      ["Check whether a queue is running", "Look for the running-queue indicator near the upper-right corner or review the queue summary in Activity & Loot. The December 17 update also adds an indicator when a queue is configured but inactive. A saved setup is not proof that its steps are currently running."],
       ["Set a fallback", "Select a fallback activity that can run with your available supplies. The September patch notes say one-off actions such as buying a map skip fallback and the first dungeon chamber supports it."]
     ],
     related: ["activity-planner", "energy", "dungeons", "experience"],
-    sources: [["September 2, September 21 and September 30 patch notes", patches], ["Official membership terms", official + "terms-of-service/"]]
+    sources: [["December 17 queue update and September membership patch notes", patches], ["Official membership terms", official + "terms-of-service/"]]
   },
   {
     id: "activity-planner",
@@ -126,6 +128,7 @@ export const guides = [
     summary: "Find live Drop Festivals in Streams, redeem Claim Drop on Twitch, and earn Favor without Channel Points through achievements.",
     sections: [
       ["Find an active Drop Festival in Streams", "Open Streams in Microscape and look for a live channel marked at Drop Festival or with a combined Drop & Dungeon badge. Depending on your Streams view, festivals may appear under Events. A Drop Festival runs for five hours. Select the channel to open Twitch or select the event timer for more details."],
+      ["December 17: delayed festivals restored", "The developer fixed streamer Drop Festival progress tracking retroactively, including progress carried over from beta. Some channels may gain available festivals after recalculation. The festivals were delayed, rather than lost. This repairs streamer festival availability; players still need an active event and a successful Twitch reward redemption to receive Audience Favor."],
       ["Claim Drop: 400 points for 1 Audience Favor", "The player-reported price is 400 Twitch Channel Points during an active Drop Festival. A successful claim awards 1 Audience Favor. Open the Channel Points menu below Twitch chat and check the Claim Drop tile for the price before redeeming. If the reward was renamed, look for Audience Favor in its description."],
       ["Get 300 Channel Points for following", "The first time you follow a Twitch channel with Channel Points enabled, Twitch credits 300 points to that channel’s balance. If you started at zero, that leaves 100 more points to earn toward a 400-point Claim Drop. Watch the stream and collect any bonus points Twitch offers. Points stay with the channel where you earned them."],
       ["Check that your Favor arrived", "In Microscape, open Journal → History and select Audience Favors. Look for a Drop festival entry with the channel name and +1. If you don’t see it, check whether Twitch accepted the redemption and whether you used the Twitch account connected to your character."],
@@ -136,7 +139,7 @@ export const guides = [
       ["Spend Favor", "At Fellroot Swamp Hut, Mork’s new skilling-pet maps cost 10 Favor and his original skilling-pet maps cost 20. Beatrix and Scales maps remain 10. Otis’s maps cost 15 and require Adventurer’s Guild membership to obtain the pet. At Falcrest Reach Temple, Brother Alep exchanges 3 Favor for a Time Crystal or 15 for a Bazaar Permit."]
     ],
     related: ["item-audience-favor", "energy", "pets", "fellroot-swamp-hut", "falcrest-reach-temple"],
-    sources: [["Microscape game: Streams, Journal, Channel Points manual and Achievements", official + "play/"], ["October 6 patch notes", patches], ["Twitch Channel Points viewer guide", twitchPoints]]
+    sources: [["Microscape game: Streams, Journal, Channel Points manual and Achievements", official + "play/"], ["December 17 festival tracking fix and October 6 patch notes", patches], ["Twitch Channel Points viewer guide", twitchPoints]]
   },
   {
     id: "limit-breaks",
@@ -166,16 +169,21 @@ export const guides = [
   },
   {
     id: "release-notes",
-    title: "Release and beta archive",
-    summary: "Read the November 19 launch highlights and the beta updates behind this wiki’s first edition.",
+    title: "Release notes and patch archive",
+    summary: "December 17 updates to rankings, world capacity, activity queues, Bazaar history and Drop Festivals, plus the launch and beta archive.",
     sections: [
+      ["December 17 • Worlds and rankings", "World population caps increased toward beta-era capacity without changing the number of worlds; occupancy indicators may therefore look lower. Global rankings expand to 500 players from 200. Skill rankings now require some XP in the selected skill. A player below level 2 can still qualify after earning XP."],
+      ["December 17 • Activity queues", "Start Queue now skips an unusable first step and continues, instead of refusing to start. This matches the behavior of later steps. An additional indicator identifies a configured queue that is inactive."],
+      ["December 17 • Bazaar", "My Orders retains your last 200 trades, increased from 50. The patch also fixes some Bazaar error cases."],
+      ["December 17 • Drop Festivals and streamers", "Drop Festival progress tracking was repaired retroactively, including affected beta-era progress. Some streamers may see more festivals available after recalculation: the festivals were delayed, not lost. The streamer dashboard also gives a clearer error when insufficient Twitch Custom Reward slots are available."],
+      ["December 17 • Wiki build check", "The new public client was compared with our saved build. Extracted item, foe, pet, ability, spell, activity and achievement definitions are unchanged, as are the combat accuracy and maximum-hit helpers checked separately. Seven renamed image files have been repaired and preserved locally. Client comparisons do not establish every server-side rule."],
       ["November 19 • Microscape launches!", "The launch servers are live. Characters start fresh, with no further progress wipes planned; serious bugs may still require rollbacks. Tutabay Atoll is the new starting area. New pets, boss and equipment balance changes, new dungeon coin chests and revised crafting actions are documented in the November 19 release changes guide. Resource queues remain intentional, and the client also supports a login queue. Bazaar changes limit targeted trading while allowing sellers to choose prices and quantities."],
       ["November 12 • The King’s Jubilee", "The King of O’Rock celebrated the closing beta with a party and goodie bags."],
       ["October 28 • Item and ability updates", "The hatchet became the logging axe and slag became dross. Equipment swaps and potions began taking effect immediately during combat. The patch revised several ability effects and investment counts."],
       ["October 21 and October 6 • Rebalance", "The patches changed recipes, XP rates, several spells, ability breakpoints and the experience curve. Use the original dates when comparing beta observations."]
     ],
-    related: ["release-changes", "getting-started", "experience", "limit-breaks"],
-    sources: [["Official patch notes", patches]]
+    related: ["activity-queue", "bazaar", "audience-favor", "release-changes", "getting-started", "experience", "limit-breaks"],
+    sources: [["Official patch notes", patches], ["December 17 build and artwork comparison", "./assets/game-data/patch-2026-12-17.json"]]
   },
   {
     id: "about",

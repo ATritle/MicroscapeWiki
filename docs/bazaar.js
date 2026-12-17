@@ -1,5 +1,5 @@
 import {communityApiBase} from "./api-config.js?v=community-api-20261119";
-import {renderBazaarWalkthrough} from "./bazaar-walkthrough.js?v=bazaar-visual-20261120";
+import {renderBazaarWalkthrough} from "./bazaar-walkthrough.js?v=patch-20261217";
 import {priceChange,marketRows,sparkline,priceChart,nextMarketSort,sortMarketRows} from "./market-trends.js?v=market-sorting-20261122";
 const number = new Intl.NumberFormat("en");
 const fallbackName = id => id.replace(/([a-z])([A-Z])/g,"$1 $2").replace(/^./,s=>s.toUpperCase());

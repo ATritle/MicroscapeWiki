@@ -360,6 +360,27 @@ check includes these fallback regressions.
 
 <!-- end-home-achievements-20261216 -->
 
+<!-- patch-20261217 -->
+
+## December 17 patch refresh
+
+The homepage and Release notes guide summarize the December 17 update. The
+Activity Queue guide covers skipping an unusable first step and the inactive
+indicator. Bazaar guides distinguish the game's last 200 personal trades from
+the wiki's own public price history. Audience Favor entries explain the
+retroactive streamer festival correction. Leaderboard help now states the
+verified 500-player global limit, 100-player community limit and nonzero-XP rule;
+level-1 players are retained because they may have earned XP.
+
+Seven renamed game images are preserved in `docs/assets/patch-2026-12-17` and
+referenced by compendium pages, Tome icons, item icons and the activity, queue and
+player catalogs. The image source URLs and hashes, client hashes and unchanged
+definition counts are recorded in `docs/assets/game-data/patch-2026-12-17.json`.
+Historical game snapshots remain intact. Run `node scripts/check-december-patch.mjs`
+to validate the repaired assets and guide coverage.
+
+<!-- end-patch-20261217 -->
+
 ## Site analytics
 
 `docs/analytics.js` connects the separate Microscape Wiki GA4 property using the

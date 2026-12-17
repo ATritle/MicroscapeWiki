@@ -1,4 +1,4 @@
-import {tomeAchievementIcons} from "./tome-icons.js?v=tome-book-20261216";
+import {tomeAchievementIcons} from "./tome-icons.js?v=patch-20261217";
 const asset=name=>"./assets/tome/"+name;
 const game=name=>"https://microscape.cc/play/assets/"+name;
 const categoryDefinitions=[

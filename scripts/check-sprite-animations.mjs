@@ -43,7 +43,7 @@ assert.equal(weaponMotionType("bronzeScimitar"),"melee");
 assert(previewMotion({kind:"humanoid",weaponType:"ranged"}).hidesHeldHand);
 for(const id of ["corrupted-druid","druid-warrior"]) {
   const page=reference.find(e=>e.id===id);
-  assert.equal(page.artwork,"https://microscape.cc/play/assets/havendellDruid-D8AmmHDl.png");
+  assert.equal(page.artwork,"./assets/patch-2026-12-17/corruptedDruid-D8AmmHDl.png");
   assert.equal(page.sprites.length,2);
 }
 const events={},attributes=new Map();let started=0,stopped=0,reduced=true,keyboard=false;

@@ -8821,6 +8821,10 @@
         "Claim Drop awards 1 Audience Favor. The player-reported price is 400 Twitch Channel Points. Open Streams in Microscape and choose a live Twitch channel marked at Drop Festival or Drop & Dungeon. Check the Claim Drop tile in the Channel Points menu below Twitch chat before redeeming. In Microscape, check Journal → History → Audience Favors for the channel name and +1."
       ],
       [
+        "December 17 festival availability fix",
+        "The December 17 patch corrected streamer Drop Festival progress retroactively, including progress carried over from beta. Some channels may have more festivals available after recalculation. These were delayed festival opportunities, not lost festivals or an automatic grant of Audience Favor to players. Check Streams for an active festival and redeem its Twitch reward as usual."
+      ],
+      [
         "Get a head start on Channel Points",
         "Twitch awards 300 points the first time you follow a channel with Channel Points enabled. If your balance was zero, you’ll need 100 more points for a 400-point Claim Drop. Earn them in the channel hosting the festival."
       ],
@@ -9097,6 +9101,10 @@
       "item-time-crystal"
     ],
     "sources": [
+      [
+        "December 17, 2026 patch notes",
+        "https://microscape.cc/patch-notes/"
+      ],
       [
         "Archived release game data · November 19, 2026",
         "./assets/game-data/release-2026-11-19.json"
@@ -15625,6 +15633,10 @@
     ],
     "sources": [
       [
+        "December 17 artwork refresh",
+        "./assets/game-data/patch-2026-12-17.json"
+      ],
+      [
         "Archived release game data · November 19, 2026",
         "./assets/game-data/release-2026-11-19.json"
       ],
@@ -15655,10 +15667,10 @@
     ],
     "gameId": "bones",
     "portrait": {
-      "src": "https://microscape.cc/play/assets/boneBuryingSpot-BlYOJnDj.png",
+      "src": "./assets/patch-2026-12-17/bones-BlYOJnDj.png",
       "source": "https://microscape.cc/play/"
     },
-    "artwork": "https://microscape.cc/play/assets/boneBuryingSpot-BlYOJnDj.png",
+    "artwork": "./assets/patch-2026-12-17/bones-BlYOJnDj.png",
     "summary": "Bones · Resources.",
     "availabilityStatus": "documented-source",
     "sections": []
@@ -24446,6 +24458,10 @@
     ],
     "sources": [
       [
+        "December 17 artwork refresh",
+        "./assets/game-data/patch-2026-12-17.json"
+      ],
+      [
         "Archived release game data · November 19, 2026",
         "./assets/game-data/release-2026-11-19.json"
       ],
@@ -24460,10 +24476,10 @@
     ],
     "gameId": "coins",
     "portrait": {
-      "src": "https://microscape.cc/play/assets/coins-BcEf0E2I.png",
+      "src": "./assets/patch-2026-12-17/germairsClads-BcEf0E2I.png",
       "source": "https://microscape.cc/play/"
     },
-    "artwork": "https://microscape.cc/play/assets/coins-BcEf0E2I.png",
+    "artwork": "./assets/patch-2026-12-17/germairsClads-BcEf0E2I.png",
     "summary": "Coins · Currency.",
     "availabilityStatus": "documented-source",
     "sections": []
@@ -26587,9 +26603,13 @@
       "havendell-dungeon",
       "ticks"
     ],
-    "artwork": "https://microscape.cc/play/assets/havendellDruid-D8AmmHDl.png",
+    "artwork": "./assets/patch-2026-12-17/corruptedDruid-D8AmmHDl.png",
     "statsDate": "2026-11-19",
     "sources": [
+      [
+        "December 17 artwork refresh",
+        "./assets/game-data/patch-2026-12-17.json"
+      ],
       [
         "Archived release game data · November 19, 2026",
         "./assets/game-data/release-2026-11-19.json"
@@ -38939,6 +38959,10 @@
     ],
     "sources": [
       [
+        "December 17 artwork refresh",
+        "./assets/game-data/patch-2026-12-17.json"
+      ],
+      [
         "Archived release game data · November 19, 2026",
         "./assets/game-data/release-2026-11-19.json"
       ],
@@ -38967,7 +38991,7 @@
         "https://microscape.cc/play/"
       ]
     ],
-    "artwork": "https://microscape.cc/play/assets/havendellDruid-D8AmmHDl.png",
+    "artwork": "./assets/patch-2026-12-17/corruptedDruid-D8AmmHDl.png",
     "statsDate": "2026-11-19",
     "sprites": [
       {
@@ -48893,9 +48917,13 @@
       "old-dwarven-tunnels",
       "ticks"
     ],
-    "artwork": "https://microscape.cc/play/assets/fireDwarf-BETh77PV.png",
+    "artwork": "./assets/patch-2026-12-17/fireDwarfSafe-BETh77PV.png",
     "statsDate": "2026-11-19",
     "sources": [
+      [
+        "December 17 artwork refresh",
+        "./assets/game-data/patch-2026-12-17.json"
+      ],
       [
         "Archived release game data · November 19, 2026",
         "./assets/game-data/release-2026-11-19.json"
@@ -49393,9 +49421,13 @@
       "elshand-temple-b4",
       "ticks"
     ],
-    "artwork": "https://microscape.cc/play/assets/fireElemental-CRBE6z6Q.png",
+    "artwork": "./assets/patch-2026-12-17/fireElementalSafe-CRBE6z6Q.png",
     "statsDate": "2026-11-19",
     "sources": [
+      [
+        "December 17 artwork refresh",
+        "./assets/game-data/patch-2026-12-17.json"
+      ],
       [
         "Archived release game data · November 19, 2026",
         "./assets/game-data/release-2026-11-19.json"
@@ -129847,6 +129879,10 @@
     ],
     "sources": [
       [
+        "December 17 artwork refresh",
+        "./assets/game-data/patch-2026-12-17.json"
+      ],
+      [
         "Archived release game data · November 19, 2026",
         "./assets/game-data/release-2026-11-19.json"
       ],
@@ -129875,7 +129911,7 @@
         "https://microscape.cc/play/"
       ]
     ],
-    "artwork": "https://microscape.cc/play/assets/waterBucket-Bi1IuLzq.png",
+    "artwork": "./assets/patch-2026-12-17/well-Bi1IuLzq.png",
     "sections": [
       [
         "Artwork",
@@ -129884,7 +129920,7 @@
     ],
     "gameId": "waterBucket",
     "portrait": {
-      "src": "https://microscape.cc/play/assets/waterBucket-Bi1IuLzq.png",
+      "src": "./assets/patch-2026-12-17/well-Bi1IuLzq.png",
       "source": "https://microscape.cc/play/"
     },
     "summary": "Water Bucket · Materials.",
@@ -148939,6 +148975,10 @@
     ],
     "sources": [
       [
+        "December 17 artwork refresh",
+        "./assets/game-data/patch-2026-12-17.json"
+      ],
+      [
         "Archived shop and service definitions · 2026-11-20",
         "./assets/game-data/shops-2026-11-20.json"
       ],
@@ -148948,7 +148988,7 @@
       ]
     ],
     "portrait": {
-      "src": "https://microscape.cc/play/assets/coins-BcEf0E2I.png",
+      "src": "./assets/patch-2026-12-17/germairsClads-BcEf0E2I.png",
       "source": "https://microscape.cc/play/"
     }
   },
@@ -151653,6 +151693,10 @@
     ],
     "sources": [
       [
+        "December 17 artwork refresh",
+        "./assets/game-data/patch-2026-12-17.json"
+      ],
+      [
         "Archived shop and service definitions · 2026-11-20",
         "./assets/game-data/shops-2026-11-20.json"
       ],
@@ -151662,7 +151706,7 @@
       ]
     ],
     "portrait": {
-      "src": "https://microscape.cc/play/assets/coins-BcEf0E2I.png",
+      "src": "./assets/patch-2026-12-17/germairsClads-BcEf0E2I.png",
       "source": "https://microscape.cc/play/"
     }
   },
@@ -151804,6 +151848,10 @@
     ],
     "sources": [
       [
+        "December 17 artwork refresh",
+        "./assets/game-data/patch-2026-12-17.json"
+      ],
+      [
         "Archived shop and service definitions · 2026-11-20",
         "./assets/game-data/shops-2026-11-20.json"
       ],
@@ -151813,7 +151861,7 @@
       ]
     ],
     "portrait": {
-      "src": "https://microscape.cc/play/assets/coins-BcEf0E2I.png",
+      "src": "./assets/patch-2026-12-17/germairsClads-BcEf0E2I.png",
       "source": "https://microscape.cc/play/"
     }
   },
@@ -154038,9 +154086,13 @@
     "related": [
       "fire-dwarf"
     ],
-    "artwork": "https://microscape.cc/play/assets/fireDwarf-BETh77PV.png",
+    "artwork": "./assets/patch-2026-12-17/fireDwarfSafe-BETh77PV.png",
     "statsDate": "2026-12-16",
     "sources": [
+      [
+        "December 17 artwork refresh",
+        "./assets/game-data/patch-2026-12-17.json"
+      ],
       [
         "Achievement definitions · checked December 16, 2026",
         "./assets/game-data/achievements-2026-12-16.json"
@@ -154648,9 +154700,13 @@
     "related": [
       "fire-elemental"
     ],
-    "artwork": "https://microscape.cc/play/assets/fireElemental-CRBE6z6Q.png",
+    "artwork": "./assets/patch-2026-12-17/fireElementalSafe-CRBE6z6Q.png",
     "statsDate": "2026-12-16",
     "sources": [
+      [
+        "December 17 artwork refresh",
+        "./assets/game-data/patch-2026-12-17.json"
+      ],
       [
         "Achievement definitions · checked December 16, 2026",
         "./assets/game-data/achievements-2026-12-16.json"
@@ -154735,9 +154791,13 @@
     "related": [
       "corrupted-druid"
     ],
-    "artwork": "https://microscape.cc/play/assets/havendellDruid-D8AmmHDl.png",
+    "artwork": "./assets/patch-2026-12-17/corruptedDruid-D8AmmHDl.png",
     "statsDate": "2026-12-16",
     "sources": [
+      [
+        "December 17 artwork refresh",
+        "./assets/game-data/patch-2026-12-17.json"
+      ],
       [
         "Achievement definitions · checked December 16, 2026",
         "./assets/game-data/achievements-2026-12-16.json"
@@ -154996,9 +155056,13 @@
     "related": [
       "druid-warrior"
     ],
-    "artwork": "https://microscape.cc/play/assets/havendellDruid-D8AmmHDl.png",
+    "artwork": "./assets/patch-2026-12-17/corruptedDruid-D8AmmHDl.png",
     "statsDate": "2026-12-16",
     "sources": [
+      [
+        "December 17 artwork refresh",
+        "./assets/game-data/patch-2026-12-17.json"
+      ],
       [
         "Achievement definitions · checked December 16, 2026",
         "./assets/game-data/achievements-2026-12-16.json"

@@ -1,4 +1,4 @@
-// Original icons verified in the November 19 release capture.
+// Original release icons; renamed assets preserved locally after the December 17 patch.
 export const itemIcons = {
   "dwarven-cannon": "./assets/beta-artwork/dwarvenCannon-D9MRTAb8.png",
   "al-sigil": "https://microscape.cc/play/assets/sigilAl-C4jm85H1.png",
@@ -63,7 +63,7 @@ export const itemIcons = {
   "blue-lobster": "./assets/equipment/petBlueLobster-DzZNqMgI.png",
   "blue-party-hat": "./assets/equipment/bluePartyHat-CrpDHRS1.png",
   "bluegold-axe": "./assets/equipment/bluegoldAxe-DuRtabgx.png",
-  "bones": "https://microscape.cc/play/assets/boneBuryingSpot-BlYOJnDj.png",
+  "bones": "./assets/patch-2026-12-17/bones-BlYOJnDj.png",
   "bow": "./assets/equipment/shortbow-Dp37V_Tl.png",
   "bow-u": "https://microscape.cc/play/assets/shortbowU-OLqj62NZ.png",
   "bow-string": "https://microscape.cc/play/assets/bowString-C4Ah9EKw.png",
@@ -107,7 +107,7 @@ export const itemIcons = {
   "cleared-rubble": "https://microscape.cc/play/assets/clearedRubble-BE7UuiX_.png",
   "coal-ore": "https://microscape.cc/play/assets/coalOre-Jey-nOX2.png",
   "coal-tar": "https://microscape.cc/play/assets/coalTar-D5rY8ejz.png",
-  "coins": "https://microscape.cc/play/assets/coins-BcEf0E2I.png",
+  "coins": "./assets/patch-2026-12-17/germairsClads-BcEf0E2I.png",
   "consolation-hat": "./assets/equipment/consolationHat-CUclKhuc.png",
   "cooking-apple": "https://microscape.cc/play/assets/cookingApple-Bb27gUbX.png",
   "cooking-potion": "./assets/equipment/cookingPotion-DqXwhjeN.png",
@@ -441,7 +441,7 @@ export const itemIcons = {
   "vial-of-poison": "https://microscape.cc/play/assets/vialOfPoison-CohV6uO_.png",
   "vial-of-water": "https://microscape.cc/play/assets/vialOfWater-BVgpOYZv.png",
   "vulcanus": "./assets/equipment/vulcanus-D50uKXbX.png",
-  "water-bucket": "https://microscape.cc/play/assets/waterBucket-Bi1IuLzq.png",
+  "water-bucket": "./assets/patch-2026-12-17/well-Bi1IuLzq.png",
   "wedding-band": "./assets/rings/wedding-band.png",
   "white-party-hat": "./assets/equipment/whitePartyHat-BAIZoCpM.png",
   "wickedwort": "https://microscape.cc/play/assets/wickedwort-3oYvoRjW.png",

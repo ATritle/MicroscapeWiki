@@ -5099,7 +5099,7 @@
           "amount": 1
         }
       ],
-      "icon": "https://microscape.cc/play/assets/boneBuryingSpot-BlYOJnDj.png",
+      "icon": "./assets/patch-2026-12-17/bones-BlYOJnDj.png",
       "wikiId": "bones",
       "entity": "Burial Ground",
       "locations": [
@@ -9183,7 +9183,7 @@
           "amount": 1
         }
       ],
-      "icon": "https://microscape.cc/play/assets/waterBucket-Bi1IuLzq.png",
+      "icon": "./assets/patch-2026-12-17/well-Bi1IuLzq.png",
       "wikiId": "water-bucket",
       "entity": "Water Source",
       "locations": [
@@ -9222,7 +9222,7 @@
           "amount": 10
         }
       ],
-      "icon": "https://microscape.cc/play/assets/waterBucket-Bi1IuLzq.png",
+      "icon": "./assets/patch-2026-12-17/well-Bi1IuLzq.png",
       "wikiId": "water-bucket",
       "entity": "Water Source",
       "locations": [
@@ -20017,7 +20017,7 @@
       "name": "Bones",
       "bonuses": {},
       "tags": [],
-      "icon": "https://microscape.cc/play/assets/boneBuryingSpot-BlYOJnDj.png",
+      "icon": "./assets/patch-2026-12-17/bones-BlYOJnDj.png",
       "wikiId": "bones",
       "requirements": {},
       "value": 1
@@ -20375,7 +20375,7 @@
       "name": "Coins",
       "bonuses": {},
       "tags": [],
-      "icon": "https://microscape.cc/play/assets/coins-BcEf0E2I.png",
+      "icon": "./assets/patch-2026-12-17/germairsClads-BcEf0E2I.png",
       "wikiId": "coins",
       "requirements": {}
     },
@@ -24337,7 +24337,7 @@
       "name": "Water Bucket",
       "bonuses": {},
       "tags": [],
-      "icon": "https://microscape.cc/play/assets/waterBucket-Bi1IuLzq.png",
+      "icon": "./assets/patch-2026-12-17/well-Bi1IuLzq.png",
       "wikiId": "water-bucket",
       "requirements": {},
       "value": 1

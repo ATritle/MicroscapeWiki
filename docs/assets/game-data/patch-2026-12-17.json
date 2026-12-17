@@ -1,0 +1,175 @@
+{
+  "checkedOn": "2026-12-17",
+  "patchNotes": "https://microscape.cc/patch-notes/",
+  "previousClient": {
+    "url": "https://microscape.cc/play/assets/index-BsSHHy-E.js",
+    "sha256": "228bbcdac7deb74e394e283dc124611450abc4dd7f9d7ba98fb141846f649878"
+  },
+  "currentClient": {
+    "url": "https://microscape.cc/play/assets/index-CRQP536T.js",
+    "sha256": "94e3e4135763037a8bcba110be913b4c04e40acb0f37d662f536c816262c20ad"
+  },
+  "definitions": {
+    "abilities": {
+      "before": 89,
+      "after": 89,
+      "added": 0,
+      "removed": 0,
+      "changed": 0
+    },
+    "achievements": {
+      "before": 196,
+      "after": 196,
+      "added": 0,
+      "removed": 0,
+      "changed": 0
+    },
+    "activities": {
+      "before": 450,
+      "after": 450,
+      "added": 0,
+      "removed": 0,
+      "changed": 0
+    },
+    "appearance": {
+      "before": 33,
+      "after": 33,
+      "added": 0,
+      "removed": 0,
+      "changed": 0
+    },
+    "entities": {
+      "before": 138,
+      "after": 138,
+      "added": 0,
+      "removed": 0,
+      "changed": 0
+    },
+    "foes": {
+      "before": 48,
+      "after": 48,
+      "added": 0,
+      "removed": 0,
+      "changed": 0
+    },
+    "items": {
+      "before": 450,
+      "after": 450,
+      "added": 0,
+      "removed": 0,
+      "changed": 0
+    },
+    "locations": {
+      "before": 52,
+      "after": 52,
+      "added": 0,
+      "removed": 0,
+      "changed": 0
+    },
+    "npcs": {
+      "before": 20,
+      "after": 20,
+      "added": 0,
+      "removed": 0,
+      "changed": 0
+    },
+    "pets": {
+      "before": 36,
+      "after": 36,
+      "added": 0,
+      "removed": 0,
+      "changed": 0
+    },
+    "shops": {
+      "before": 10,
+      "after": 10,
+      "added": 0,
+      "removed": 0,
+      "changed": 0
+    },
+    "skills": {
+      "before": 16,
+      "after": 16,
+      "added": 0,
+      "removed": 0,
+      "changed": 0
+    },
+    "spells": {
+      "before": 8,
+      "after": 8,
+      "added": 0,
+      "removed": 0,
+      "changed": 0
+    }
+  },
+  "confirmedPublicLimits": {
+    "globalLeaderboard": 500,
+    "communityLeaderboard": 100,
+    "bazaarPersonalTradeHistory": 200
+  },
+  "skillRankings": "A skill rank requires nonzero XP in that skill. Level-1 characters may still qualify.",
+  "images": [
+    {
+      "oldUrl": "https://microscape.cc/play/assets/blackKnight-CRvWtYp-.png",
+      "sourceUrl": "https://microscape.cc/play/assets/blackKnightSafe-CRvWtYp-.png",
+      "localPath": "./assets/patch-2026-12-17/blackKnightSafe-CRvWtYp-.png",
+      "sha256": "1de027dd1a4367d36ee65cc05c0a59064ed46683386f99cb84679d932c7ce267"
+    },
+    {
+      "oldUrl": "https://microscape.cc/play/assets/boneBuryingSpot-BlYOJnDj.png",
+      "sourceUrl": "https://microscape.cc/play/assets/bones-BlYOJnDj.png",
+      "localPath": "./assets/patch-2026-12-17/bones-BlYOJnDj.png",
+      "sha256": "4e559de85a777705297b7b455bcb1e349da28931249aa736ec8d0521727f8fd6"
+    },
+    {
+      "oldUrl": "https://microscape.cc/play/assets/coins-BcEf0E2I.png",
+      "sourceUrl": "https://microscape.cc/play/assets/germairsClads-BcEf0E2I.png",
+      "localPath": "./assets/patch-2026-12-17/germairsClads-BcEf0E2I.png",
+      "sha256": "d25bdfbdf62a8cd19e833d895337c44fb82287e5d1d569e348d64d97cc369b24"
+    },
+    {
+      "oldUrl": "https://microscape.cc/play/assets/havendellDruid-D8AmmHDl.png",
+      "sourceUrl": "https://microscape.cc/play/assets/corruptedDruid-D8AmmHDl.png",
+      "localPath": "./assets/patch-2026-12-17/corruptedDruid-D8AmmHDl.png",
+      "sha256": "bf7ffe301bf2629040b0c76539386a004263265721535abb057d2da555d37cff"
+    },
+    {
+      "oldUrl": "https://microscape.cc/play/assets/fireDwarf-BETh77PV.png",
+      "sourceUrl": "https://microscape.cc/play/assets/fireDwarfSafe-BETh77PV.png",
+      "localPath": "./assets/patch-2026-12-17/fireDwarfSafe-BETh77PV.png",
+      "sha256": "5fc6a3973bfbc3dcd141464bf60ee0530f285db2c95065dc14c135a969d5dc7d"
+    },
+    {
+      "oldUrl": "https://microscape.cc/play/assets/fireElemental-CRBE6z6Q.png",
+      "sourceUrl": "https://microscape.cc/play/assets/fireElementalSafe-CRBE6z6Q.png",
+      "localPath": "./assets/patch-2026-12-17/fireElementalSafe-CRBE6z6Q.png",
+      "sha256": "33aeade45b64be20c7ec352419cfc980c0a63297d4bfbc76eabe5ce80815c98d"
+    },
+    {
+      "oldUrl": "https://microscape.cc/play/assets/waterBucket-Bi1IuLzq.png",
+      "sourceUrl": "https://microscape.cc/play/assets/well-Bi1IuLzq.png",
+      "localPath": "./assets/patch-2026-12-17/well-Bi1IuLzq.png",
+      "sha256": "199fe21a383de2e4c3a78cd6d0a6dbf68eda771661b2d8927845d41034ccf1bd"
+    }
+  ],
+  "affectedEntries": [
+    "bones",
+    "coins",
+    "corrupted-druid",
+    "druid-warrior",
+    "fire-dwarf",
+    "fire-elemental",
+    "water-bucket",
+    "exchange-bloodied-chest",
+    "exchange-rusty-chest",
+    "exchange-scorched-chest",
+    "achievement-mastery-fire-dwarf",
+    "achievement-mastery-fire-elemental",
+    "achievement-mastery-corrupted-druid",
+    "achievement-mastery-druid-warrior"
+  ],
+  "limitations": [
+    "Literal definitions were compared with unresolved code expressions normalized.",
+    "Server-only changes are documented from the official patch notes; private account state was not inspected."
+  ]
+}

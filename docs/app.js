@@ -1,16 +1,16 @@
 import {communityApiBase} from "./api-config.js?v=community-api-20261119";
 import {trackPageView} from "./analytics.js?v=ga4-20261123";
-import {renderLeaderboards} from "./leaderboards.js?v=community-sorting-20261216";
-import {renderAchievementsBook} from "./achievements-book.js?v=tome-book-20261216";
-import {renderActivityPlanner} from "./queue-planner.js?v=activity-filter-20261129";
-import {renderMembershipQueue} from "./membership-queue.js?v=planner-icons-20261128";
-import { guides } from "./guides.js?v=all-activities-20261127";
-import {renderBazaar} from "./bazaar.js?v=market-sorting-20261122";
-import {renderBazaarWalkthrough} from "./bazaar-walkthrough.js?v=bazaar-visual-20261120";
+import {renderLeaderboards} from "./leaderboards.js?v=patch-20261217";
+import {renderAchievementsBook} from "./achievements-book.js?v=patch-20261217";
+import {renderActivityPlanner} from "./queue-planner.js?v=patch-20261217";
+import {renderMembershipQueue} from "./membership-queue.js?v=patch-20261217";
+import { guides } from "./guides.js?v=patch-20261217";
+import {renderBazaar} from "./bazaar.js?v=patch-20261217";
+import {renderBazaarWalkthrough} from "./bazaar-walkthrough.js?v=patch-20261217";
 import { tutorials } from "./tutorials.js?v=release-20261119";
 import { buildPetEntries } from "./pets.js?v=release-20261119";
-import { itemIcons, itemIconGroups } from "./item-icons.js?v=equipment-20261124";
-import { renderPlayerLookup } from "./player-lookup.js?v=planner-icons-20261128";
+import { itemIcons, itemIconGroups } from "./item-icons.js?v=patch-20261217";
+import { renderPlayerLookup } from "./player-lookup.js?v=patch-20261217";
 import {publicUrl, legacyRoute, pageMetadata, updateMetadata} from "./seo.js?v=community-averages-20261216";
 import {lookupXpPlayer, lookupXpSuggestions, xpPlayerProgress, xpSkills} from "./xp-player.js?v=hypothetical-20261121";
 import {spriteMotion,prepareSpriteFrame,stopSpritePreviews} from "./sprite-animation.js?v=equipment-20261124";
@@ -258,15 +258,15 @@ function renderHome() {
     element("section", {"aria-labelledby":"patch-heading"},
       element("h2", {id:"patch-heading"}, "From the patch notes"),
       element("div", {class:"updates"},
-        element("time", {datetime:"2026-11-19"}, "November 19, 2026"),
-        element("h3", {}, "Microscape launches!"),
-        element("p", {}, "The launch servers are live. Explore the new starter island and our comparison with the saved beta build."),
+        element("time", {datetime:"2026-12-17"}, "December 17, 2026"),
+        element("h3", {}, "Drop Festival fix, larger rankings and queue updates"),
+        element("p", {}, "The latest patch restores delayed streamer Drop Festival availability and improves rankings, activity queues and Bazaar history."),
         element("ul", {},
-          element("li", {}, "Tutabay Atoll, 11 new pets plus the companion Blob, and fixed dungeon coin exchanges."),
-          element("li", {}, "No further character wipes planned; emergency rollbacks remain possible."),
-          element("li", {}, "The Bazaar restricts targeted trading. Listings can still use any price and quantity.")
+          element("li", {}, "Global rankings now include up to 500 players; skill rankings require some XP in that skill."),
+          element("li", {}, "Activity queues skip an unusable first step and indicate when a configured queue is inactive."),
+          element("li", {}, "My Orders retains 200 trades. Higher world population caps do not add more worlds.")
         ),
-        element("p", {}, entryLink("release-changes", "See all documented release changes")),
+        element("p", {}, entryLink("release-notes", "Read the December 17 update and patch archive")),
         link("Read the official patch notes ↗", "https://microscape.cc/patch-notes/")
       )
     )

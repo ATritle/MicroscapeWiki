@@ -1601,7 +1601,7 @@
     },
     "bones": {
       "name": "bones",
-      "icon": "https://microscape.cc/play/assets/boneBuryingSpot-BlYOJnDj.png",
+      "icon": "./assets/patch-2026-12-17/bones-BlYOJnDj.png",
       "wikiId": "bones"
     },
     "bowString": {
@@ -1835,7 +1835,7 @@
     },
     "coins": {
       "name": "coins",
-      "icon": "https://microscape.cc/play/assets/coins-BcEf0E2I.png",
+      "icon": "./assets/patch-2026-12-17/germairsClads-BcEf0E2I.png",
       "wikiId": "coins"
     },
     "consolationHat": {
@@ -4274,7 +4274,7 @@
     },
     "waterBucket": {
       "name": "water bucket",
-      "icon": "https://microscape.cc/play/assets/waterBucket-Bi1IuLzq.png",
+      "icon": "./assets/patch-2026-12-17/well-Bi1IuLzq.png",
       "wikiId": "water-bucket"
     },
     "weddingBand": {

@@ -1,4 +1,4 @@
-import {activitiesForSkill} from './activity-comparison.js?v=equipment-20261124';
+import {activitiesForSkill} from './activity-comparison.js?v=patch-20261217';
 import {cleanPlan,encodePlan,MAX_STEPS,MAX_ACTIONS,alchemyItems,queueActivity,activityXpText,activityPlanningNotes} from './queue-model.js?v=all-activities-20261127';
 import {loadoutSlots,slotAccepts,changeLoadout} from './loadout-comparison.js?v=queue-gear-20261124';
 const kinds=new Set(['actions','level','items-gte','items-lte','indefinite']);
@@ -67,7 +67,7 @@ export function renderMembershipQueue({e,byId,entryUrl}){
   const loading=e('p',{role:'status'},'Loading the queue builder…');node.append(loading);
   if(globalThis.__WIKI_PRERENDER__){loading.textContent='Example: fish for Shrimp until you hold 100 Raw Shrimp → equip a custom Melee loadout → train Attack on Cows for 20 kills.';return {node,dispose(){}};}
   let disposed=false,profileRequest,suggestionRequest,suggestionTimer;
-  fetch(new URL('./queue-catalog.json?v=planner-icons-20261128',import.meta.url)).then(r=>{if(!r.ok)throw Error('The queue builder could not load. Refresh to try again.');return r.json();}).then(async c=>{
+  fetch(new URL('./queue-catalog.json?v=patch-20261217',import.meta.url)).then(r=>{if(!r.ok)throw Error('The queue builder could not load. Refresh to try again.');return r.json();}).then(async c=>{
     const {lookupXpPlayer,lookupXpSuggestions}=await import('./xp-player.js?v=hypothetical-20261121');
     if(disposed)return;loading.remove();let queue=exampleMembershipQueue(c),saved=[],undo=[],editing=null,mode='activity';
     let profileEquipment={},profileName='',confirmedItems=new Set(),loadoutEditor;

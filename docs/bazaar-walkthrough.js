@@ -54,7 +54,7 @@ export const bazaarVisualSteps = [
     alt:"The My Orders tab showing open-order slots, Selling and Buying sections, and the History heading.",
     caption:"This screenshot has no open orders. Yours appear under Selling or Buying; completed trades appear below History.",
     text:"After posting, open My Orders. A compatible order may be found before the trade actually executes, so follow its status and scheduled time.",
-    points:["Matched means a compatible buyer or seller was found. Look for Will trade at to see the scheduled time.","History records completed trades. An order can fill in parts, leaving a smaller quantity open.","If you request cancellation during the waiting period, the order remains tradable until the cancellation time shown.","The screenshot's 11 slots include membership. The base is 6, membership adds 5, and each permit adds 1, up to four permits."]
+    points:["Matched means a compatible buyer or seller was found. Look for Will trade at to see the scheduled time.","History records completed trades. Since December 17, My Orders keeps your last 200 trades, increased from 50. An order can fill in parts, leaving a smaller quantity open.","If you request cancellation during the waiting period, the order remains tradable until the cancellation time shown.","The screenshot's 11 slots include membership. The base is 6, membership adds 5, and each permit adds 1, up to four permits."]
   }
 ];
 

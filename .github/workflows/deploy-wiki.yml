@@ -25,6 +25,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - run: pnpm check:seo
+      - run: node scripts/check-december-patch.mjs
       - run: node scripts/check-xp-player.mjs
       - run: node scripts/check-sprite-animations.mjs
       - run: node scripts/check-queue-planner.mjs
