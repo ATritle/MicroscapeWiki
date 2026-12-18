@@ -10,11 +10,11 @@ import { tutorials } from "./tutorials.js?v=release-20261119";
 import { buildPetEntries } from "./pets.js?v=release-20261119";
 import { itemIcons, itemIconGroups } from "./item-icons.js?v=patch-20261217";
 import { renderPlayerLookup } from "./player-lookup.js?v=patch-20261217";
-import {publicUrl, legacyRoute, pageMetadata, updateMetadata, homepageUpdate} from "./seo.js?v=obs-beta-20261218";
+import {publicUrl, legacyRoute, pageMetadata, updateMetadata, homepageUpdate} from "./seo.js?v=obs-auto-20261218";
 import {lookupXpPlayer, lookupXpSuggestions, xpPlayerProgress, xpSkills} from "./xp-player.js?v=hypothetical-20261121";
 import {spriteMotion,prepareSpriteFrame,stopSpritePreviews} from "./sprite-animation.js?v=equipment-20261124";
 import {renderWorldMap} from "./world-map.js?v=map-food-search-20261121";
-import {renderObsOverlay} from "./obs-overlay.js?v=obs-beta-20261218";
+import {renderObsOverlay} from "./obs-overlay.js?v=obs-auto-20261218";
 
 const groups = {
   guides: { title: "Guides", icon: "▤", blurb: "Start here, earn Energy, trade and plan dungeon runs." },

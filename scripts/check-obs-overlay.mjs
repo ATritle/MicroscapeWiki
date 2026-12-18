@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import {parseHTML} from "linkedom";
-import {overlaySkills,overlayConfiguration,overlayUrl,skillProgress,overlayStats,freshSnapshot,overlayEvent} from "../docs/obs-overlay-model.js";
+import {overlaySkills,overlayConfiguration,overlayUrl,skillProgress,overlayStats,freshSnapshot,overlayEvent,trackOverlayXp,overlayRefreshMs} from "../docs/obs-overlay-model.js";
 import {streamCommunities} from "../api-gateway/stream-communities.js";
 import gateway from "../api-gateway/_worker.js";
 const now=Date.now(),origin="https://microscapewiki.com";
@@ -11,6 +11,7 @@ assert.equal(overlayUrl(config,origin),origin+"/overlays/obs/?player=User12345&c
 assert.throws(()=>overlayConfiguration("player=%3Cscript%3E"),/valid/);
 assert.throws(()=>overlayConfiguration("player="),/valid/);
 assert.equal(overlayConfiguration("player=User12345").channel,"user12345");
+assert.equal(overlayConfiguration("player=User12345").skill,"auto");assert.equal(overlayRefreshMs,30000);
 assert.equal(skillProgress(829).level,1);assert.equal(skillProgress(830).level,2);assert.equal(skillProgress(130344310).level,99);
 assert.equal(skillProgress(830).percent,0);assert.equal(overlayStats(Object.fromEntries(overlaySkills.map(id=>[id,0]))).totalLevel,16);
 assert(!freshSnapshot(now-120001,now));assert(!freshSnapshot(now+61000,now));assert(freshSnapshot(now-30000,now));
@@ -36,7 +37,7 @@ try{
   assert.equal((await gateway.fetch(new Request("https://example.com/stream-communities.json?url=private"),{})).status,400);
   assert.equal((await gateway.fetch(new Request("https://example.com/stream-communities.json",{method:"POST"}),{})).status,405);
   assert.equal((await gateway.fetch(new Request("https://example.com/stream-communities.json",{headers:{Origin:"https://untrusted.example"}}),{})).status,403);
-  const {readOverlaySnapshot}=await import("../docs/obs-overlay-data.js");
+  const {readOverlaySnapshot,readOverlayPlayers,readOverlayCommunities,matchingOverlayCommunities}=await import("../docs/obs-overlay-data.js");
   const profile={checkedAt:now,player:{name:"User12345",exp:Object.fromEntries(overlaySkills.map(id=>[id,830])),equipment:{skin:"skin1"},location:"fake-location",activity:"fake-activity",hp:999}};
   const fetcher=async(url,options)=>{assert.equal(options.credentials,"omit");return Response.json(String(url).includes("player.json")?profile:{checkedAt:now,streams});};
   const snapshot=await readOverlaySnapshot({...config,channel:"channel6"},{fetcher});
@@ -45,14 +46,43 @@ try{
   assert(partial.profile);assert(partial.communityError);assert.equal(partial.community,null);
   const mismatch=await readOverlaySnapshot(config,{fetcher:async()=>Response.json({...profile,player:{...profile.player,name:"AnotherPlayer"}})});
   assert.equal(mismatch.profile,null);assert(mismatch.profileError);
+  const names=await readOverlayPlayers("Us",{fetcher:async(url,options)=>{assert.equal(new URL(url).searchParams.get("query"),"Us");assert.equal(options.credentials,"omit");return Response.json({results:[{name:"User12345"},{name:"<script>"},{name:"User12345"},{name:"User12346"}]});}});
+  assert.deepEqual(names,["User12345","User12346"]);
+  const directory=await readOverlayCommunities({fetcher:async(url)=>{assert.equal(new URL(url).pathname,"/communities.json");return Response.json({communities:[{name:"Zed",channel:"zed"},{name:"MzDunk",channel:"MzDunk"},{name:"No Twitch URL"},{name:"Duplicate",channel:"zed"}]});}});
+  assert.equal(directory.length,2);assert.equal(matchingOverlayCommunities(directory,"MZD")[0].channel,"mzdunk");
+  let tracking=trackOverlayXp(null,profile);assert.equal(tracking.skill,null,"Do not invent a starting activity");
+  const cooking={...profile,checkedAt:now+30000,player:{...profile.player,exp:{...profile.player.exp,cooking:1030,attack:930}}};
+  tracking=trackOverlayXp(tracking,cooking);assert.equal(tracking.skill,"cooking");assert.equal(tracking.baseline.cooking,830);
+  assert.equal(trackOverlayXp(tracking,cooking),tracking,"Cached snapshots must not reset the last XP observation");
+  assert.equal(trackOverlayXp(tracking,profile),tracking,"Older responses must not roll XP back");
+  tracking=trackOverlayXp(tracking,{...cooking,checkedAt:now+60000});assert.equal(tracking.observedAt,now+30000,"No new XP is not proof of a current activity");
+  tracking=trackOverlayXp(tracking,{...cooking,checkedAt:now+90000,player:{...cooking.player,exp:{...cooking.player.exp,ranged:850}}});assert.equal(tracking.skill,"ranged");assert.equal(tracking.baseline.cooking,830);
 }finally{globalThis.fetch=actualFetch;}
+// Exercise real sprite setup with a fake canvas/clock, without hover or network.
+const oldImage=globalThis.Image,oldRaf=globalThis.requestAnimationFrame,oldCancel=globalThis.cancelAnimationFrame;
+const frames=new Map();let frameId=0,draws=0;const media={matches:false,addEventListener(_event,fn){this.change=fn;},removeEventListener(){}};
+window.matchMedia=()=>media;
+globalThis.Image=class {set src(_src){queueMicrotask(()=>this.onload());}};
+globalThis.requestAnimationFrame=fn=>{frames.set(++frameId,fn);return frameId;};globalThis.cancelAnimationFrame=id=>frames.delete(id);
+try{
+  const {overlayCharacter}=await import("../docs/obs-overlay-sprite.js");
+  const context={clearRect(){},save(){},restore(){},translate(){},rotate(){},scale(){},fillRect(){},drawImage(){draws++;}};
+  const canvas={dataset:{},isConnected:true,getContext:()=>context},tile={replaceChildren(){}};
+  const character=overlayCharacter({name:"User12345",equipment:{skin:"skin1",weapon:"staff"}},{equipment:{skin1:"https://example.com/body.png",staff:"https://example.com/staff.png"},artworkBounds:{skin1:[48,40,76,90]},handSamples:{}},tag=>tag==="canvas"?canvas:tile);
+  await new Promise(resolve=>setImmediate(resolve));assert.equal(frames.size,1,"Start animating without hover");assert.equal(canvas.dataset.animation,"running");
+  const first=[...frames.entries()][0];frames.delete(first[0]);first[1](performance.now()+900);assert(draws>=4);assert.equal(frames.size,1,"Keep one animation loop");
+  media.matches=true;media.change();assert.equal(frames.size,0,"Honor reduced motion");media.matches=false;media.change();assert.equal(frames.size,1);
+  character.dispose();assert.equal(frames.size,0,"Dispose the loop when equipment changes or the overlay closes");
+}finally{globalThis.Image=oldImage;globalThis.requestAnimationFrame=oldRaf;globalThis.cancelAnimationFrame=oldCancel;}
 const {document:page}=parseHTML(await fs.readFile(new URL("../.seo-site/obs-overlay/index.html",import.meta.url),"utf8"));
 assert.match(page.querySelector("main").textContent,/OBS Overlay.*BETA/s);
 assert.equal(page.querySelector('#obs-player').getAttribute("placeholder"),"e.g. User12345");
 assert.equal(page.querySelector('#obs-player').getAttribute("value"),null);
+assert.equal(page.querySelector('#obs-skill option').getAttribute("value"),"auto");
+assert(page.querySelector('#obs-community-search'));assert.equal(page.querySelector('#obs-channel').tagName,"SELECT");
 assert.equal(page.querySelector('#wiki-nav .nav-group:last-child .nav-link:last-child').getAttribute("href"),"/obs-overlay/");
 assert.equal(page.querySelector('#wiki-nav .nav-beta').textContent,"BETA");
 const {document:overlay}=parseHTML(await fs.readFile(new URL("../.seo-site/overlays/obs/index.html",import.meta.url),"utf8"));
 assert.match(overlay.querySelector('meta[name=robots]').getAttribute("content"),/noindex/);
 assert(!overlay.querySelector(".site-header"));
-console.log("Passed: hosted OBS URLs, XP boundaries, safe public profile fields, full community feed, errors, origin/method checks, setup navigation and transparent broadcast document.");
+console.log("Passed: automatic sprite animation and cleanup, reduced motion, XP-follow inference and stale snapshots, player/community matching, hosted OBS URLs, safe public data, relay validation and generated setup pages.");

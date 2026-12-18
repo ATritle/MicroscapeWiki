@@ -51,10 +51,17 @@ The viewer-panel and native Twitch Extension concepts remain unpublished.
 The overlay uses the existing neutral public-profile API and the gateway's
 `/stream-communities.json` snapshot (all listed channels, cached for 30 seconds).
 Cloudflare Pages automatically deploys the gateway from `api-gateway` on main.
-Each overlay refreshes every 60 seconds, uses original equipped sprite layers,
-and keeps timestamps visible when a refresh fails. No local server or script is
+Each overlay refreshes every 30 seconds, uses original equipped sprite layers,
+and keeps timestamps visible when a refresh fails. Player suggestions use the
+same spelling/partial-name endpoint as Player Lookup; searchable community choices
+use Leaderboards' complete ranked-community directory, including offline channels.
+The character automatically plays Player Lookup's idle/weapon/shield motion and
+honors reduced motion. Animation loops survive profile refreshes and are disposed
+when equipment changes or the source closes. No local server or script is
 needed by a streamer. Current activity, HP, location and loot are excluded;
-selected skill progress is a display choice and observed XP gain resets on reload.
+Auto follows the largest positive XP change since the previous profile snapshot;
+it waits for evidence on first load and labels old observations as last XP gains.
+A fixed skill can still be selected. Observed XP gain resets on reload.
 No account/session credentials are sent to OBS. Broadcast URLs are `noindex`.
 
 Run `node scripts/check-obs-overlay.mjs` after the SEO build. It checks the relay,

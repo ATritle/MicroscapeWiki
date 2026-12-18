@@ -1,6 +1,7 @@
 export const overlaySkills=["attack","strength","defense","evilMagic","ranged","piety","woodcutting","firemaking","fishing","cooking","mining","smithing","crafting","goodMagic","fletching","herblaw"];
 export const skillName=id=>({evilMagic:"Evil Magic",goodMagic:"Good Magic"}[id]||id[0].toUpperCase()+id.slice(1));
 export const validOverlayName=value=>typeof value==="string"&&/^[a-zA-Z0-9_]{1,25}$/.test(value);
+export const overlayRefreshMs=30000;
 const thresholds=[0,0];let points=0;
 for(let n=1;n<999;n++){points+=Math.floor(n+300*2**(n/7));thresholds[n+1]=Math.floor(points/4)*10;}
 export function skillProgress(xp){
@@ -15,7 +16,15 @@ export function overlayStats(exp){
 export function overlayConfiguration(params){
   const p=new URLSearchParams(params),player=p.get("player")?.trim()||"",channel=p.get("channel")?.trim()||player;
   if(!validOverlayName(player)||!validOverlayName(channel))throw Error("Enter a valid game username and Twitch channel name (letters, numbers and underscores).");
-  return {player,channel:channel.toLowerCase(),skill:overlaySkills.includes(p.get("skill"))?p.get("skill"):"attack",accent:["teal","gold","violet"].includes(p.get("accent"))?p.get("accent"):"teal",layout:p.get("layout")==="frame"?"frame":"card"};
+  return {player,channel:channel.toLowerCase(),skill:overlaySkills.includes(p.get("skill"))?p.get("skill"):"auto",accent:["teal","gold","violet"].includes(p.get("accent"))?p.get("accent"):"teal",layout:p.get("layout")==="frame"?"frame":"card"};
+}
+// Infer only an observed XP change. Cached/older profiles cannot reset tracking.
+export function trackOverlayXp(state,profile){
+  const exp=profile.player.exp;
+  if(!state)return {baseline:{...exp},previous:{...exp},checkedAt:profile.checkedAt,skill:null,observedAt:null};
+  if(profile.checkedAt<=state.checkedAt)return state;
+  const gains=overlaySkills.map(id=>({id,gain:exp[id]-state.previous[id]})).filter(row=>row.gain>0).sort((a,b)=>b.gain-a.gain);
+  return {...state,previous:{...exp},checkedAt:profile.checkedAt,...(gains.length?{skill:gains[0].id,observedAt:profile.checkedAt}:{})};
 }
 export function overlayUrl(config,base){
   const url=new URL("/overlays/obs/",base);url.search=new URLSearchParams(overlayConfiguration(new URLSearchParams(config))).toString();return url.href;
