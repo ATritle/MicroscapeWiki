@@ -1,4 +1,4 @@
-import {overlaySkills,skillName,overlayConfiguration,overlayUrl} from "./obs-overlay-model.js?v=obs-auto-20261218";
+import {overlaySkills,skillName,overlayConfiguration,overlayUrl} from "./obs-overlay-model.js?v=obs-gear-20261218";
 import {readOverlayPlayers,readOverlayCommunities,matchingOverlayCommunities} from "./obs-overlay-data.js?v=obs-auto-20261218";
 export function renderObsOverlay({main,element:e,crumbs,footer,initialParams=""}){
   const page=e("article",{class:"obs-overlay-page"}),form=e("form",{class:"obs-setup-form"});
@@ -31,13 +31,14 @@ export function renderObsOverlay({main,element:e,crumbs,footer,initialParams=""}
       e("p",{},"The overlay background is transparent. For a cleaner game window, use Microscape’s Settings → Streamer Tools → Popup Mode and capture that window beneath the overlay.")),
     e("section",{class:"obs-data-note"},e("h2",{},"What the beta shows"),
       e("p",{},"Your character and equipped pet animate automatically side by side using their in-game motion data. These are display animations, not a live view of your character’s actions."),
+      e("p",{},"Switch between Bonuses and Equipped Gear above the equipment panel. Choose a tab in the preview before copying your link to use it as the starting view. In OBS, right-click the Browser Source and choose Interact to click the tabs."),
       e("p",{},"Equipment bonuses and base max-hit values use the same formulas as the Equipment panel. Max HP is the greater of 10 or combat level; it is not your current remaining health. Active potion and prayer bonuses are not public and are excluded."),
       e("p",{},"Combat level, total level, skill levels, XP progress and XP gained refresh automatically every 30 seconds. No manual overlay reload is needed during a session; cached public data can lag slightly."),
       e("p",{},"Auto waits for an XP increase, then follows the skill with the largest XP gain between profile checks. If no more XP is reported, it keeps the last observed skill on screen and shows how long ago that gain was detected. Choose a specific skill to keep its progress bar fixed."),
       e("p",{},"XP changes are an estimate of recent training, not a verified live activity. Exact activity, location, current health and loot alerts are not connected. Community live status refers to the game’s Streams list. XP gained resets when the overlay reloads."),
       e("p",{},"No sign-in, download or local script is needed. This community overlay reads public data and does not control your character.")));
   main.append(page,footer());
-  let iframe,disposed=false,current,communities=[],communityController,suggestionController,suggestionTimer,suggestionVersion=0,unapplied=false;
+  let iframe,disposed=false,current,communities=[],communityController,suggestionController,suggestionTimer,suggestionVersion=0,unapplied=false,preferredTab="bonuses";
   function dirty(){if(iframe){unapplied=true;copy.disabled=true;open.disabled=true;status.dataset.state="loading";status.textContent="Click Create overlay link to apply your changes.";}}
   function clearSuggestions(){clearTimeout(suggestionTimer);suggestionController?.abort();suggestionVersion++;playerMatches.hidden=true;playerMatches.replaceChildren();player.setAttribute("aria-expanded","false");}
   async function suggest(query,version){
@@ -67,7 +68,7 @@ export function renderObsOverlay({main,element:e,crumbs,footer,initialParams=""}
   }
   function create(){
     const value=channel.value.trim(),match=communities.find(row=>row.channel===value.toLowerCase()||row.name.toLocaleLowerCase()===value.toLocaleLowerCase());
-    try{current=overlayConfiguration(new URLSearchParams({player:player.value.trim(),channel:match?.channel||value,skill:skill.value,accent:accent.value,layout:layout.value}));}
+    try{current=overlayConfiguration(new URLSearchParams({player:player.value.trim(),channel:match?.channel||value,skill:skill.value,accent:accent.value,layout:layout.value,tab:preferredTab}));}
     catch(error){status.textContent=error.message;status.dataset.state="error";return;}
     const url=overlayUrl(current,window.location.origin);unapplied=false;copy.disabled=true;open.disabled=true;output.value=url;clearSuggestions();hideCommunities();
     status.textContent="Loading your public profile…";status.dataset.state="loading";iframe?.remove();placeholder.hidden=true;
@@ -82,8 +83,14 @@ export function renderObsOverlay({main,element:e,crumbs,footer,initialParams=""}
   communityField.addEventListener("focusout",event=>{if(!communityField.contains(event.relatedTarget))hideCommunities();});
   for(const control of [skill,accent,layout])control.addEventListener("change",dirty);
   const onMessage=event=>{
-    if(disposed||unapplied||!iframe||event.origin!==window.location.origin||event.source!==iframe.contentWindow||event.data?.type!=="microscape-obs-status")return;
-    if(event.data.player!==current?.player.toLowerCase())return;
+    if(disposed||!iframe||event.origin!==window.location.origin||event.source!==iframe.contentWindow)return;
+    if(event.data?.player!==current?.player.toLowerCase())return;
+    if(event.data?.type==="microscape-obs-tab"&&["bonuses","gear"].includes(event.data.tab)){
+      preferredTab=event.data.tab;
+      if(!unapplied){current.tab=preferredTab;output.value=overlayUrl(current,window.location.origin);status.textContent=(preferredTab==="gear"?"Equipped Gear":"Bonuses")+" selected. Copy the link to use this starting view.";}
+      return;
+    }
+    if(unapplied||event.data?.type!=="microscape-obs-status")return;
     const ok=event.data.ok===true;copy.disabled=!ok;open.disabled=!ok;status.dataset.state=ok?"success":"error";
     status.textContent=ok?"Overlay ready. Copy the link below and paste it into OBS.":"Could not refresh the public profile. Check the username or try again shortly.";
   };
@@ -91,7 +98,7 @@ export function renderObsOverlay({main,element:e,crumbs,footer,initialParams=""}
   copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(output.value);if(!disposed)status.textContent="OBS link copied. Paste it into an OBS Browser Source.";}catch{output.focus();output.select();status.textContent="Select and copy the link above.";}});
   open.addEventListener("click",()=>{if(output.value)window.open(output.value,"_blank","noopener");});
   if(!globalThis.__WIKI_PRERENDER__&&initialParams){
-    try{const initial=overlayConfiguration(initialParams);player.value=initial.player;channel.value=initial.channel;skill.value=initial.skill;accent.value=initial.accent;layout.value=initial.layout;create();}catch{}
+    try{const initial=overlayConfiguration(initialParams);player.value=initial.player;channel.value=initial.channel;skill.value=initial.skill;accent.value=initial.accent;layout.value=initial.layout;preferredTab=initial.tab;create();}catch{}
   }
   if(!globalThis.__WIKI_PRERENDER__)loadCommunities();
   return ()=>{disposed=true;clearSuggestions();communityController?.abort();window.removeEventListener("message",onMessage);iframe?.remove();};

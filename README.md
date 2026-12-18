@@ -46,6 +46,12 @@ The last Resources link opens `/obs-overlay/`. Streamers enter their public game
 username, optionally choose a different Twitch community, and create a transparent
 OBS Browser Source URL at `/overlays/obs/?player=…`. Character-card and gameplay-frame
 layouts share skill, accent and channel settings. Use a 1280 × 720 browser source.
+The compact card has Bonuses and Equipped Gear tabs. The latter shows the game's
+item icons for equipped slots, including supplies and pets; skin/hair appearance
+layers are excluded. Selecting a preview tab updates the copied URL's `tab`
+parameter. Profile refreshes retain that selection. Streamers can also use OBS's
+Browser Source → Interact window to switch tabs. Base HP/max-hit values remain
+visible on both tabs.
 The viewer-panel and native Twitch Extension concepts remain unpublished.
 
 The overlay uses the existing neutral public-profile API and the gateway's

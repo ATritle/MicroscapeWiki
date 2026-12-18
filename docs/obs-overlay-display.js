@@ -1,7 +1,7 @@
-import {overlayConfiguration,skillProgress,skillName,overlayStats,freshSnapshot,overlayEvent,trackOverlayXp,overlayRefreshMs} from "./obs-overlay-model.js?v=obs-auto-20261218";
+import {overlayConfiguration,skillProgress,skillName,overlayStats,freshSnapshot,overlayEvent,trackOverlayXp,overlayRefreshMs} from "./obs-overlay-model.js?v=obs-gear-20261218";
 import {readOverlaySnapshot} from "./obs-overlay-data.js?v=obs-auto-20261218";
 import {overlayCharacter,overlayPet} from "./obs-overlay-sprite.js?v=obs-pets-20261218";
-import {overlayEquipment} from "./obs-overlay-equipment.js?v=obs-pets-20261218";
+import {renderOverlayEquipment} from "./obs-overlay-equipment-view.js?v=obs-gear-20261218";
 const root=document.getElementById("obs-overlay-root"),format=new Intl.NumberFormat("en");
 const e=(tag,attrs={},...children)=>{const node=document.createElement(tag);for(const [name,value]of Object.entries(attrs))node.setAttribute(name,String(value));node.append(...children);return node;};
 const number=n=>format.format(Math.round(n));
@@ -39,11 +39,10 @@ function render(){
         e("div",{class:"obs-xp-track",role:"progressbar","aria-label":skill?skillName(skill)+" level progress":"Waiting for an XP increase","aria-valuemin":0,"aria-valuemax":100,"aria-valuenow":(p?.percent||0).toFixed(1)},e("div",{class:"obs-xp-fill",style:"width:"+(p?.percent||0)+"%"})),
         e("div",{class:"obs-xp-detail"},e("span",{},!p?"Waiting for an XP increase":p.next===undefined?"Maximum supported level":number(p.remaining)+" XP to "+(p.level+1)),e("span",{},p?"+"+number(gain)+" XP since opened":"Checks every 30s")))));
     if(art){
-      const equipment=overlayEquipment(player,art.items),metric=(label,value)=>e("div",{},e("dt",{},label),e("dd",{},value));
-      card.append(e("section",{class:"obs-equipment","aria-label":"Equipment bonuses and base stats"},
-        e("div",{class:"obs-equipment-heading"},e("strong",{},"Equipment bonuses"),e("small",{},"Base gear · buffs excluded")),
-        ...(equipment.complete?[e("dl",{class:"obs-equipment-grid"},...equipment.bonuses.map(row=>metric(row.label,row.value)))]:[e("p",{class:"obs-art-error"},"Some equipped item data is unavailable.")]),
-        e("dl",{class:"obs-derived-stats"},metric("Max HP",String(equipment.maxHp)),metric("Max melee hit",equipment.maxMeleeHit===null?"—":String(equipment.maxMeleeHit)),metric("Max ranged hit",equipment.maxRangedHit===null?"—":String(equipment.maxRangedHit)))));
+      card.append(renderOverlayEquipment(player,art,e,{activeTab:config.tab,onTab:tab=>{
+        config.tab=tab;const url=new URL(window.location.href);url.searchParams.set("tab",tab);window.history.replaceState(null,"",url);
+        if(window.parent!==window)window.parent.postMessage({type:"microscape-obs-tab",player:config.player.toLowerCase(),tab},window.location.origin);
+      }}));
     }
   }else card.append(e("p",{class:"obs-empty"},snapshot.profileError||"Loading public player profile…"));
   const avatar=snapshot.community?.avatar;

@@ -4,11 +4,13 @@ import {parseHTML} from "linkedom";
 import {overlaySkills,overlayConfiguration,overlayUrl,skillProgress,overlayStats,freshSnapshot,overlayEvent,trackOverlayXp,overlayRefreshMs} from "../docs/obs-overlay-model.js";
 import {streamCommunities} from "../api-gateway/stream-communities.js";
 import gateway from "../api-gateway/_worker.js";
-import {overlayEquipment} from "../docs/obs-overlay-equipment.js";
+import {overlayEquipment,equippedOverlayItems} from "../docs/obs-overlay-equipment.js";
+import {renderOverlayEquipment} from "../docs/obs-overlay-equipment-view.js";
 const now=Date.now(),origin="https://microscapewiki.com";
 const config=overlayConfiguration("player=User12345&channel=MzDunk&skill=cooking&accent=violet&layout=frame");
 assert.equal(config.channel,"mzdunk");
-assert.equal(overlayUrl(config,origin),origin+"/overlays/obs/?player=User12345&channel=mzdunk&skill=cooking&accent=violet&layout=frame");
+assert.equal(overlayUrl(config,origin),origin+"/overlays/obs/?player=User12345&channel=mzdunk&skill=cooking&accent=violet&layout=frame&tab=bonuses");
+assert(overlayUrl({...config,tab:"gear"},origin).endsWith("&tab=gear"));assert.equal(overlayConfiguration("player=User12345&tab=invalid").tab,"bonuses");
 assert.throws(()=>overlayConfiguration("player=%3Cscript%3E"),/valid/);
 assert.throws(()=>overlayConfiguration("player="),/valid/);
 assert.equal(overlayConfiguration("player=User12345").channel,"user12345");
@@ -26,6 +28,8 @@ assert.equal(overlayEquipment({exp:ninetyNine,equipment:{weapon:"trainingSword"}
 assert.equal(overlayEquipment({exp:ninetyNine,equipment:{}},gearItems).maxHp,99);
 assert.equal(overlayEquipment({exp:startingExp,equipment:{}},gearItems).bonuses.find(row=>row.id==="attackCooldown").value,"8s");
 const unknownGear=overlayEquipment({exp:startingExp,equipment:{weapon:"unknown"}},gearItems);assert(!unknownGear.complete);assert.equal(unknownGear.maxMeleeHit,null);assert.equal(unknownGear.maxHp,10);
+assert.deepEqual(equippedOverlayItems({skin:"skin1",hair:"hair1",weapon:"weapon",food:"food",potion3:"missing"},gearItems).map(row=>row.slot),["weapon","food","potion3"]);
+assert.equal(equippedOverlayItems({weapon:"missing"},gearItems)[0].icon,null);
 assert(!freshSnapshot(now-120001,now));assert(!freshSnapshot(now+61000,now));assert(freshSnapshot(now-30000,now));
 assert.equal(overlayEvent({type:"favor",endsAt:now+300000},now),"Favor drops · 5m left");
 assert.equal(overlayEvent({type:"key",endsAt:null},now),"Dungeon keys active");
@@ -96,6 +100,17 @@ try{
     pet.dispose();assert.equal(frames.size,0,"Stop replaced pet animations immediately");
   }
 }finally{globalThis.Image=oldImage;globalThis.requestAnimationFrame=oldRaf;globalThis.cancelAnimationFrame=oldCancel;}
+const ui=parseHTML("<main></main>"),uiE=(tag,attributes={},...children)=>{const node=ui.document.createElement(tag);for(const [name,value]of Object.entries(attributes))node.setAttribute(name,String(value));node.append(...children);return node;};
+const uiArt=JSON.parse(await fs.readFile(new URL("../docs/player-reference.json",import.meta.url),"utf8"));
+const uiPlayer={exp:startingExp,equipment:{skin:"skin1",hair:"ponytailPeach",head:"mithrilMedHelm",weapon:"adamantDagger",pet:"petPickles",potion1:"attackPotion"}};
+let chosenTab="bonuses";
+const equipmentView=renderOverlayEquipment(uiPlayer,uiArt,uiE,{onTab:tab=>{chosenTab=tab;}});ui.document.querySelector("main").append(equipmentView);
+assert.equal(equipmentView.querySelector('#obs-equipment-tab-bonuses').getAttribute("aria-selected"),"true");
+equipmentView.querySelector('#obs-equipment-tab-gear').dispatchEvent(new ui.window.Event("click"));assert.equal(chosenTab,"gear");
+assert.equal(equipmentView.querySelectorAll('.obs-gear-item img').length,4,"Only equipped gear gets icons; appearance layers are excluded");
+assert.equal(equipmentView.querySelectorAll('.obs-derived-stats > div').length,3,"HP and max hits remain visible on the gear tab");
+const refreshedView=renderOverlayEquipment(uiPlayer,uiArt,uiE,{activeTab:chosenTab});assert.equal(refreshedView.querySelector('#obs-equipment-tab-gear').getAttribute("aria-selected"),"true");
+refreshedView.querySelector('#obs-equipment-tab-bonuses').dispatchEvent(new ui.window.Event("click"));assert(refreshedView.querySelector('.obs-equipment-grid'));assert(!refreshedView.querySelector('.obs-gear-grid'));
 const {document:page}=parseHTML(await fs.readFile(new URL("../.seo-site/obs-overlay/index.html",import.meta.url),"utf8"));
 assert.match(page.querySelector("main").textContent,/OBS Overlay.*BETA/s);
 assert.equal(page.querySelector('#obs-player').getAttribute("placeholder"),"e.g. User12345");
@@ -109,4 +124,4 @@ assert.equal(page.querySelector('#wiki-nav .nav-beta').textContent,"BETA");
 const {document:overlay}=parseHTML(await fs.readFile(new URL("../.seo-site/overlays/obs/index.html",import.meta.url),"utf8"));
 assert.match(overlay.querySelector('meta[name=robots]').getAttribute("content"),/noindex/);
 assert(!overlay.querySelector(".site-header"));
-console.log("Passed: automatic player/pet animation and cleanup, real pet frames, finite idle scales, Equipment-panel HP/max-hit/bonus formulas, unknown gear, XP tracking, matching fields, safe public data and generated overlay pages.");
+console.log("Passed: equipment tabs and retained selection, gear-only icons, copied starting-view URLs, persistent HP/max hits, animated player/pet frames, equipment formulas, XP tracking and generated overlay pages.");
