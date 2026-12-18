@@ -1,0 +1,30 @@
+export const overlaySkills=["attack","strength","defense","evilMagic","ranged","piety","woodcutting","firemaking","fishing","cooking","mining","smithing","crafting","goodMagic","fletching","herblaw"];
+export const skillName=id=>({evilMagic:"Evil Magic",goodMagic:"Good Magic"}[id]||id[0].toUpperCase()+id.slice(1));
+export const validOverlayName=value=>typeof value==="string"&&/^[a-zA-Z0-9_]{1,25}$/.test(value);
+const thresholds=[0,0];let points=0;
+for(let n=1;n<999;n++){points+=Math.floor(n+300*2**(n/7));thresholds[n+1]=Math.floor(points/4)*10;}
+export function skillProgress(xp){
+  if(!Number.isFinite(xp)||xp<0)throw Error("Skill XP is unavailable.");
+  let level=1;while(level<999&&thresholds[level+1]<=xp)level++;
+  const next=thresholds[level+1];return {level,next,remaining:next===undefined?0:next-xp,percent:next===undefined?100:(xp-thresholds[level])/(next-thresholds[level])*100};
+}
+export function overlayStats(exp){
+  const levels=Object.fromEntries(overlaySkills.map(id=>[id,skillProgress(exp[id]).level]));
+  return {totalLevel:Object.values(levels).reduce((a,b)=>a+b,0),combatLevel:Math.floor((Math.max((levels.attack+levels.strength)/2,levels.ranged,levels.evilMagic)+levels.defense)/2)};
+}
+export function overlayConfiguration(params){
+  const p=new URLSearchParams(params),player=p.get("player")?.trim()||"",channel=p.get("channel")?.trim()||player;
+  if(!validOverlayName(player)||!validOverlayName(channel))throw Error("Enter a valid game username and Twitch channel name (letters, numbers and underscores).");
+  return {player,channel:channel.toLowerCase(),skill:overlaySkills.includes(p.get("skill"))?p.get("skill"):"attack",accent:["teal","gold","violet"].includes(p.get("accent"))?p.get("accent"):"teal",layout:p.get("layout")==="frame"?"frame":"card"};
+}
+export function overlayUrl(config,base){
+  const url=new URL("/overlays/obs/",base);url.search=new URLSearchParams(overlayConfiguration(new URLSearchParams(config))).toString();return url.href;
+}
+export const freshSnapshot=(stamp,now=Date.now())=>Number.isFinite(stamp)&&stamp<=now+60000&&now-stamp<120000;
+export function overlayEvent(event,now=Date.now()){
+  if(!["favor","key"].includes(event?.type))return null;
+  const name=event.type==="favor"?"Favor drops":"Dungeon keys";
+  if(event.endsAt===null)return name+" active";
+  if(!Number.isFinite(event.endsAt))return null;
+  const minutes=Math.ceil((event.endsAt-now)/60000);return minutes>0?name+" · "+(minutes>=60?Math.floor(minutes/60)+"h ":"")+(minutes%60)+"m left":"Checking event status";
+}

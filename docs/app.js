@@ -10,10 +10,11 @@ import { tutorials } from "./tutorials.js?v=release-20261119";
 import { buildPetEntries } from "./pets.js?v=release-20261119";
 import { itemIcons, itemIconGroups } from "./item-icons.js?v=patch-20261217";
 import { renderPlayerLookup } from "./player-lookup.js?v=patch-20261217";
-import {publicUrl, legacyRoute, pageMetadata, updateMetadata, homepageUpdate} from "./seo.js?v=homepage-date-20261218";
+import {publicUrl, legacyRoute, pageMetadata, updateMetadata, homepageUpdate} from "./seo.js?v=obs-beta-20261218";
 import {lookupXpPlayer, lookupXpSuggestions, xpPlayerProgress, xpSkills} from "./xp-player.js?v=hypothetical-20261121";
 import {spriteMotion,prepareSpriteFrame,stopSpritePreviews} from "./sprite-animation.js?v=equipment-20261124";
 import {renderWorldMap} from "./world-map.js?v=map-food-search-20261121";
+import {renderObsOverlay} from "./obs-overlay.js?v=obs-beta-20261218";
 
 const groups = {
   guides: { title: "Guides", icon: "▤", blurb: "Start here, earn Energy, trade and plan dungeon runs." },
@@ -68,6 +69,7 @@ let disposeCalculator;
 let disposeWorldMap;
 let disposeLeaderboards;
 let disposeQueuePlanner;
+let disposeObsOverlay;
 
 const entries = [...guides, ...tutorials];
 const byId = new Map(entries.map(entry => [entry.id, entry]));
@@ -154,7 +156,7 @@ function liveDropBadge() {
   );
 }
 
-function renderNav(category, currentId, home, liveDrops, playerLookup, activityComparison = false,gearComparison = false,leaderboards = false) {
+function renderNav(category, currentId, home, liveDrops, playerLookup, activityComparison = false,gearComparison = false,leaderboards = false,obsOverlay = false) {
   const sections = [
     ["Explore", [
       ["Overview", "#/", "⌂", home],
@@ -172,7 +174,8 @@ function renderNav(category, currentId, home, liveDrops, playerLookup, activityC
       ["Activity comparison", "#/activity-comparison", "⇄", activityComparison],
       ["Gear comparison", "#/gear-comparison", "◇", gearComparison],
       ["Release notes", entryUrl("release-notes"), "◷", currentId === "release-notes"],
-      ["About and sources", entryUrl("about"), "ⓘ", currentId === "about"]
+      ["About and sources", entryUrl("about"), "ⓘ", currentId === "about"],
+      ["OBS Overlay", "#/obs-overlay", "▣", obsOverlay]
     ]]
   ];
   nav.replaceChildren(...sections.map(([heading, links]) => element("div", {class:"nav-group"},
@@ -180,7 +183,7 @@ function renderNav(category, currentId, home, liveDrops, playerLookup, activityC
     ...links.map(([label, href, icon, active]) => {
       const navLink = element("a", {
         class:"nav-link", href, ...(active ? {"aria-current":"page"} : {})
-      }, glyph(icon), label, ...(href === liveDropsUrl ? [liveDropBadge()] : []));
+      }, glyph(icon), label, ...(href === liveDropsUrl ? [liveDropBadge()] : href === "#/obs-overlay" ? [element("span", {class:"nav-beta"}, "BETA")] : []));
       if (href !== liveDropsUrl) return navLink;
       return element("div", {class:"nav-live-drops"}, navLink,
         element("div", {class:"mzdunk-live-flydown", hidden:""},
@@ -1078,6 +1081,7 @@ function render({focus = false} = {}) {
   const gearComparison = view === "gear-comparison";
   const bazaar = view === "bazaar" || (view === "browse" && id === "bazaar");
   const leaderboards = view === "leaderboards";
+  const obsOverlay = view === "obs-overlay";
   disposePlayerLookup?.();
   disposePlayerLookup = null;
   disposeBazaar?.();
@@ -1090,15 +1094,18 @@ function render({focus = false} = {}) {
   disposeLeaderboards = null;
   disposeQueuePlanner?.();
   disposeQueuePlanner = null;
+  disposeObsOverlay?.();
+  disposeObsOverlay = null;
   renderDropResults = null;
   main.replaceChildren();
   menu.setAttribute("aria-expanded","false");
   const currentCategory = bazaar || entry?.id === "bazaar" ? "bazaar" : entry?.id === "pets" ? "pets" : entry?.category || category;
-  renderNav(currentCategory, entry?.id, home, liveDrops, playerLookup, activityComparison,gearComparison,leaderboards);
+  renderNav(currentCategory, entry?.id, home, liveDrops, playerLookup, activityComparison,gearComparison,leaderboards,obsOverlay);
   searchInput.value = view === "search" ? query : "";
   const metadata = pageMetadata(route, byId, groups);
   updateMetadata(document, metadata);
   if (home) renderHome();
+  else if (obsOverlay) disposeObsOverlay = renderObsOverlay({main,element,crumbs,footer,initialParams:params});
   else if (liveDrops) renderLiveDrops();
   else if (leaderboards) disposeLeaderboards = renderLeaderboards({main,element,crumbs,footer,initialParams:params});
   else if (bazaar) disposeBazaar = renderBazaar({main, element, crumbs, footer, byId, guide:byId.get("bazaar"), entryLink,

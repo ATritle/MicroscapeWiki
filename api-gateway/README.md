@@ -12,6 +12,13 @@ Cloudflare Pages advanced-mode Function. Build output: `api-gateway`.
 Configure a service binding named `LIVE_DROPS` to the existing
 `microscape-live-drops` Worker, then deploy. No credentials are copied here.
 
+`/stream-communities.json` serves the OBS Overlay beta. It reads the game's public
+live-community list and returns channel names, approved avatar URLs, live status,
+Energy multipliers and active favor/key events for every listed channel. A shared
+30-second cache preserves the original snapshot time. It accepts no filters or
+mutations and uses the same wiki-origin restrictions. The overlay reads player
+profiles separately through the existing `/player.json` route.
+
 Five public read-only API paths are forwarded. `/bazaar.json` reads public
 Microscape market summaries; add `?item=ITEM_ID` for both order books and recent
 trades. Market responses cache for 30 seconds. It never forwards account cookies,

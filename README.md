@@ -40,6 +40,27 @@ discarded by the Worker. The page labels them unavailable, including when an old
 cached response still contains them. See `audits/2026-11-19-player-lookup-status.md`
 for the comparison and evidence.
 
+## OBS Overlay — BETA
+
+The last Resources link opens `/obs-overlay/`. Streamers enter their public game
+username, optionally choose a different Twitch community, and create a transparent
+OBS Browser Source URL at `/overlays/obs/?player=…`. Character-card and gameplay-frame
+layouts share skill, accent and channel settings. Use a 1280 × 720 browser source.
+The viewer-panel and native Twitch Extension concepts remain unpublished.
+
+The overlay uses the existing neutral public-profile API and the gateway's
+`/stream-communities.json` snapshot (all listed channels, cached for 30 seconds).
+Cloudflare Pages automatically deploys the gateway from `api-gateway` on main.
+Each overlay refreshes every 60 seconds, uses original equipped sprite layers,
+and keeps timestamps visible when a refresh fails. No local server or script is
+needed by a streamer. Current activity, HP, location and loot are excluded;
+selected skill progress is a display choice and observed XP gain resets on reload.
+No account/session credentials are sent to OBS. Broadcast URLs are `noindex`.
+
+Run `node scripts/check-obs-overlay.mjs` after the SEO build. It checks the relay,
+public-data filtering, profiles with wrong names, partial feed failures, channels
+outside the top three, XP boundaries, generated routes and setup navigation.
+
 ## Edit the wiki
 
 - Edit `docs/guides.js` for guides, patch coverage and playable walkthroughs. Each guide has a permanent ID, sections, related article IDs and sources.
