@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 import {parseHTML} from "linkedom";
-import {publicUrl,legacyRoute,entryPath} from "../docs/seo.js";
+import {publicUrl,legacyRoute,entryPath,homepageUpdate} from "../docs/seo.js";
 import sharp from "sharp";
 const root = fileURLToPath(new URL("../.seo-site/",import.meta.url));
 const manifest = JSON.parse(await fs.readFile(path.join(root,"seo-manifest.json"),"utf8"));
@@ -22,7 +22,14 @@ for (const page of manifest) {
   assert(!titles.has(document.title),"Duplicate page title: "+document.title);
   titles.add(document.title);
   assert(document.querySelector('meta[name="description"]').getAttribute("content").length > 30);
-  assert.equal(JSON.parse(document.querySelector("#wiki-schema").textContent)["@graph"][1].url,"https://microscapewiki.com"+page.path);
+  const schema=JSON.parse(document.querySelector("#wiki-schema").textContent)["@graph"][1];
+  assert.equal(schema.url,"https://microscapewiki.com"+page.path);
+  if(page.path==="/"){
+    const updated=document.querySelector('.notice time[datetime="'+homepageUpdate.date+'"]');
+    assert(updated,"The homepage needs a visible update date");
+    assert.equal(updated.textContent,homepageUpdate.label);assert.match(updated.parentElement.textContent,/Last updated:/);
+    assert.equal(schema.dateModified,updated.getAttribute("datetime"));assert.equal(page.lastmod,schema.dateModified);
+  }else assert.equal(schema.dateModified,undefined,"The homepage update date must not leak to other pages");
   const image=new URL(document.querySelector('meta[property="og:image"]').getAttribute("content"));
   assert.equal(image.hostname,"microscapewiki.com","Preview artwork must use the wiki domain");
   if(page.path!=="/"){
@@ -60,6 +67,8 @@ const sitemap = await fs.readFile(path.join(root,"sitemap.xml"),"utf8");
 assert.equal((sitemap.match(/<loc>/g)||[]).length,manifest.filter(page=>page.indexable).length);
 assert([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].every(([,url])=>!url.includes("#")&&!url.includes("?")));
 assert(!sitemap.includes("/search/") && !sitemap.includes("/player-lookup/"));
+assert(sitemap.includes('<loc>https://microscapewiki.com/</loc><lastmod>'+homepageUpdate.date+'</lastmod>'));
+assert.equal((sitemap.match(/<lastmod>/g)||[]).length,1,"Only the verified homepage modification date is supplied");
 assert.match(await fs.readFile(path.join(root,"robots.txt"),"utf8"),/Sitemap: https:\/\/microscapewiki.com\/sitemap.xml/);
 const notFound = await fs.readFile(path.join(root,"404.html"),"utf8");
 assert.match(notFound,/noindex,follow/);

@@ -1,4 +1,6 @@
 export const siteOrigin = "https://microscapewiki.com";
+// Change this only when the homepage is actually updated, not on every build.
+export const homepageUpdate = {date:"2026-12-18",label:"December 18, 2026"};
 const categoryPaths = {reference:"game-mechanics"};
 export const categoryPath = category => categoryPaths[category] || category;
 export const socialImagePath = pathname => "/assets/social/"+(pathname.replace(/^\/|\/$/g,"").replaceAll("/","--")||"home")+"-20261121.png";
@@ -57,7 +59,7 @@ export function pageMetadata(route, byId, groups) {
   const noindex = view === "not-found" || view === "search" || view === "player-lookup" || entry?.indexOnly || new URLSearchParams(query).has("name");
   const canonical = siteOrigin + publicUrl("#" + path, byId);
   const image = new URL(!view||view==="not-found"?"/assets/twilight-village.jpg":socialImagePath(new URL(canonical).pathname),siteOrigin+"/").href;
-  return {title, name, description, canonical, image, noindex:Boolean(noindex)};
+  return {title, name, description, canonical, image, noindex:Boolean(noindex),...(!view?{modified:homepageUpdate.date}:{})};
 }
 export function updateMetadata(document, meta) {
   document.title = meta.title;
@@ -85,6 +87,6 @@ export function updateMetadata(document, meta) {
   if (!schema) {schema = document.createElement("script"); schema.id="wiki-schema"; schema.type="application/ld+json"; document.head.append(schema);}
   schema.textContent = JSON.stringify({"@context":"https://schema.org","@graph":[
     {"@type":"WebSite","@id":siteOrigin+"/#website",url:siteOrigin+"/",name:"MzDunk’s Microscape Wiki"},
-    {"@type":"WebPage","@id":meta.canonical+"#webpage",url:meta.canonical,name:meta.name,description:meta.description,isPartOf:{"@id":siteOrigin+"/#website"},inLanguage:"en"}
+    {"@type":"WebPage","@id":meta.canonical+"#webpage",url:meta.canonical,name:meta.name,description:meta.description,isPartOf:{"@id":siteOrigin+"/#website"},inLanguage:"en",...(meta.modified?{dateModified:meta.modified}:{})}
   ]}).replace(/</g,"\\u003c");
 }

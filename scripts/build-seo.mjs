@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import {fileURLToPath, pathToFileURL} from "node:url";
 import {parseHTML} from "linkedom";
-import {entryPath, categoryPath, siteOrigin} from "../docs/seo.js";
+import {entryPath, categoryPath, siteOrigin, homepageUpdate} from "../docs/seo.js";
 import {createSocialCards} from "./social-cards.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -48,7 +48,7 @@ for (const route of routes) {
   const target = path.join(output,decodeURIComponent(route),"index.html");
   await fs.mkdir(path.dirname(target),{recursive:true});
   await fs.writeFile(target,"<!doctype html>\n" + document.documentElement.outerHTML + "\n");
-  manifest.push({path:route,title:document.title,indexable});
+  manifest.push({path:route,title:document.title,indexable,...(route==="/"?{lastmod:homepageUpdate.date}:{})});
 }
 window.location = new URL("/404.html",siteOrigin);
 render();
@@ -56,7 +56,7 @@ document.querySelector('link[rel="canonical"]').remove();
 await fs.writeFile(path.join(output,"404.html"),"<!doctype html>\n"+document.documentElement.outerHTML+"\n");
 const escape = text => text.replaceAll("&","&amp;").replaceAll('"',"&quot;").replaceAll("<","&lt;");
 const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-  + manifest.filter(page=>page.indexable).map(page=>"  <url><loc>"+escape(siteOrigin+page.path)+"</loc></url>").join("\n") + "\n</urlset>\n";
+  + manifest.filter(page=>page.indexable).map(page=>"  <url><loc>"+escape(siteOrigin+page.path)+"</loc>"+(page.lastmod?"<lastmod>"+escape(page.lastmod)+"</lastmod>":"")+"</url>").join("\n") + "\n</urlset>\n";
 await fs.writeFile(path.join(output,"sitemap.xml"),sitemap);
 await fs.writeFile(path.join(output,"robots.txt"),"User-agent: *\nAllow: /\n\nSitemap: "+siteOrigin+"/sitemap.xml\n");
 await fs.writeFile(path.join(output,".nojekyll"),"");

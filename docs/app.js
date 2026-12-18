@@ -10,7 +10,7 @@ import { tutorials } from "./tutorials.js?v=release-20261119";
 import { buildPetEntries } from "./pets.js?v=release-20261119";
 import { itemIcons, itemIconGroups } from "./item-icons.js?v=patch-20261217";
 import { renderPlayerLookup } from "./player-lookup.js?v=patch-20261217";
-import {publicUrl, legacyRoute, pageMetadata, updateMetadata} from "./seo.js?v=remove-queue-20261218";
+import {publicUrl, legacyRoute, pageMetadata, updateMetadata, homepageUpdate} from "./seo.js?v=homepage-date-20261218";
 import {lookupXpPlayer, lookupXpSuggestions, xpPlayerProgress, xpSkills} from "./xp-player.js?v=hypothetical-20261121";
 import {spriteMotion,prepareSpriteFrame,stopSpritePreviews} from "./sprite-animation.js?v=equipment-20261124";
 import {renderWorldMap} from "./world-map.js?v=map-food-search-20261121";
@@ -225,7 +225,7 @@ function renderHome() {
     )
   );
   const launch = element("div", {class:"notice"}, glyph("◷"),
-    element("p", {}, entryLink("release-notes", "December 17 patch notes"), " · Rankings, activity queues, Bazaar history and Drop Festivals updated for the latest game build.")
+    element("p", {}, "Last updated: ", element("time", {datetime:homepageUpdate.date}, homepageUpdate.label), " · ", entryLink("release-notes", "December 17 patch notes"), " · Rankings, queues, Bazaar history and Drop Festivals.")
   );
   const topics = element("section", {"aria-labelledby":"topic-heading"},
     element("h2", {id:"topic-heading"}, "Browse the compendium"),

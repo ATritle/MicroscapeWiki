@@ -139,6 +139,13 @@ The original XP Calculator is at `/guides/experience/`, linked from Resources an
 
 The build publishes canonical URLs, unique titles and descriptions, Open Graph/Twitter metadata, WebSite/WebPage structured data, `sitemap.xml`, `robots.txt`, and a custom noindex 404 page. Search results and player lookup are excluded from the sitemap. Individual player results are marked noindex; live feeds and player data are never captured during the build. The existing attribution and artwork source links remain intact. The public Google verification tag in `docs/index.html` must remain for Search Console ownership verification.
 
+The homepage's existing gold notice shows a labeled Last updated date. Its date,
+the homepage WebPage `dateModified`, and the sitemap homepage `lastmod` share
+`homepageUpdate` in `docs/seo.js`. Maintain that value when the homepage actually
+changes; do not reset it for an unrelated build or substitute the game patch's
+release date. Other pages do not inherit the homepage's date. No publication date
+is invented. Google chooses the date and snippet it displays after recrawling.
+
 The pre-SEO rollback branch is `seo-rollback-2026-11-20`, commit `82f9956c3f1a016d1432b08e93e7e1e8cd5d3f62`. To fully revert, restore the pre-SEO source through a new commit and change Settings → Pages → Source back to **Deploy from a branch**, **main**, **/docs**. Preserve the custom domain and HTTPS settings. Reverting does not immediately remove search-engine caches.
 
 The public community API is `https://microscape-wiki-api.pages.dev/`, configured once in `docs/api-config.js`. Its Cloudflare Pages Function forwards only the five read-only wiki endpoints through the `LIVE_DROPS` service binding to the `microscape-live-drops` Worker. Build output is `api-gateway`; no build command or copied Twitch credentials are needed. Redeploy after configuring the production binding. The Worker fetches the game’s stream list on demand and caches each response for one minute. The wiki checks on page load, every five minutes while visible, and when readers click **Refresh**. Deploy backend changes separately from the `workers` directory; publishing the wiki does not update a manually deployed Worker.
