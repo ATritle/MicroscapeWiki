@@ -37,3 +37,14 @@
 .obs-preview-frame{inset:auto;top:0;left:0;width:1920px;height:1080px;max-width:none;transform-origin:top left}
 .obs-preview-caption{margin:18px 0 8px;color:var(--muted);font-size:11px}
 .obs-setup-form select:disabled{opacity:.5}
+.obs-channel-identity{display:flex;align-items:center;gap:6px;min-width:0}
+.obs-channel-avatar{position:relative;width:20px;height:20px;flex:none;display:grid;place-items:center}
+.obs-channel-avatar .obs-avatar{width:20px;height:20px;display:block}
+.obs-channel-avatar .obs-live-dot{position:absolute;bottom:-1px;right:-1px;border:1px solid #142b2b;width:6px;height:6px}
+.obs-channel-placeholder{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#29453e;color:var(--obs-accent);font-size:12px}
+.obs-channel-name{font-weight:600;text-transform:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.obs-channel-game{white-space:nowrap;color:#96afac;flex:none}
+.obs-frame-community{display:flex;align-items:center;gap:10px;min-width:0}
+.obs-event-strip [hidden]{display:none}
+.obs-broadcast[data-layout=compact] .obs-channel-avatar,.obs-broadcast[data-layout=compact] .obs-channel-avatar .obs-avatar,.obs-broadcast[data-layout=compact] .obs-channel-placeholder{width:16px;height:16px}
+.obs-broadcast[data-layout=compact] .obs-channel-identity{gap:5px}

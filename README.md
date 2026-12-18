@@ -44,9 +44,12 @@ for the comparison and evidence.
 
 The last Resources link opens `/obs-overlay/`. Streamers enter their public game
 username, optionally choose a different Twitch community, and create a transparent
-OBS Browser Source URL at `/overlays/obs/?player=…`. Character-card and gameplay-frame
-layouts share skill, accent and channel settings. Use a 1280 × 720 browser source.
-The compact card has Bonuses and Equipped Gear tabs. The latter shows the game's
+OBS Browser Source URL at `/overlays/obs/?player=…`. Character card, Compact card and
+Gameplay frame share skill, accent and channel settings. Match the Browser Source
+dimensions to the OBS scene (for example, 1920 × 1080). Cards support Standard
+(default, 100%), Small (80%) and Large (125%) sizes and all four corners, saved in
+the source URL. Compact keeps the animated player/pet, levels and XP display.
+The full Character card has Bonuses and Equipped Gear tabs. The latter shows the game's
 item icons for equipped slots, including supplies and pets; skin/hair appearance
 layers are excluded. Selecting a preview tab updates the copied URL's `tab`
 parameter. Profile refreshes retain that selection. Streamers can also use OBS's
@@ -61,6 +64,13 @@ Each overlay refreshes every 30 seconds, uses original equipped sprite layers,
 and keeps timestamps visible when a refresh fails. Player suggestions use the
 same spelling/partial-name endpoint as Player Lookup; searchable community choices
 use Leaderboards' complete ranked-community directory, including offline channels.
+Channel avatars sit beside the display name at the top left. Live channels use
+the existing game's channel feed; the ranked-community directory supplies display
+name casing, and the existing Twitch-backed featured feed supplies MzDunk's avatar
+even offline. Positive identity lookups cache in the browser for an hour, and the
+last loaded avatar is retained if a later feed check fails. No additional Twitch
+permissions or backend endpoints are needed. Active events remain in the footer;
+generic no-active-drops messages are omitted.
 The character automatically plays Player Lookup's idle/weapon/shield motion and
 honors reduced motion. Animation loops survive profile refreshes and are disposed
 when equipment changes or the source closes. No local server or script is

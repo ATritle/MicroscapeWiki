@@ -1,5 +1,6 @@
 import {overlayConfiguration,skillProgress,skillName,overlayStats,freshSnapshot,overlayEvent,trackOverlayXp,overlayRefreshMs} from "./obs-overlay-model.js?v=obs-layout-20261218";
-import {readOverlaySnapshot} from "./obs-overlay-data.js?v=obs-auto-20261218";
+import {readOverlaySnapshot} from "./obs-overlay-data.js?v=obs-branding-20261218";
+import {overlayChannelIdentity,renderOverlayChannel} from "./obs-overlay-channel.js?v=obs-branding-20261218";
 import {overlayCharacter,overlayPet} from "./obs-overlay-sprite.js?v=obs-pets-20261218";
 import {renderOverlayEquipment} from "./obs-overlay-equipment-view.js?v=obs-gear-20261218";
 const root=document.getElementById("obs-overlay-root"),format=new Intl.NumberFormat("en");
@@ -11,9 +12,9 @@ function status(){
   const c=snapshot.community,fresh=!snapshot.communityError&&freshSnapshot(snapshot.communityCheckedAt),live=fresh&&c?.live===true;
   const energy=live&&c.energy?c.energy.toFixed(1)+"× Energy":fresh?c?"Community offline":"Channel not listed":"Checking community…";
   const events=live?c.events.map(event=>overlayEvent(event)).filter(Boolean).join(" · "):null;
-  const eventText=!fresh?"Waiting for a fresh community update":events||(live?"No active drops reported for this channel":c?"No live community event reported":"Channel not in current Microscape stream list");
+  const eventText=fresh&&events?events:"";
   for(const node of root.querySelectorAll("[data-obs-energy]"))node.textContent=energy;
-  for(const node of root.querySelectorAll("[data-obs-event]"))node.textContent=eventText;
+  for(const node of root.querySelectorAll("[data-obs-event]")){node.textContent=eventText;node.hidden=!eventText;}
   for(const node of root.querySelectorAll("[data-obs-dot]"))node.classList.toggle("live",live);
   const stamp=snapshot.profile?.checkedAt,delayed=snapshot.profileError||!freshSnapshot(stamp);
   for(const node of root.querySelectorAll("[data-obs-stamp]")){node.textContent=!stamp?"Public profile":delayed?"Profile refresh delayed":"Updated "+Math.max(0,Math.floor((Date.now()-stamp)/1000))+"s ago";node.classList.toggle("obs-stale",Boolean(delayed));}
@@ -23,8 +24,8 @@ function status(){
   }
 }
 function render(){
-  const player=snapshot.profile?.player,card=e("section",{class:"obs-stream-card","aria-label":"Microscape character overlay"});
-  card.append(e("div",{class:"obs-card-top"},e("span",{class:"obs-live-dot","data-obs-dot":""}),e("span",{},config.channel+" · Microscape"),e("span",{class:"obs-energy","data-obs-energy":""})));
+  const player=snapshot.profile?.player,card=e("section",{class:"obs-stream-card","aria-label":"Microscape character overlay"}),identity=overlayChannelIdentity(config.channel,snapshot.channelProfile,snapshot.community);
+  card.append(e("div",{class:"obs-card-top"},renderOverlayChannel(identity,e),e("span",{class:"obs-energy","data-obs-energy":""})));
   if(player){
     const s=overlayStats(player.exp),skill=config.skill==="auto"?tracking?.skill:config.skill,p=skill?skillProgress(player.exp[skill]):null,gain=skill?Math.max(0,player.exp[skill]-(tracking?.baseline[skill]??player.exp[skill])):0;
     const key=JSON.stringify([player.name,player.equipment]);
@@ -45,9 +46,8 @@ function render(){
       }}));
     }
   }else card.append(e("p",{class:"obs-empty"},snapshot.profileError||"Loading public player profile…"));
-  const avatar=snapshot.community?.avatar;
-  card.append(e("div",{class:"obs-event-strip"},...(typeof avatar==="string"&&/^https:\/\/static-cdn\.jtvnw\.net\//.test(avatar)?[e("img",{src:avatar,alt:"",class:"obs-avatar",referrerpolicy:"no-referrer"})]:[e("span",{},"◈")]),e("span",{"data-obs-event":""}),e("small",{"data-obs-stamp":""})));
-  root.replaceChildren(...(config.layout==="frame"?[e("div",{class:"obs-frame-heading"},e("strong",{},"MICROSCAPE"),e("span",{},config.channel+" community · ",e("span",{"data-obs-energy":""})))]:[]),card);status();
+  card.append(e("div",{class:"obs-event-strip"},e("span",{"data-obs-event":""}),e("small",{"data-obs-stamp":""})));
+  root.replaceChildren(...(config.layout==="frame"?[e("div",{class:"obs-frame-heading"},e("strong",{},"MICROSCAPE"),e("span",{class:"obs-frame-community"},renderOverlayChannel(identity,e,{showGame:false}),e("span",{"data-obs-energy":""})))]:[]),card);status();
 }
 async function refresh(){
   if(disposed||pending)return;pending=true;lastRequestAt=Date.now();
@@ -57,7 +57,9 @@ async function refresh(){
     const data=await readOverlaySnapshot(config,{signal:request.signal});if(disposed||request!==controller)return;
     if(data.profile&&(!snapshot.profile||data.profile.checkedAt>=snapshot.profile.checkedAt))tracking=trackOverlayXp(tracking,data.profile);
     const profile=data.profile&&(!snapshot.profile||data.profile.checkedAt>=snapshot.profile.checkedAt)?data.profile:snapshot.profile;
-    snapshot={...data,profile};render();report(Boolean(data.profile));
+    const channelProfile=overlayChannelIdentity(config.channel,data.channelProfile||snapshot.channelProfile,data.community);
+    channelProfile.avatar ||= snapshot.channelProfile?.avatar||null;
+    snapshot={...data,profile,channelProfile};render();report(Boolean(data.profile));
   }catch(error){if(disposed||request!==controller)return;snapshot={...snapshot,profileError:"Public profile is temporarily unavailable.",communityError:"Community status is temporarily unavailable."};render();report(false);}
   finally{clearTimeout(timeout);if(request===controller)pending=false;}
 }
