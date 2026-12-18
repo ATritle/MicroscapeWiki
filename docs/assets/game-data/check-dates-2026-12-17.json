@@ -1,0 +1,4763 @@
+{
+  "checkedOn": "2026-12-17",
+  "currentClient": {
+    "url": "https://microscape.cc/play/assets/index-CRQP536T.js",
+    "sha256": "94e3e4135763037a8bcba110be913b4c04e40acb0f37d662f536c816262c20ad"
+  },
+  "patchReview": "./patch-2026-12-17.json",
+  "scope": "Refresh only page check dates backed by current public client definitions. Existing page facts, recipes, requirements, odds and historical source dates remain unchanged.",
+  "verification": {
+    "commonDefinitionsCompared": {
+      "abilities": 89,
+      "achievements": 196,
+      "activities": 450,
+      "appearance": 33,
+      "entities": 138,
+      "foes": 48,
+      "items": 450,
+      "locations": 52,
+      "npcs": 20,
+      "pets": 36,
+      "shops": 10,
+      "skills": 16,
+      "spells": 8
+    },
+    "currentEquipmentDefinitions": 215,
+    "shopAndServicePages": 26,
+    "coinShopListings": 41,
+    "appearancePrices": 33,
+    "achievementRequirementsAndRewards": 196,
+    "travelSceneryMaps": 4,
+    "checks": [
+      "check-audit-updates.mjs",
+      "check-shop-directory.mjs",
+      "check-achievements.mjs"
+    ],
+    "method": "Compare known literal statistics and requirements with December 17 definitions; verify equipment data; independently regenerate shop stock, prices, offers, requirements and locations; compare all achievement data; confirm travel scenery associations and asset references."
+  },
+  "limitations": [
+    "Downloaded game code was parsed as data, not executed. Unresolved code expressions are not claimed as independently verified server behavior.",
+    "Disabled legacy activity lists and presentation-only icon mappings are not treated as current statistical changes.",
+    "No character, inventory, account state or private server rules were inspected. Existing model limitations and availability warnings remain in force.",
+    "Archived, disabled, missing and unconfirmed acquisition entries retain their prior check dates."
+  ],
+  "updatedCount": 910,
+  "alreadyCurrentCount": 5,
+  "retainedCount": 31,
+  "updatedPages": [
+    {
+      "id": "al-sigil",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/sigilAl"
+    },
+    {
+      "id": "del-sigil",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/sigilDel"
+    },
+    {
+      "id": "di-sigil",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/sigilDi"
+    },
+    {
+      "id": "la-sigil",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/sigilLa"
+    },
+    {
+      "id": "mar-sigil",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/sigilMar"
+    },
+    {
+      "id": "ner-sigil",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/sigilNer"
+    },
+    {
+      "id": "the-johnny",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "appearance/theJohnny"
+    },
+    {
+      "id": "the-julian",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/clothesJulian"
+    },
+    {
+      "id": "adamant-armor",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/adamantArmor"
+    },
+    {
+      "id": "adamant-arrows",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/adamantArrows"
+    },
+    {
+      "id": "adamant-arrowtips",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/adamantArrowtips"
+    },
+    {
+      "id": "adamant-dagger",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/adamantDagger"
+    },
+    {
+      "id": "adamant-med-helm",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/adamantMedHelm"
+    },
+    {
+      "id": "adamant-scimitar",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/adamantScimitar"
+    },
+    {
+      "id": "adamant-sq-shield",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/adamantSqShield"
+    },
+    {
+      "id": "adamantite-bar",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/adamantiteBar"
+    },
+    {
+      "id": "adamantite-ore",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/adamantiteOre"
+    },
+    {
+      "id": "adventurers-clothes",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/clothesAdventurer"
+    },
+    {
+      "id": "air-battlestaff",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/airBattlestaff"
+    },
+    {
+      "id": "air-orb",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/airOrb"
+    },
+    {
+      "id": "air-rune",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "items/airRune"
+    },
+    {
+      "id": "air-staff",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/airStaff"
+    },
+    {
+      "id": "al-sahra",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/al-sahra"
+    },
+    {
+      "id": "al-sahra-mine",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/al-sahra-mine"
+    },
+    {
+      "id": "amulet-of-magic",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/amuletOfMagic"
+    },
+    {
+      "id": "amulet-of-power",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/amuletOfPower"
+    },
+    {
+      "id": "amulet-of-progress",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/amuletOfProgress"
+    },
+    {
+      "id": "amulet-of-protection",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/amuletOfProtection"
+    },
+    {
+      "id": "amulet-of-strength",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/amuletOfStrength"
+    },
+    {
+      "id": "anglers-luck",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/anglersLuck"
+    },
+    {
+      "id": "apple-pie",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/applePie"
+    },
+    {
+      "id": "apron",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/clothesApron"
+    },
+    {
+      "id": "arrow-shafts",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/arrowShafts"
+    },
+    {
+      "id": "ash-gloves",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/ashGloves"
+    },
+    {
+      "id": "ashes",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/ashes"
+    },
+    {
+      "id": "at-any-cost",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/atAnyCost"
+    },
+    {
+      "id": "attack",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "skills/attack"
+    },
+    {
+      "id": "attack-potion",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/attackPotion"
+    },
+    {
+      "id": "item-audience-favor",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/audienceFavor"
+    },
+    {
+      "id": "baker",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/baker"
+    },
+    {
+      "id": "ball-of-wool",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/ballOfWool"
+    },
+    {
+      "id": "bank-vault",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/bank-vault"
+    },
+    {
+      "id": "battlestaff",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/battlestaff"
+    },
+    {
+      "id": "bazaar-permit",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/bazaarPermit"
+    },
+    {
+      "id": "bear",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/bear"
+    },
+    {
+      "id": "berserk",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/berserk"
+    },
+    {
+      "id": "big-bones",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/bigBones"
+    },
+    {
+      "id": "black-2h-sword",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/black2hSword"
+    },
+    {
+      "id": "black-armor",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/blackArmor"
+    },
+    {
+      "id": "black-bubble-hair",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "appearance/bubbleBlack"
+    },
+    {
+      "id": "black-full-helm",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/blackFullHelm"
+    },
+    {
+      "id": "black-knight",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/black-knight"
+    },
+    {
+      "id": "black-knights-fort",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/black-knights-fort"
+    },
+    {
+      "id": "black-long-hair",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "appearance/longBlack"
+    },
+    {
+      "id": "black-lush-hair",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "appearance/lushBlack"
+    },
+    {
+      "id": "black-medium-hair",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "appearance/mediumBlack"
+    },
+    {
+      "id": "black-pomp-hair",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "appearance/pompBlack"
+    },
+    {
+      "id": "black-ponytail",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "appearance/ponytailBlack"
+    },
+    {
+      "id": "black-short-hair",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "appearance/shortBlack"
+    },
+    {
+      "id": "bleeding-edge",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/bleedingEdge"
+    },
+    {
+      "id": "blessed-greaves",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/blessedGreaves"
+    },
+    {
+      "id": "blink-bone",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/blinkBone"
+    },
+    {
+      "id": "blond-long-hair",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "appearance/longBlond"
+    },
+    {
+      "id": "blond-medium-hair",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "appearance/mediumBlond"
+    },
+    {
+      "id": "blond-pomp-hair",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "appearance/pompBlond"
+    },
+    {
+      "id": "blond-ponytail",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "appearance/ponytailBlond"
+    },
+    {
+      "id": "blond-short-hair",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "appearance/shortBlond"
+    },
+    {
+      "id": "blood-rune",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/bloodRune"
+    },
+    {
+      "id": "blood-shard",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/bloodShard"
+    },
+    {
+      "id": "blood-ward",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/bloodWard"
+    },
+    {
+      "id": "bloodied-coin",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/bloodiedCoin"
+    },
+    {
+      "id": "bloodscent",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/bloodscent"
+    },
+    {
+      "id": "blue-dragon",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/blue-dragon"
+    },
+    {
+      "id": "blue-flame",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/blueFlame"
+    },
+    {
+      "id": "blue-lobster",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/petBlueLobster"
+    },
+    {
+      "id": "blue-party-hat",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/bluePartyHat"
+    },
+    {
+      "id": "bluegold-axe",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/bluegoldAxe"
+    },
+    {
+      "id": "bones",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/bones"
+    },
+    {
+      "id": "bounty-hook",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/bountyHook"
+    },
+    {
+      "id": "bow",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/shortbow"
+    },
+    {
+      "id": "bow-u",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/shortbowU"
+    },
+    {
+      "id": "bow-string",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/bowString"
+    },
+    {
+      "id": "braised-pyreshell",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/cookedPyreshell"
+    },
+    {
+      "id": "bread",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/bread"
+    },
+    {
+      "id": "brimstone",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/brimstone"
+    },
+    {
+      "id": "brimstone-axe-head",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/brimstoneAxeHead"
+    },
+    {
+      "id": "bronze-armor",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/bronzeArmor"
+    },
+    {
+      "id": "bronze-arrows",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/arrows"
+    },
+    {
+      "id": "bronze-arrowtips",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/bronzeArrowtips"
+    },
+    {
+      "id": "bronze-axe",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/loggingAxe"
+    },
+    {
+      "id": "bronze-bar",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/bronzeBar"
+    },
+    {
+      "id": "bronze-dagger",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/bronzeDagger"
+    },
+    {
+      "id": "bronze-full-helm",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/bronzeFullHelm"
+    },
+    {
+      "id": "bronze-hammer",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/hammer"
+    },
+    {
+      "id": "bronze-ladle",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/ladle"
+    },
+    {
+      "id": "bronze-med-helm",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/bronzeMedHelm"
+    },
+    {
+      "id": "bronze-pickaxe",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/pickaxe"
+    },
+    {
+      "id": "bronze-scimitar",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/bronzeScimitar"
+    },
+    {
+      "id": "bronze-sq-shield",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/bronzeSqShield"
+    },
+    {
+      "id": "brown-bold-hair",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "appearance/boldBrown"
+    },
+    {
+      "id": "brown-long-hair",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "appearance/longBrown"
+    },
+    {
+      "id": "brown-medium-hair",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "appearance/mediumBrown"
+    },
+    {
+      "id": "brown-pomp-hair",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "appearance/pompBrown"
+    },
+    {
+      "id": "brown-ponytail",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "appearance/ponytailBrown"
+    },
+    {
+      "id": "brown-short-hair",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "appearance/shortBrown"
+    },
+    {
+      "id": "bucket",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "items/bucket"
+    },
+    {
+      "id": "burst-of-strength",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/burstOfStrength"
+    },
+    {
+      "id": "c-carcass",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/cockatriceCarcass"
+    },
+    {
+      "id": "cave-slime",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/cave-slime"
+    },
+    {
+      "id": "cerulean-long-hair",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "appearance/longCerulean"
+    },
+    {
+      "id": "cerulean-medium-hair",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "appearance/mediumCerulean"
+    },
+    {
+      "id": "cerulean-pomp-hair",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "appearance/pompCerulean"
+    },
+    {
+      "id": "cerulean-ponytail",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "appearance/ponytailCerulean"
+    },
+    {
+      "id": "cerulean-short-hair",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "appearance/shortCerulean"
+    },
+    {
+      "id": "chaos-conduit",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/chaosConduit"
+    },
+    {
+      "id": "chaos-rune",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "items/chaosRune"
+    },
+    {
+      "id": "chaos-shard",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/chaosShard"
+    },
+    {
+      "id": "chefs-hat",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/chefsHat"
+    },
+    {
+      "id": "items-chicken",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/cookedChicken"
+    },
+    {
+      "id": "chicken",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/chicken"
+    },
+    {
+      "id": "chocolate-dust",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "items/chocolateDust"
+    },
+    {
+      "id": "clarity-of-thought",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/clarityOfThought"
+    },
+    {
+      "id": "clay",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/clay"
+    },
+    {
+      "id": "cleared-rubble",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/clearedRubble"
+    },
+    {
+      "id": "clumsy-flame",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/clumsyFlame"
+    },
+    {
+      "id": "coal-keeper",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/coalKeeper"
+    },
+    {
+      "id": "coal-ore",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/coalOre"
+    },
+    {
+      "id": "coal-tar",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/coalTar"
+    },
+    {
+      "id": "cockatrice",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/cockatrice"
+    },
+    {
+      "id": "coins",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/coins"
+    },
+    {
+      "id": "conserve-air",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/conserveAir"
+    },
+    {
+      "id": "conserve-fire",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/conserveFire"
+    },
+    {
+      "id": "consolation-hat",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/consolationHat"
+    },
+    {
+      "id": "cooking",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "skills/cooking"
+    },
+    {
+      "id": "cooking-apple",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "items/cookingApple"
+    },
+    {
+      "id": "cooking-potion",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/cookingPotion"
+    },
+    {
+      "id": "copper-ore",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/copperOre"
+    },
+    {
+      "id": "corrupted-druid",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/corrupted-druid"
+    },
+    {
+      "id": "cosmic-rune",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "items/cosmicRune"
+    },
+    {
+      "id": "cow",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/cow"
+    },
+    {
+      "id": "cow-hide",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/cowHide"
+    },
+    {
+      "id": "crafting",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "skills/crafting"
+    },
+    {
+      "id": "crafting-potion",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/craftingPotion"
+    },
+    {
+      "id": "crocodile",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/crocodile-safe"
+    },
+    {
+      "id": "crusader",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/crusader"
+    },
+    {
+      "id": "cursed-strength",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/cursedStrength"
+    },
+    {
+      "id": "cursed-talisman",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/cursedTalisman"
+    },
+    {
+      "id": "dapper-outfit",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/clothesDapper"
+    },
+    {
+      "id": "dark-twist",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/darkTwist"
+    },
+    {
+      "id": "dark-wizards-hat",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/wizardsHatDark"
+    },
+    {
+      "id": "dark-wizards-robes",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/darkWizardsRobe"
+    },
+    {
+      "id": "death-rune",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "items/deathRune"
+    },
+    {
+      "id": "death-shard",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/deathShard"
+    },
+    {
+      "id": "deaths-bargain",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/deathsBargain"
+    },
+    {
+      "id": "deep-sewers",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/rock-sewers-deep"
+    },
+    {
+      "id": "defense",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "skills/defense"
+    },
+    {
+      "id": "defense-potion",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/defensePotion"
+    },
+    {
+      "id": "desert-robes",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/clothesDesert"
+    },
+    {
+      "id": "diamond",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/cutDiamond"
+    },
+    {
+      "id": "diamond-amulet",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/diamondAmulet"
+    },
+    {
+      "id": "dim-evil-amulet",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/dimEvilAmulet"
+    },
+    {
+      "id": "dim-holy-amulet",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/dimHolyAmulet"
+    },
+    {
+      "id": "distilled-ash",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/distilledAsh"
+    },
+    {
+      "id": "dough",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/dough"
+    },
+    {
+      "id": "dragon-bones",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/dragonBones"
+    },
+    {
+      "id": "dragon-helm",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/dragonHelm"
+    },
+    {
+      "id": "dragon-rage",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/dragonRage"
+    },
+    {
+      "id": "dragon-shield",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/dragonShield"
+    },
+    {
+      "id": "dragon-shield-left-half",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/dragonShieldLeft"
+    },
+    {
+      "id": "dragon-shield-right-half",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/dragonShieldRight"
+    },
+    {
+      "id": "dragon-sword",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/dragonSword"
+    },
+    {
+      "id": "dragon-whelp",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/dragon-whelp"
+    },
+    {
+      "id": "dragons-breath",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/dragonsBreath"
+    },
+    {
+      "id": "dragonstone",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/cutDragonstone"
+    },
+    {
+      "id": "dragonstone-amulet",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/dragonstoneAmulet"
+    },
+    {
+      "id": "dragontongue",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/dragontongue"
+    },
+    {
+      "id": "drakestem",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/drakestem"
+    },
+    {
+      "id": "drakestone-isle",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/drakestone-isle-mine"
+    },
+    {
+      "id": "drakestone-isle-mine",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/drakestone-isle-mine"
+    },
+    {
+      "id": "dread-aura",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/dreadAura"
+    },
+    {
+      "id": "dread-mount-onyx-antechamber",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/dread-mount-onyx-antechamber"
+    },
+    {
+      "id": "dread-mount-onyx-lair",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/dread-mount-onyx-lair"
+    },
+    {
+      "id": "dread-mount-onyx-road",
+      "previousDate": "2026-11-17",
+      "verifiedAgainst": "locations/customTravelMap/the-dread-mount-onyx-road"
+    },
+    {
+      "id": "dross",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/dross"
+    },
+    {
+      "id": "drosswork",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/drosswork"
+    },
+    {
+      "id": "druid-warrior",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/druid-warrior"
+    },
+    {
+      "id": "drymor-mansion",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/drymor-mansion"
+    },
+    {
+      "id": "drymor-village",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/drymor-village-seashore"
+    },
+    {
+      "id": "dungeon-key",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/dungeonKey"
+    },
+    {
+      "id": "dwarven-mine",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/dwarven-guild-mine"
+    },
+    {
+      "id": "dwellberries",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/dwellberries"
+    },
+    {
+      "id": "elmwort",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/elmwort"
+    },
+    {
+      "id": "elshand-temple-b1",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/elshand-temple-b1"
+    },
+    {
+      "id": "elshand-temple-b2",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/elshand-temple-b2"
+    },
+    {
+      "id": "elshand-temple-b3",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/elshand-temple-b3"
+    },
+    {
+      "id": "elshand-temple-b4",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/elshand-temple-b4"
+    },
+    {
+      "id": "elshand-temple-ruins",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/elshand-temple-ruins"
+    },
+    {
+      "id": "emberstone",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/emberstone"
+    },
+    {
+      "id": "emerald",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/cutEmerald"
+    },
+    {
+      "id": "emerald-amulet",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/emeraldAmulet"
+    },
+    {
+      "id": "empowered-mind",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/empoweredMind"
+    },
+    {
+      "id": "enlightened",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/enlightened"
+    },
+    {
+      "id": "eruption",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/eruption"
+    },
+    {
+      "id": "everflame-core",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/everflameCore"
+    },
+    {
+      "id": "evil-amulet",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/evilAmulet"
+    },
+    {
+      "id": "evil-magic",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "skills/evilMagic"
+    },
+    {
+      "id": "evil-magic-potion",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/evilMagicPotion"
+    },
+    {
+      "id": "explorers-hat",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/explorersHat"
+    },
+    {
+      "id": "eye-of-newt",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/eyeOfNewt"
+    },
+    {
+      "id": "falcrest-bank",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/falcrest-reach-bank"
+    },
+    {
+      "id": "falcrest-castle-parlor-room",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/falcrest-reach-castle-parlor"
+    },
+    {
+      "id": "falcrest-fern",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/falcrestFern"
+    },
+    {
+      "id": "falcrest-reach-temple",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/falcrest-reach-temple"
+    },
+    {
+      "id": "fanaticism",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/fanaticism"
+    },
+    {
+      "id": "feather",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "items/feather"
+    },
+    {
+      "id": "feathered-cap",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/featheredCap"
+    },
+    {
+      "id": "feathered-seed",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/featheredSeed"
+    },
+    {
+      "id": "feathers",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/feather"
+    },
+    {
+      "id": "fellroot",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/fellroot"
+    },
+    {
+      "id": "fellroot-swamp",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/fellroot-swamp"
+    },
+    {
+      "id": "fellroot-swamp-hut",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/fellroot-swamp-hut"
+    },
+    {
+      "id": "fencewell-bridge",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/fencewell-bridge"
+    },
+    {
+      "id": "fencewell-fields",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/fencewell-fields"
+    },
+    {
+      "id": "fire-battlestaff",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/fireBattlestaff"
+    },
+    {
+      "id": "fire-blast",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/fireBlast"
+    },
+    {
+      "id": "fire-bolt",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/fireBolt"
+    },
+    {
+      "id": "fire-dwarf",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/fire-dwarf"
+    },
+    {
+      "id": "fire-dwarf-gloves",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/fireDwarfGloves"
+    },
+    {
+      "id": "fire-elemental",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/fire-elemental"
+    },
+    {
+      "id": "fire-orb",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/fireOrb"
+    },
+    {
+      "id": "fire-rune",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "items/fireRune"
+    },
+    {
+      "id": "fire-staff",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/fireStaff"
+    },
+    {
+      "id": "fire-strike",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/fireStrike"
+    },
+    {
+      "id": "fire-wave",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/fireWave"
+    },
+    {
+      "id": "firemaking",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "skills/firemaking"
+    },
+    {
+      "id": "firemaking-potion",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/firemakingPotion"
+    },
+    {
+      "id": "fishing",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "skills/fishing"
+    },
+    {
+      "id": "fishing-potion",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/fishingPotion"
+    },
+    {
+      "id": "fishing-rod",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/fishingRod"
+    },
+    {
+      "id": "flame-glutton",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/flameGlutton"
+    },
+    {
+      "id": "flax",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/flax"
+    },
+    {
+      "id": "fletchers-cloak",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/fletchersCloak"
+    },
+    {
+      "id": "fletchers-eye",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/fletchersEye"
+    },
+    {
+      "id": "fletching",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "skills/fletching"
+    },
+    {
+      "id": "fletching-potion",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/fletchingPotion"
+    },
+    {
+      "id": "flour-pot",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/flourPot"
+    },
+    {
+      "id": "focus",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/focus"
+    },
+    {
+      "id": "food-scraps",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/foodScraps"
+    },
+    {
+      "id": "fools-hat",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/foolsHat"
+    },
+    {
+      "id": "forbidden-magic",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/forbiddenMagic"
+    },
+    {
+      "id": "fox-hat",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/foxHat"
+    },
+    {
+      "id": "frog-on-a-stick",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/cookedFrog"
+    },
+    {
+      "id": "frostcurl",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/frostcurl"
+    },
+    {
+      "id": "frozen-orb",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/frozenOrb"
+    },
+    {
+      "id": "fur",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/fur"
+    },
+    {
+      "id": "gardeners-gloves",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/gardenersGloves"
+    },
+    {
+      "id": "gemcraft",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/gemcraft"
+    },
+    {
+      "id": "ghost",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/ghost"
+    },
+    {
+      "id": "giant-plume",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/giantPlume"
+    },
+    {
+      "id": "giant-rat",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/giant-rat"
+    },
+    {
+      "id": "giant-snake",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/giant-snake"
+    },
+    {
+      "id": "gilded-pockets",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/gildedPockets"
+    },
+    {
+      "id": "ginger",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "items/ginger"
+    },
+    {
+      "id": "glassblowing-pipe",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "entities/glassblowing-pipe"
+    },
+    {
+      "id": "gloomroot",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/gloomroot"
+    },
+    {
+      "id": "goblin",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/goblin"
+    },
+    {
+      "id": "goblin-camp",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/goblin-camp"
+    },
+    {
+      "id": "gold-amulet",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/goldAmulet"
+    },
+    {
+      "id": "gold-bar",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/goldBar"
+    },
+    {
+      "id": "gold-ore",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/goldOre"
+    },
+    {
+      "id": "golden-rod",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/goldenRod"
+    },
+    {
+      "id": "good-magic",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "skills/goodMagic"
+    },
+    {
+      "id": "good-magic-potion",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/goodMagicPotion"
+    },
+    {
+      "id": "graced-aim",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/gracedAim"
+    },
+    {
+      "id": "grain",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/grain"
+    },
+    {
+      "id": "greater-demon",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/greater-demon"
+    },
+    {
+      "id": "green-party-hat",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/greenPartyHat"
+    },
+    {
+      "id": "green-thumb",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/greenThumb"
+    },
+    {
+      "id": "gurgle",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/gurgle"
+    },
+    {
+      "id": "havendell",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/havendell"
+    },
+    {
+      "id": "havendell-dungeon",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/havendell-dungeon"
+    },
+    {
+      "id": "havendell-dungeon-road",
+      "previousDate": "2026-11-17",
+      "verifiedAgainst": "locations/customTravelMap/the-havendell-dungeon-road"
+    },
+    {
+      "id": "havendell-lair",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/havendell-lair"
+    },
+    {
+      "id": "havenfrond",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/havenfrond"
+    },
+    {
+      "id": "heartwood-bough",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/heartwoodBough"
+    },
+    {
+      "id": "heartwood-haft",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/heartwoodHaft"
+    },
+    {
+      "id": "heat-gloves",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/heatGloves"
+    },
+    {
+      "id": "herblaw",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "skills/herblaw"
+    },
+    {
+      "id": "herblaw-potion",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/herblawPotion"
+    },
+    {
+      "id": "holy-amulet",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/holyAmulet"
+    },
+    {
+      "id": "human-1",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "appearance/skin1"
+    },
+    {
+      "id": "human-2",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "appearance/skin2"
+    },
+    {
+      "id": "human-3",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "appearance/skin3"
+    },
+    {
+      "id": "human-4",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "appearance/skin4"
+    },
+    {
+      "id": "ice-cavern",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/ice-cavern"
+    },
+    {
+      "id": "ice-giant",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/ice-giant"
+    },
+    {
+      "id": "ice-warrior",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/ice-warrior"
+    },
+    {
+      "id": "igniting-shot",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/ignitingShot"
+    },
+    {
+      "id": "ill-omen",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/illOmen"
+    },
+    {
+      "id": "imp",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/imp"
+    },
+    {
+      "id": "impweed",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/impweed"
+    },
+    {
+      "id": "inner-furnace",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/innerFurnace"
+    },
+    {
+      "id": "insect-swarm",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/insect-swarm"
+    },
+    {
+      "id": "iron-bar",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/ironBar"
+    },
+    {
+      "id": "iron-gut",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/ironGut"
+    },
+    {
+      "id": "iron-ore",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/ironOre"
+    },
+    {
+      "id": "iron-pickaxe",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/ironbreakerPickaxe"
+    },
+    {
+      "id": "iron-shears",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/ironShears"
+    },
+    {
+      "id": "iskarn",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/iskarn"
+    },
+    {
+      "id": "iskarns-grip",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/iskarnsGrip"
+    },
+    {
+      "id": "jack-o-lantern",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/jackoLantern"
+    },
+    {
+      "id": "jesters-room",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/jesters-room"
+    },
+    {
+      "id": "khopesh-of-ba",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/khopeshOfBa"
+    },
+    {
+      "id": "kiln",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "entities/kiln"
+    },
+    {
+      "id": "king-onyx-dragon",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/king-onyx-dragon"
+    },
+    {
+      "id": "knightveil",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/knightveil"
+    },
+    {
+      "id": "lanterns-gift",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/lanternsGift"
+    },
+    {
+      "id": "lava-maze-entrance",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/lava-maze-entrance"
+    },
+    {
+      "id": "lava-maze-mine",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/lava-maze-mine"
+    },
+    {
+      "id": "lavabloom",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/lavabloom"
+    },
+    {
+      "id": "law-rune",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "items/lawRune"
+    },
+    {
+      "id": "leather",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/leather"
+    },
+    {
+      "id": "leather-armor",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/leatherArmor"
+    },
+    {
+      "id": "leather-boots",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/leatherBoots"
+    },
+    {
+      "id": "leather-gloves",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/leatherGloves"
+    },
+    {
+      "id": "lesser-demon",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/lesser-demon-safe"
+    },
+    {
+      "id": "lightbite",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/lightBite"
+    },
+    {
+      "id": "limpwurt-root",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/limpwurtRoot"
+    },
+    {
+      "id": "lobster",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/cookedLobster"
+    },
+    {
+      "id": "logs",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/logs"
+    },
+    {
+      "id": "lucky-paw",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/luckyPaw"
+    },
+    {
+      "id": "lucky-token",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/luckyToken"
+    },
+    {
+      "id": "magic-bow",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/magicBow"
+    },
+    {
+      "id": "magic-bow-u",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/magicBowU"
+    },
+    {
+      "id": "magic-carp",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/magicCarp"
+    },
+    {
+      "id": "magic-logs",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/magicLogs"
+    },
+    {
+      "id": "magic-staff",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/magicStaff"
+    },
+    {
+      "id": "magma-core",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/magmaCore"
+    },
+    {
+      "id": "magma-hound",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/magma-hound"
+    },
+    {
+      "id": "magma-mirror",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/magmaMirror"
+    },
+    {
+      "id": "manor-kitchen",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/manor-kitchen"
+    },
+    {
+      "id": "manta-ray",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/cookedMantaRay"
+    },
+    {
+      "id": "maple-bow",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/mapleBow"
+    },
+    {
+      "id": "maple-bow-u",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/mapleBowU"
+    },
+    {
+      "id": "maple-logs",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/mapleLogs"
+    },
+    {
+      "id": "marcels-hair-salon",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/hair-salon"
+    },
+    {
+      "id": "marshcap",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/marshcap"
+    },
+    {
+      "id": "meat",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/cookedMeat"
+    },
+    {
+      "id": "meat-pie",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/meatPie"
+    },
+    {
+      "id": "merrics-magic-shop",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/magic-shop"
+    },
+    {
+      "id": "mind-rune",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "items/mindRune"
+    },
+    {
+      "id": "mind-shard",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/mindShard"
+    },
+    {
+      "id": "mining",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "skills/mining"
+    },
+    {
+      "id": "mining-potion",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/miningPotion"
+    },
+    {
+      "id": "mithril-armor",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/mithrilArmor"
+    },
+    {
+      "id": "mithril-arrows",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/mithrilArrows"
+    },
+    {
+      "id": "mithril-arrowtips",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/mithrilArrowtips"
+    },
+    {
+      "id": "mithril-bar",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/mithrilBar"
+    },
+    {
+      "id": "mithril-dagger",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/mithrilDagger"
+    },
+    {
+      "id": "mithril-hammer",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/hellforgedHammer"
+    },
+    {
+      "id": "mithril-med-helm",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/mithrilMedHelm"
+    },
+    {
+      "id": "mithril-ore",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/mithrilOre"
+    },
+    {
+      "id": "mithril-scimitar",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/mithrilScimitar"
+    },
+    {
+      "id": "mithril-sq-shield",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/mithrilSqShield"
+    },
+    {
+      "id": "mixed-earth",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/mixedEarth"
+    },
+    {
+      "id": "molten-glass",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/moltenGlass"
+    },
+    {
+      "id": "molten-orb",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/moltenOrb"
+    },
+    {
+      "id": "molten-reflection",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/moltenReflection"
+    },
+    {
+      "id": "monk",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/monk"
+    },
+    {
+      "id": "monks-robe",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/monkRobe"
+    },
+    {
+      "id": "morvane",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/morvane"
+    },
+    {
+      "id": "moss-giant",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/moss-giant"
+    },
+    {
+      "id": "moth-lantern",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/mothLantern"
+    },
+    {
+      "id": "mothman",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/mothman"
+    },
+    {
+      "id": "mouse",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/mouse"
+    },
+    {
+      "id": "mudwright",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/mudwright"
+    },
+    {
+      "id": "mummy",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/mummy"
+    },
+    {
+      "id": "nature-rune",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "items/natureRune"
+    },
+    {
+      "id": "nervine",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/nervine"
+    },
+    {
+      "id": "orock-castle-yard",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/rock-castle-yard"
+    },
+    {
+      "id": "orock-east-mine",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/east-rock-mine"
+    },
+    {
+      "id": "orock-graveyard",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/the-graveyard"
+    },
+    {
+      "id": "orock-sewers",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/rock-sewers"
+    },
+    {
+      "id": "orock-sewers-road",
+      "previousDate": "2026-11-17",
+      "verifiedAgainst": "locations/customTravelMap/the-rock-sewers-road"
+    },
+    {
+      "id": "orock-west",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/rock-west"
+    },
+    {
+      "id": "oak-bow",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/oakBow"
+    },
+    {
+      "id": "oak-bow-u",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/oakBowU"
+    },
+    {
+      "id": "oak-logs",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/oakLogs"
+    },
+    {
+      "id": "old-dwarven-tunnels",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/dwarven-tunnels"
+    },
+    {
+      "id": "old-rod",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/oldRod"
+    },
+    {
+      "id": "onyx-cape",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/onyxCape"
+    },
+    {
+      "id": "oracle-sage",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/oracleSage"
+    },
+    {
+      "id": "oracles-village",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/oracles-village"
+    },
+    {
+      "id": "paralyze-monster",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/paralyzeMonster"
+    },
+    {
+      "id": "parry",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/parry"
+    },
+    {
+      "id": "patronage",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/patronage"
+    },
+    {
+      "id": "peach-long-hair",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "appearance/longPeach"
+    },
+    {
+      "id": "peach-medium-hair",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "appearance/mediumPeach"
+    },
+    {
+      "id": "peach-pomp-hair",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "appearance/pompPeach"
+    },
+    {
+      "id": "peach-ponytail",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "appearance/ponytailPeach"
+    },
+    {
+      "id": "peach-short-hair",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "appearance/shortPeach"
+    },
+    {
+      "id": "penance",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/penance"
+    },
+    {
+      "id": "pet-map-beatrix",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/petMapBeatrix"
+    },
+    {
+      "id": "pet-map-biscuit",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/petMapBiscuit"
+    },
+    {
+      "id": "pet-map-bog",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/petMapBog"
+    },
+    {
+      "id": "pet-map-cinder",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/petMapCinder"
+    },
+    {
+      "id": "pet-map-clement",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/petMapClement"
+    },
+    {
+      "id": "pet-map-fibs",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/petMapFibs"
+    },
+    {
+      "id": "pet-map-golem-core",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/petMapGolemCore"
+    },
+    {
+      "id": "pet-map-hilda",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/petMapHilda"
+    },
+    {
+      "id": "pet-map-hubble",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/petMapHubble"
+    },
+    {
+      "id": "pet-map-merlin",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/petMapMerlin"
+    },
+    {
+      "id": "pet-map-otter",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/petMapOtter"
+    },
+    {
+      "id": "pet-map-peace-moth",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/petMapPeaceMoth"
+    },
+    {
+      "id": "pet-map-pebble",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/petMapPebble"
+    },
+    {
+      "id": "pet-map-pickles",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/petMapPickles"
+    },
+    {
+      "id": "pet-map-quill",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/petMapQuill"
+    },
+    {
+      "id": "pet-map-riddle",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/petMapRiddle"
+    },
+    {
+      "id": "pet-map-sage",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/petMapSage"
+    },
+    {
+      "id": "pet-map-scales",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/petMapScales"
+    },
+    {
+      "id": "pet-map-scoop",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/petMapScoop"
+    },
+    {
+      "id": "pet-map-smudge",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/petMapSmudge"
+    },
+    {
+      "id": "pet-map-stitch",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/petMapStitch"
+    },
+    {
+      "id": "pet-map-stump",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/petMapStump"
+    },
+    {
+      "id": "pet-map-tinderling",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/petMapTinderling"
+    },
+    {
+      "id": "pet-map-winkle",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/petMapWinkle"
+    },
+    {
+      "id": "pets",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "pets + acquisition activities"
+    },
+    {
+      "id": "pie-dish",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "items/pieDish"
+    },
+    {
+      "id": "piety",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "skills/piety"
+    },
+    {
+      "id": "piety-potion",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/pietyPotion"
+    },
+    {
+      "id": "pit-guardian",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/pit-guardian"
+    },
+    {
+      "id": "plume-catcher",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/plumeCatcher"
+    },
+    {
+      "id": "pot",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "items/pot"
+    },
+    {
+      "id": "priest-robe",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/priestRobe"
+    },
+    {
+      "id": "progrite-2h-sword",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/progrite2hSword"
+    },
+    {
+      "id": "progrite-armor",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/progriteArmor"
+    },
+    {
+      "id": "progrite-arrows",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/progriteArrows"
+    },
+    {
+      "id": "progrite-arrowtips",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/progriteArrowtips"
+    },
+    {
+      "id": "progrite-bar",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/progriteBar"
+    },
+    {
+      "id": "progrite-dagger",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/progriteDagger"
+    },
+    {
+      "id": "progrite-full-helm",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/progriteFullHelm"
+    },
+    {
+      "id": "progrite-med-helm",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/progriteMedHelm"
+    },
+    {
+      "id": "progrite-ore",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/progriteOre"
+    },
+    {
+      "id": "progrite-scimitar",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/progriteScimitar"
+    },
+    {
+      "id": "progrite-sq-shield",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/progriteSqShield"
+    },
+    {
+      "id": "protector-of-progryn",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/protectorOfProgryn"
+    },
+    {
+      "id": "pulverize-iron",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/pulverizeIron"
+    },
+    {
+      "id": "purple-party-hat",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/purplePartyHat"
+    },
+    {
+      "id": "pyrax",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/pyrax"
+    },
+    {
+      "id": "pyreshell-shield",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/pyreshellShield"
+    },
+    {
+      "id": "pyreshell-ward",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/pyreshellWard"
+    },
+    {
+      "id": "quench",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/quench"
+    },
+    {
+      "id": "quick-hex",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/quickHex"
+    },
+    {
+      "id": "ras-splinter",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/rasSplinter"
+    },
+    {
+      "id": "ranged",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "skills/ranged"
+    },
+    {
+      "id": "ranged-potion",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/rangedPotion"
+    },
+    {
+      "id": "rapid-fire",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/rapidFire"
+    },
+    {
+      "id": "rapid-heal",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/rapidHeal"
+    },
+    {
+      "id": "raw-chicken",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/rawChicken"
+    },
+    {
+      "id": "raw-frog",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/rawFrog"
+    },
+    {
+      "id": "raw-lobster",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/rawLobster"
+    },
+    {
+      "id": "raw-manta-ray",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/rawMantaRay"
+    },
+    {
+      "id": "raw-meat",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/rawMeat"
+    },
+    {
+      "id": "raw-pyreshell",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/rawPyreshell"
+    },
+    {
+      "id": "raw-salmon",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/rawSalmon"
+    },
+    {
+      "id": "raw-sardine",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/rawSardine"
+    },
+    {
+      "id": "raw-shark",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/rawShark"
+    },
+    {
+      "id": "raw-shrimp",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/rawShrimp"
+    },
+    {
+      "id": "raw-swordfish",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/rawSwordfish"
+    },
+    {
+      "id": "raw-trout",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/rawTrout"
+    },
+    {
+      "id": "red-party-hat",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/redPartyHat"
+    },
+    {
+      "id": "redberries",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "items/redberries"
+    },
+    {
+      "id": "redberry-pie",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/redberryPie"
+    },
+    {
+      "id": "ring-of-gluttony",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/ringOfGluttony"
+    },
+    {
+      "id": "royal-attire",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/clothesRoyal"
+    },
+    {
+      "id": "royal-cape",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/royalCape"
+    },
+    {
+      "id": "rubber-body",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/rubberBody"
+    },
+    {
+      "id": "rubber-boots",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/rubberBoots"
+    },
+    {
+      "id": "ruby",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/cutRuby"
+    },
+    {
+      "id": "ruby-amulet",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/rubyAmulet"
+    },
+    {
+      "id": "rusty-coin",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/rustyCoin"
+    },
+    {
+      "id": "sacred-march",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/sacredMarch"
+    },
+    {
+      "id": "sacred-rune",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/sacredRune"
+    },
+    {
+      "id": "sacred-strike",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/sacredStrike"
+    },
+    {
+      "id": "salmon",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/cookedSalmon"
+    },
+    {
+      "id": "salt-cure",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/saltCure"
+    },
+    {
+      "id": "salted-mitts",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/saltedMitts"
+    },
+    {
+      "id": "sand",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/sand"
+    },
+    {
+      "id": "sandworm",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/sandworm"
+    },
+    {
+      "id": "sanglewood-staff",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/sanglewoodStaff"
+    },
+    {
+      "id": "sanguine-boots",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/sanguineBoots"
+    },
+    {
+      "id": "sanguine-harvest",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/sanguineHarvest"
+    },
+    {
+      "id": "sapphire",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/cutSapphire"
+    },
+    {
+      "id": "sapphire-amulet",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/sapphireAmulet"
+    },
+    {
+      "id": "sardine",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/cookedSardine"
+    },
+    {
+      "id": "scarab-cache",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/scarabCache"
+    },
+    {
+      "id": "scarab-satchel",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/scarabSatchel"
+    },
+    {
+      "id": "scarabs-feast",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/scarabsFeast"
+    },
+    {
+      "id": "scarabs-plea",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/scarabsPlea"
+    },
+    {
+      "id": "scorched-coin",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/scorchedCoin"
+    },
+    {
+      "id": "scout-uniform",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/clothesScout"
+    },
+    {
+      "id": "seaweed",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "items/seaweed"
+    },
+    {
+      "id": "serpent-quiver",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/serpentQuiver"
+    },
+    {
+      "id": "serpents-return",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/serpentsReturn"
+    },
+    {
+      "id": "serpentleaf",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/serpentleaf"
+    },
+    {
+      "id": "sewer-crocodile",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/sewer-crocodile"
+    },
+    {
+      "id": "shark",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/cookedShark"
+    },
+    {
+      "id": "shell-of-ka",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/shellOfKa"
+    },
+    {
+      "id": "shell-pockets",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/shellPockets"
+    },
+    {
+      "id": "shepherd",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/shepherd"
+    },
+    {
+      "id": "shield-wall",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/shieldWall"
+    },
+    {
+      "id": "shrimp",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/cookedShrimp"
+    },
+    {
+      "id": "silver-bar",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/silverBar"
+    },
+    {
+      "id": "silver-ore",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/silverOre"
+    },
+    {
+      "id": "skeleton",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/skeleton"
+    },
+    {
+      "id": "skull-shield",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/skullShield"
+    },
+    {
+      "id": "slime-torso",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/slimeTorso"
+    },
+    {
+      "id": "slimelet",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/slimelet"
+    },
+    {
+      "id": "small-coin-pouch",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/smallCoinPouch"
+    },
+    {
+      "id": "smelting",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "entities/furnace"
+    },
+    {
+      "id": "smithing",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "skills/smithing"
+    },
+    {
+      "id": "smithing-potion",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/smithingPotion"
+    },
+    {
+      "id": "snail-shell",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/snailShell"
+    },
+    {
+      "id": "snake",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/snake"
+    },
+    {
+      "id": "snake-eggs",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/snakeEggs"
+    },
+    {
+      "id": "snakeskin-scales",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/snakeskinScales"
+    },
+    {
+      "id": "snape-grass",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "items/snapeGrass"
+    },
+    {
+      "id": "sniper",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/sniper"
+    },
+    {
+      "id": "soda-ash",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/sodaAsh"
+    },
+    {
+      "id": "soft-landing",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/softLanding"
+    },
+    {
+      "id": "solace-glasshouse",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/solace-glasshouse"
+    },
+    {
+      "id": "solace-shoals",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/solace-shoals"
+    },
+    {
+      "id": "sorcerers-tower",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/sorcerers-tower"
+    },
+    {
+      "id": "soul-harvest",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/soulHarvest"
+    },
+    {
+      "id": "sour-stomach",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/sourStomach"
+    },
+    {
+      "id": "spell-echo",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/spellEcho"
+    },
+    {
+      "id": "spider-silk",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/spiderSilk"
+    },
+    {
+      "id": "spirit-rune",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/spiritRune"
+    },
+    {
+      "id": "staff",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/staff"
+    },
+    {
+      "id": "steady-aim",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/steadyAim"
+    },
+    {
+      "id": "steel-armor",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/steelArmor"
+    },
+    {
+      "id": "steel-arrows",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/steelArrows"
+    },
+    {
+      "id": "steel-arrowtips",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/steelArrowtips"
+    },
+    {
+      "id": "steel-bar",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/steelBar"
+    },
+    {
+      "id": "steel-dagger",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/steelDagger"
+    },
+    {
+      "id": "steel-full-helm",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/steelFullHelm"
+    },
+    {
+      "id": "steel-med-helm",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/steelMedHelm"
+    },
+    {
+      "id": "steel-scimitar",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/steelScimitar"
+    },
+    {
+      "id": "steel-shovel",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/shovel"
+    },
+    {
+      "id": "steel-shovel-head",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/shovelHead"
+    },
+    {
+      "id": "steel-sq-shield",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/steelSqShield"
+    },
+    {
+      "id": "stoneskin",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/stoneskin"
+    },
+    {
+      "id": "strength",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "skills/strength"
+    },
+    {
+      "id": "strength-potion",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/strengthPotion"
+    },
+    {
+      "id": "summer-outfit",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/clothesSummer"
+    },
+    {
+      "id": "super-attack-potion",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/superAttackPotion"
+    },
+    {
+      "id": "super-cooking-potion",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/superCookingPotion"
+    },
+    {
+      "id": "super-crafting-potion",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/superCraftingPotion"
+    },
+    {
+      "id": "super-defense-potion",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/superDefensePotion"
+    },
+    {
+      "id": "super-evil-magic-potion",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/superEvilMagicPotion"
+    },
+    {
+      "id": "super-firemaking-potion",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/superFiremakingPotion"
+    },
+    {
+      "id": "super-fishing-potion",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/superFishingPotion"
+    },
+    {
+      "id": "super-fletching-potion",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/superFletchingPotion"
+    },
+    {
+      "id": "super-good-magic-potion",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/superGoodMagicPotion"
+    },
+    {
+      "id": "super-herblaw-potion",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/superHerblawPotion"
+    },
+    {
+      "id": "super-mining-potion",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/superMiningPotion"
+    },
+    {
+      "id": "super-piety-potion",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/superPietyPotion"
+    },
+    {
+      "id": "super-ranged-potion",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/superRangedPotion"
+    },
+    {
+      "id": "super-smithing-potion",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/superSmithingPotion"
+    },
+    {
+      "id": "super-strength-potion",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/superStrengthPotion"
+    },
+    {
+      "id": "super-woodcutting-potion",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/superWoodcuttingPotion"
+    },
+    {
+      "id": "sweet-tooth",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/sweetTooth"
+    },
+    {
+      "id": "swift-sands",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/swiftSands"
+    },
+    {
+      "id": "swordfish",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/cookedSwordfish"
+    },
+    {
+      "id": "telegrab-loot",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/telegrabLoot"
+    },
+    {
+      "id": "telekinetic-gloves",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/telekineticGloves"
+    },
+    {
+      "id": "the-emberpit",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/the-emberpit"
+    },
+    {
+      "id": "the-road",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/the-road"
+    },
+    {
+      "id": "the-sanctum",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/havendell-sanctum"
+    },
+    {
+      "id": "the-sump",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/the-sump"
+    },
+    {
+      "id": "the-temple-road",
+      "previousDate": "2026-11-17",
+      "verifiedAgainst": "locations/customTravelMap/the-temple-road"
+    },
+    {
+      "id": "thick-skin",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/thickSkin"
+    },
+    {
+      "id": "thread",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "items/thread"
+    },
+    {
+      "id": "til-death-do-us-part",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/tilDeathDoUsPart"
+    },
+    {
+      "id": "timber-oracle",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/timberOracle"
+    },
+    {
+      "id": "item-time-crystal",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/timeCrystal"
+    },
+    {
+      "id": "tin-ore",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/tinOre"
+    },
+    {
+      "id": "titan-scorpion",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/giant-scorpion"
+    },
+    {
+      "id": "titanium-ring",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/titaniumRing"
+    },
+    {
+      "id": "tomb-sorcerer",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/tomb-sorcerer"
+    },
+    {
+      "id": "torch-of-pyrax",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/torchOfPyrax"
+    },
+    {
+      "id": "tough-arrows",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/toughArrows"
+    },
+    {
+      "id": "trout",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/cookedTrout"
+    },
+    {
+      "id": "turkey",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/turkey"
+    },
+    {
+      "id": "uncooked-apple-pie",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/uncookedApplePie"
+    },
+    {
+      "id": "uncooked-meat-pie",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/uncookedMeatPie"
+    },
+    {
+      "id": "uncooked-redberry-pie",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/uncookedRedberryPie"
+    },
+    {
+      "id": "uncut-diamond",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/uncutDiamond"
+    },
+    {
+      "id": "uncut-emerald",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/uncutEmerald"
+    },
+    {
+      "id": "uncut-ruby",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/uncutRuby"
+    },
+    {
+      "id": "uncut-sapphire",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/uncutSapphire"
+    },
+    {
+      "id": "unfired-pie-dish",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/unfiredPieDish"
+    },
+    {
+      "id": "unfired-pot",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/unfiredPot"
+    },
+    {
+      "id": "unpowered-orb",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/unpoweredOrb"
+    },
+    {
+      "id": "unusual-fools-hat",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/foolsHatUnusual"
+    },
+    {
+      "id": "vendor",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "fresh shop/service extraction"
+    },
+    {
+      "id": "venom-sac",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/venomSac"
+    },
+    {
+      "id": "vial",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/vial"
+    },
+    {
+      "id": "vial-of-poison",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/vialOfPoison"
+    },
+    {
+      "id": "vial-of-water",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/vialOfWater"
+    },
+    {
+      "id": "viking-village",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/viking-village"
+    },
+    {
+      "id": "vulcanus",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/vulcanus"
+    },
+    {
+      "id": "water-bucket",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/waterBucket"
+    },
+    {
+      "id": "wedding-band",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/weddingBand"
+    },
+    {
+      "id": "white-party-hat",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/whitePartyHat"
+    },
+    {
+      "id": "wicked-monastery",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/wicked-monastery"
+    },
+    {
+      "id": "wickedwort",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/wickedwort"
+    },
+    {
+      "id": "willow-bow",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/willowBow"
+    },
+    {
+      "id": "willow-bow-u",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/willowBowU"
+    },
+    {
+      "id": "willow-logs",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/willowLogs"
+    },
+    {
+      "id": "wind-blast",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/windBlast"
+    },
+    {
+      "id": "wind-bolt",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/windBolt"
+    },
+    {
+      "id": "wind-strike",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/windStrike"
+    },
+    {
+      "id": "wind-wave",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "abilities/windWave"
+    },
+    {
+      "id": "wizards-hat",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/wizardsHatBlue"
+    },
+    {
+      "id": "wizards-robes",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/wizardsRobe"
+    },
+    {
+      "id": "wizards-tower",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/wizards-tower"
+    },
+    {
+      "id": "woodcutting",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "skills/woodcutting"
+    },
+    {
+      "id": "woodcutting-potion",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/woodcuttingPotion"
+    },
+    {
+      "id": "wool",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/wool"
+    },
+    {
+      "id": "yellow-party-hat",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/yellowPartyHat"
+    },
+    {
+      "id": "yew-bow",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/yewBow"
+    },
+    {
+      "id": "yew-bow-u",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/yewBowU"
+    },
+    {
+      "id": "yew-logs",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/yewLogs"
+    },
+    {
+      "id": "bazaar-invite",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/bazaarInvite"
+    },
+    {
+      "id": "pet-map-amber",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/petMapAmber"
+    },
+    {
+      "id": "pet-map-chia",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/petMapChia"
+    },
+    {
+      "id": "pet-map-crumpet",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/petMapCrumpet"
+    },
+    {
+      "id": "pet-map-ember",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/petMapEmber"
+    },
+    {
+      "id": "pet-map-gloop",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/petMapGloop"
+    },
+    {
+      "id": "pet-map-greta",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/petMapGreta"
+    },
+    {
+      "id": "pet-map-mercy",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/petMapMercy"
+    },
+    {
+      "id": "pet-map-mossy",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/petMapMossy"
+    },
+    {
+      "id": "pet-map-murk",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/petMapMurk"
+    },
+    {
+      "id": "pet-map-sandy",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/petMapSandy"
+    },
+    {
+      "id": "pet-map-scribble",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/petMapScribble"
+    },
+    {
+      "id": "rodent-pelt",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/rodentPelt"
+    },
+    {
+      "id": "ticket-to-progryn",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "items/ticketToProgryn"
+    },
+    {
+      "id": "training-fishing-rod",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/trainingFishingRod"
+    },
+    {
+      "id": "training-pickaxe",
+      "previousDate": "2026-11-24",
+      "verifiedAgainst": "items/trainingPickaxe"
+    },
+    {
+      "id": "tutabay-atoll",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "locations/tutabay-atoll"
+    },
+    {
+      "id": "island-rodent",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "foes/island-rodent"
+    },
+    {
+      "id": "pet-amber",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "pets/petAmber"
+    },
+    {
+      "id": "pet-beatrix",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "pets/petBeatrix"
+    },
+    {
+      "id": "pet-biscuit",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "pets/petBiscuit"
+    },
+    {
+      "id": "pet-blue-lobster",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "pets/petBlueLobster"
+    },
+    {
+      "id": "pet-bog",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "pets/petBog"
+    },
+    {
+      "id": "pet-chia",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "pets/petChia"
+    },
+    {
+      "id": "pet-cinder",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "pets/petCinder"
+    },
+    {
+      "id": "pet-clement",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "pets/petClement"
+    },
+    {
+      "id": "pet-crumpet",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "pets/petCrumpet"
+    },
+    {
+      "id": "pet-ember",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "pets/petEmber"
+    },
+    {
+      "id": "pet-fibs",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "pets/petFibs"
+    },
+    {
+      "id": "pet-gloop",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "pets/petGloop"
+    },
+    {
+      "id": "pet-golem-core",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "pets/petGolemCore"
+    },
+    {
+      "id": "pet-greta",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "pets/petGreta"
+    },
+    {
+      "id": "pet-hilda",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "pets/petHilda"
+    },
+    {
+      "id": "pet-hubble",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "pets/petHubble"
+    },
+    {
+      "id": "pet-mercy",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "pets/petMercy"
+    },
+    {
+      "id": "pet-merlin",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "pets/petMerlin"
+    },
+    {
+      "id": "pet-mossy",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "pets/petMossy"
+    },
+    {
+      "id": "pet-murk",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "pets/petMurk"
+    },
+    {
+      "id": "pet-otter",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "pets/petOtter"
+    },
+    {
+      "id": "pet-peace-moth",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "pets/petPeaceMoth"
+    },
+    {
+      "id": "pet-pebble",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "pets/petPebble"
+    },
+    {
+      "id": "pet-pickles",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "pets/petPickles"
+    },
+    {
+      "id": "pet-quill",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "pets/petQuill"
+    },
+    {
+      "id": "pet-riddle",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "pets/petRiddle"
+    },
+    {
+      "id": "pet-sage",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "pets/petSage"
+    },
+    {
+      "id": "pet-sandy",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "pets/petSandy"
+    },
+    {
+      "id": "pet-scales",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "pets/petScales"
+    },
+    {
+      "id": "pet-scoop",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "pets/petScoop"
+    },
+    {
+      "id": "pet-scribble",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "pets/petScribble"
+    },
+    {
+      "id": "pet-smudge",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "pets/petSmudge"
+    },
+    {
+      "id": "pet-stitch",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "pets/petStitch"
+    },
+    {
+      "id": "pet-stump",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "pets/petStump"
+    },
+    {
+      "id": "pet-tinderling",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "pets/petTinderling"
+    },
+    {
+      "id": "pet-winkle",
+      "previousDate": "2026-11-19",
+      "verifiedAgainst": "pets/petWinkle"
+    },
+    {
+      "id": "shop-avas-cookery",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "verified supplier/avasCookery"
+    },
+    {
+      "id": "vendor-glovecrafter",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "verified supplier/glovecrafter"
+    },
+    {
+      "id": "exchange-bloodied-chest",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "verified supplier/bloodied-chest"
+    },
+    {
+      "id": "shop-braffs-staves",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "verified supplier/braffsStaves"
+    },
+    {
+      "id": "vendor-brother-alep",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "verified supplier/brother-alep"
+    },
+    {
+      "id": "shop-brother-eustace",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "verified supplier/brotherEustaceShop"
+    },
+    {
+      "id": "vendor-brother-pela",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "verified supplier/brother-pela"
+    },
+    {
+      "id": "shop-general-store",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "verified supplier/generalStore"
+    },
+    {
+      "id": "shop-germairs-clads",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "verified supplier/germairsClads"
+    },
+    {
+      "id": "vendor-hadley",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "verified supplier/hadley"
+    },
+    {
+      "id": "vendor-hide-tanner",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "verified supplier/hide-tanner"
+    },
+    {
+      "id": "shop-jaciens",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "verified supplier/jaciensSupplies"
+    },
+    {
+      "id": "shop-joans-garments",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "verified supplier/joansGarments"
+    },
+    {
+      "id": "vendor-lucille",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "verified supplier/lucille"
+    },
+    {
+      "id": "vendor-hair-stylist",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "verified supplier/hair-stylist"
+    },
+    {
+      "id": "shop-merrics-magic",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "verified supplier/merricsMagic"
+    },
+    {
+      "id": "vendor-mork",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "verified supplier/mork"
+    },
+    {
+      "id": "shop-fishing-gear-shop",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "verified supplier/fishingGearShop"
+    },
+    {
+      "id": "vendor-otis",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "verified supplier/otis"
+    },
+    {
+      "id": "shop-rodrigos-arrows",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "verified supplier/rodrigosArrows"
+    },
+    {
+      "id": "exchange-rusty-chest",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "verified supplier/rusty-chest"
+    },
+    {
+      "id": "exchange-scorched-chest",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "verified supplier/scorched-chest"
+    },
+    {
+      "id": "vendor-sir-bratley",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "verified supplier/sir-bratley"
+    },
+    {
+      "id": "vendor-sirocco",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "verified supplier/sirocco"
+    },
+    {
+      "id": "vendor-thomas",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "verified supplier/thomas"
+    },
+    {
+      "id": "vendor-thorgrim",
+      "previousDate": "2026-11-20",
+      "verifiedAgainst": "verified supplier/thorgrim"
+    },
+    {
+      "id": "achievement-milestone-first-weapon",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/milestone-first-weapon"
+    },
+    {
+      "id": "achievement-milestone-journey-begins",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/milestone-journey-begins"
+    },
+    {
+      "id": "achievement-milestone-first-ability",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/milestone-first-ability"
+    },
+    {
+      "id": "achievement-milestone-expert",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/milestone-expert"
+    },
+    {
+      "id": "achievement-mastery-mouse",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/mastery-mouse"
+    },
+    {
+      "id": "achievement-mastery-chicken",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/mastery-chicken"
+    },
+    {
+      "id": "achievement-mastery-giant-rat",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/mastery-giant-rat"
+    },
+    {
+      "id": "achievement-mastery-cow",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/mastery-cow"
+    },
+    {
+      "id": "achievement-mastery-imp",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/mastery-imp"
+    },
+    {
+      "id": "achievement-mastery-insect-swarm",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/mastery-insect-swarm"
+    },
+    {
+      "id": "achievement-mastery-giant-scorpion",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/mastery-giant-scorpion"
+    },
+    {
+      "id": "achievement-mastery-goblin",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/mastery-goblin"
+    },
+    {
+      "id": "achievement-mastery-snake",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/mastery-snake"
+    },
+    {
+      "id": "achievement-mastery-monk",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/mastery-monk"
+    },
+    {
+      "id": "achievement-mastery-crocodile",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/mastery-crocodile"
+    },
+    {
+      "id": "achievement-mastery-skeleton",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/mastery-skeleton"
+    },
+    {
+      "id": "achievement-mastery-cave-slime",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/mastery-cave-slime"
+    },
+    {
+      "id": "achievement-mastery-bear",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/mastery-bear"
+    },
+    {
+      "id": "achievement-mastery-ghost",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/mastery-ghost"
+    },
+    {
+      "id": "achievement-mastery-fire-dwarf",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/mastery-fire-dwarf"
+    },
+    {
+      "id": "achievement-mastery-mummy",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/mastery-mummy"
+    },
+    {
+      "id": "achievement-mastery-black-knight",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/mastery-black-knight"
+    },
+    {
+      "id": "achievement-mastery-moss-giant",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/mastery-moss-giant"
+    },
+    {
+      "id": "achievement-mastery-giant-snake",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/mastery-giant-snake"
+    },
+    {
+      "id": "achievement-mastery-ice-warrior",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/mastery-ice-warrior"
+    },
+    {
+      "id": "achievement-mastery-pit-guardian",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/mastery-pit-guardian"
+    },
+    {
+      "id": "achievement-mastery-fire-elemental",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/mastery-fire-elemental"
+    },
+    {
+      "id": "achievement-mastery-corrupted-druid",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/mastery-corrupted-druid"
+    },
+    {
+      "id": "achievement-mastery-ice-giant",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/mastery-ice-giant"
+    },
+    {
+      "id": "achievement-mastery-tomb-sorcerer",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/mastery-tomb-sorcerer"
+    },
+    {
+      "id": "achievement-mastery-druid-warrior",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/mastery-druid-warrior"
+    },
+    {
+      "id": "achievement-mastery-lesser-demon",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/mastery-lesser-demon"
+    },
+    {
+      "id": "achievement-mastery-mothman",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/mastery-mothman"
+    },
+    {
+      "id": "achievement-mastery-cockatrice",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/mastery-cockatrice"
+    },
+    {
+      "id": "achievement-mastery-sandworm",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/mastery-sandworm"
+    },
+    {
+      "id": "achievement-mastery-turkey",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/mastery-turkey"
+    },
+    {
+      "id": "achievement-mastery-king-onyx-dragon",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/mastery-king-onyx-dragon"
+    },
+    {
+      "id": "achievement-mastery-morvane",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/mastery-morvane"
+    },
+    {
+      "id": "achievement-mastery-gurgle",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/mastery-gurgle"
+    },
+    {
+      "id": "achievement-collection-lucky-paw",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/collection-lucky-paw"
+    },
+    {
+      "id": "achievement-collection-wizards-hat-blue",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/collection-wizards-hat-blue"
+    },
+    {
+      "id": "achievement-collection-titanium-ring",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/collection-titanium-ring"
+    },
+    {
+      "id": "achievement-collection-scarab-satchel",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/collection-scarab-satchel"
+    },
+    {
+      "id": "achievement-collection-blue-flame",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/collection-blue-flame"
+    },
+    {
+      "id": "achievement-collection-fire-dwarf-gloves",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/collection-fire-dwarf-gloves"
+    },
+    {
+      "id": "achievement-collection-black-armor",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/collection-black-armor"
+    },
+    {
+      "id": "achievement-collection-black-full-helm",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/collection-black-full-helm"
+    },
+    {
+      "id": "achievement-collection-black-2h-sword",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/collection-black-2h-sword"
+    },
+    {
+      "id": "achievement-collection-bluegold-axe",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/collection-bluegold-axe"
+    },
+    {
+      "id": "achievement-collection-salted-mitts",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/collection-salted-mitts"
+    },
+    {
+      "id": "achievement-collection-shell-of-ka",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/collection-shell-of-ka"
+    },
+    {
+      "id": "achievement-collection-telekinetic-gloves",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/collection-telekinetic-gloves"
+    },
+    {
+      "id": "achievement-collection-moth-lantern",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/collection-moth-lantern"
+    },
+    {
+      "id": "achievement-collection-jacko-lantern",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/collection-jacko-lantern"
+    },
+    {
+      "id": "achievement-collection-explorers-hat",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/collection-explorers-hat"
+    },
+    {
+      "id": "achievement-collection-magma-mirror",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/collection-magma-mirror"
+    },
+    {
+      "id": "achievement-collection-blink-bone",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/collection-blink-bone"
+    },
+    {
+      "id": "achievement-collection-khopesh-of-ba",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/collection-khopesh-of-ba"
+    },
+    {
+      "id": "achievement-collection-scarab-cache",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/collection-scarab-cache"
+    },
+    {
+      "id": "achievement-collection-ring-of-gluttony",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/collection-ring-of-gluttony"
+    },
+    {
+      "id": "achievement-collection-progrite-2h-sword",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/collection-progrite-2h-sword"
+    },
+    {
+      "id": "achievement-ability-wind-strike",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-wind-strike"
+    },
+    {
+      "id": "achievement-ability-fire-strike",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-fire-strike"
+    },
+    {
+      "id": "achievement-ability-wind-bolt",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-wind-bolt"
+    },
+    {
+      "id": "achievement-ability-fire-bolt",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-fire-bolt"
+    },
+    {
+      "id": "achievement-ability-wind-blast",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-wind-blast"
+    },
+    {
+      "id": "achievement-ability-fire-blast",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-fire-blast"
+    },
+    {
+      "id": "achievement-ability-wind-wave",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-wind-wave"
+    },
+    {
+      "id": "achievement-ability-fire-wave",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-fire-wave"
+    },
+    {
+      "id": "achievement-ability-thick-skin",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-thick-skin"
+    },
+    {
+      "id": "achievement-ability-burst-of-strength",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-burst-of-strength"
+    },
+    {
+      "id": "achievement-ability-clarity-of-thought",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-clarity-of-thought"
+    },
+    {
+      "id": "achievement-ability-rapid-heal",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-rapid-heal"
+    },
+    {
+      "id": "achievement-ability-paralyze-monster",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-paralyze-monster"
+    },
+    {
+      "id": "achievement-ability-baker",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-baker"
+    },
+    {
+      "id": "achievement-ability-shepherd",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-shepherd"
+    },
+    {
+      "id": "achievement-ability-light-bite",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-light-bite"
+    },
+    {
+      "id": "achievement-ability-plume-catcher",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-plume-catcher"
+    },
+    {
+      "id": "achievement-ability-mudwright",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-mudwright"
+    },
+    {
+      "id": "achievement-ability-timber-oracle",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-timber-oracle"
+    },
+    {
+      "id": "achievement-ability-drosswork",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-drosswork"
+    },
+    {
+      "id": "achievement-ability-mixed-earth",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-mixed-earth"
+    },
+    {
+      "id": "achievement-ability-pulverize-iron",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-pulverize-iron"
+    },
+    {
+      "id": "achievement-ability-green-thumb",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-green-thumb"
+    },
+    {
+      "id": "achievement-ability-salt-cure",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-salt-cure"
+    },
+    {
+      "id": "achievement-ability-flame-glutton",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-flame-glutton"
+    },
+    {
+      "id": "achievement-ability-coal-keeper",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-coal-keeper"
+    },
+    {
+      "id": "achievement-ability-conserve-fire",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-conserve-fire"
+    },
+    {
+      "id": "achievement-ability-conserve-air",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-conserve-air"
+    },
+    {
+      "id": "achievement-ability-quick-hex",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-quick-hex"
+    },
+    {
+      "id": "achievement-ability-focus",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-focus"
+    },
+    {
+      "id": "achievement-ability-stoneskin",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-stoneskin"
+    },
+    {
+      "id": "achievement-ability-steady-aim",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-steady-aim"
+    },
+    {
+      "id": "achievement-ability-tough-arrows",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-tough-arrows"
+    },
+    {
+      "id": "achievement-ability-at-any-cost",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-at-any-cost"
+    },
+    {
+      "id": "achievement-ability-shell-pockets",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-shell-pockets"
+    },
+    {
+      "id": "achievement-ability-sacred-march",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-sacred-march"
+    },
+    {
+      "id": "achievement-ability-iron-gut",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-iron-gut"
+    },
+    {
+      "id": "achievement-ability-sweet-tooth",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-sweet-tooth"
+    },
+    {
+      "id": "achievement-ability-sour-stomach",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-sour-stomach"
+    },
+    {
+      "id": "achievement-ability-soft-landing",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-soft-landing"
+    },
+    {
+      "id": "achievement-ability-rubber-body",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-rubber-body"
+    },
+    {
+      "id": "achievement-ability-graced-aim",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-graced-aim"
+    },
+    {
+      "id": "achievement-ability-sniper",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-sniper"
+    },
+    {
+      "id": "achievement-ability-bounty-hook",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-bounty-hook"
+    },
+    {
+      "id": "achievement-ability-shield-wall",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-shield-wall"
+    },
+    {
+      "id": "achievement-ability-gemcraft",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-gemcraft"
+    },
+    {
+      "id": "achievement-ability-berserk",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-berserk"
+    },
+    {
+      "id": "achievement-ability-gilded-pockets",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-gilded-pockets"
+    },
+    {
+      "id": "achievement-ability-telegrab-loot",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-telegrab-loot"
+    },
+    {
+      "id": "achievement-ability-lanterns-gift",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-lanterns-gift"
+    },
+    {
+      "id": "achievement-ability-ras-splinter",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-ras-splinter"
+    },
+    {
+      "id": "achievement-ability-quench",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-quench"
+    },
+    {
+      "id": "achievement-ability-dread-aura",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-dread-aura"
+    },
+    {
+      "id": "achievement-ability-cursed-strength",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-cursed-strength"
+    },
+    {
+      "id": "achievement-ability-parry",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-parry"
+    },
+    {
+      "id": "achievement-ability-scarabs-feast",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-scarabs-feast"
+    },
+    {
+      "id": "achievement-ability-scarabs-plea",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-scarabs-plea"
+    },
+    {
+      "id": "achievement-ability-pyreshell-ward",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-pyreshell-ward"
+    },
+    {
+      "id": "achievement-ability-molten-reflection",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-molten-reflection"
+    },
+    {
+      "id": "achievement-ability-dark-twist",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-dark-twist"
+    },
+    {
+      "id": "achievement-ability-ill-omen",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-ill-omen"
+    },
+    {
+      "id": "achievement-ability-sanguine-harvest",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-sanguine-harvest"
+    },
+    {
+      "id": "achievement-ability-empowered-mind",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-empowered-mind"
+    },
+    {
+      "id": "achievement-ability-chaos-conduit",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-chaos-conduit"
+    },
+    {
+      "id": "achievement-ability-soul-harvest",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-soul-harvest"
+    },
+    {
+      "id": "achievement-ability-blood-ward",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-blood-ward"
+    },
+    {
+      "id": "achievement-ability-rapid-fire",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-rapid-fire"
+    },
+    {
+      "id": "achievement-ability-igniting-shot",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-igniting-shot"
+    },
+    {
+      "id": "achievement-ability-enlightened",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-enlightened"
+    },
+    {
+      "id": "achievement-ability-swift-sands",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-swift-sands"
+    },
+    {
+      "id": "achievement-ability-serpents-return",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-serpents-return"
+    },
+    {
+      "id": "achievement-ability-sacred-strike",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-sacred-strike"
+    },
+    {
+      "id": "achievement-ability-penance",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-penance"
+    },
+    {
+      "id": "achievement-ability-fanaticism",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-fanaticism"
+    },
+    {
+      "id": "achievement-ability-protector-of-progryn",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-protector-of-progryn"
+    },
+    {
+      "id": "achievement-ability-patronage",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-patronage"
+    },
+    {
+      "id": "achievement-ability-til-death-do-us-part",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-til-death-do-us-part"
+    },
+    {
+      "id": "achievement-ability-forbidden-magic",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/ability-forbidden-magic"
+    },
+    {
+      "id": "achievement-apprentice-woodcutting",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/apprentice-woodcutting"
+    },
+    {
+      "id": "achievement-apprentice-firemaking",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/apprentice-firemaking"
+    },
+    {
+      "id": "achievement-apprentice-fishing",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/apprentice-fishing"
+    },
+    {
+      "id": "achievement-apprentice-cooking",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/apprentice-cooking"
+    },
+    {
+      "id": "achievement-apprentice-mining",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/apprentice-mining"
+    },
+    {
+      "id": "achievement-apprentice-smithing",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/apprentice-smithing"
+    },
+    {
+      "id": "achievement-apprentice-crafting",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/apprentice-crafting"
+    },
+    {
+      "id": "achievement-apprentice-good-magic",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/apprentice-good-magic"
+    },
+    {
+      "id": "achievement-apprentice-fletching",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/apprentice-fletching"
+    },
+    {
+      "id": "achievement-apprentice-herblaw",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/apprentice-herblaw"
+    },
+    {
+      "id": "achievement-apprentice-piety",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/apprentice-piety"
+    },
+    {
+      "id": "achievement-expert-woodcutting",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/expert-woodcutting"
+    },
+    {
+      "id": "achievement-expert-firemaking",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/expert-firemaking"
+    },
+    {
+      "id": "achievement-expert-fishing",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/expert-fishing"
+    },
+    {
+      "id": "achievement-expert-cooking",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/expert-cooking"
+    },
+    {
+      "id": "achievement-expert-mining",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/expert-mining"
+    },
+    {
+      "id": "achievement-expert-smithing",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/expert-smithing"
+    },
+    {
+      "id": "achievement-expert-crafting",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/expert-crafting"
+    },
+    {
+      "id": "achievement-expert-good-magic",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/expert-good-magic"
+    },
+    {
+      "id": "achievement-expert-fletching",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/expert-fletching"
+    },
+    {
+      "id": "achievement-expert-herblaw",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/expert-herblaw"
+    },
+    {
+      "id": "achievement-expert-piety",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/expert-piety"
+    },
+    {
+      "id": "achievement-pet-otter",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/pet-otter"
+    },
+    {
+      "id": "achievement-pet-winkle",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/pet-winkle"
+    },
+    {
+      "id": "achievement-pet-tinderling",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/pet-tinderling"
+    },
+    {
+      "id": "achievement-pet-bog",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/pet-bog"
+    },
+    {
+      "id": "achievement-pet-pickle",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/pet-pickle"
+    },
+    {
+      "id": "achievement-pet-golem-core",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/pet-golem-core"
+    },
+    {
+      "id": "achievement-pet-scoops",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/pet-scoops"
+    },
+    {
+      "id": "achievement-pet-riddle",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/pet-riddle"
+    },
+    {
+      "id": "achievement-pet-fibs",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/pet-fibs"
+    },
+    {
+      "id": "achievement-pet-hubble",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/pet-hubble"
+    },
+    {
+      "id": "achievement-pet-peace-moth",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/pet-peace-moth"
+    },
+    {
+      "id": "achievement-pet-hilda",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/pet-hilda"
+    },
+    {
+      "id": "achievement-pet-clement",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/pet-clement"
+    },
+    {
+      "id": "achievement-pet-stump",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/pet-stump"
+    },
+    {
+      "id": "achievement-pet-cinder",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/pet-cinder"
+    },
+    {
+      "id": "achievement-pet-biscuit",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/pet-biscuit"
+    },
+    {
+      "id": "achievement-pet-pebble",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/pet-pebble"
+    },
+    {
+      "id": "achievement-pet-smudge",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/pet-smudge"
+    },
+    {
+      "id": "achievement-pet-stitch",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/pet-stitch"
+    },
+    {
+      "id": "achievement-pet-merlin",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/pet-merlin"
+    },
+    {
+      "id": "achievement-pet-quill",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/pet-quill"
+    },
+    {
+      "id": "achievement-pet-sage",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/pet-sage"
+    },
+    {
+      "id": "achievement-pet-beatrix",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/pet-beatrix"
+    },
+    {
+      "id": "achievement-pet-murk",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/pet-murk"
+    },
+    {
+      "id": "achievement-pet-mossy",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/pet-mossy"
+    },
+    {
+      "id": "achievement-pet-ember",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/pet-ember"
+    },
+    {
+      "id": "achievement-pet-crumpet",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/pet-crumpet"
+    },
+    {
+      "id": "achievement-pet-sandy",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/pet-sandy"
+    },
+    {
+      "id": "achievement-pet-scribble",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/pet-scribble"
+    },
+    {
+      "id": "achievement-pet-chia",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/pet-chia"
+    },
+    {
+      "id": "achievement-pet-amber",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/pet-amber"
+    },
+    {
+      "id": "achievement-pet-mercy",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/pet-mercy"
+    },
+    {
+      "id": "achievement-pet-gloop",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/pet-gloop"
+    },
+    {
+      "id": "achievement-pet-greta",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/pet-greta"
+    },
+    {
+      "id": "achievement-pet-blue-lobster",
+      "previousDate": "2026-12-16",
+      "verifiedAgainst": "achievements/pet-blue-lobster"
+    }
+  ],
+  "alreadyCurrentPages": [
+    "double-up-bonus",
+    "level",
+    "non-combat",
+    "ticks",
+    "time-crystal"
+  ],
+  "retainedPages": [
+    {
+      "id": "candy-cane",
+      "date": "2026-11-24",
+      "reason": "Current acquisition source remains unconfirmed; retain the existing warning and date."
+    },
+    {
+      "id": "death-wish-bone",
+      "date": "2026-11-24",
+      "reason": "Archived or absent item; retain its historical check date."
+    },
+    {
+      "id": "dwarven-cannon",
+      "date": "2026-11-24",
+      "reason": "Archived or absent item; retain its historical check date."
+    },
+    {
+      "id": "elpers-hat",
+      "date": "2026-11-24",
+      "reason": "Current acquisition source remains unconfirmed; retain the existing warning and date."
+    },
+    {
+      "id": "gold-fingers",
+      "date": "2026-11-24",
+      "reason": "Archived or absent item; retain its historical check date."
+    },
+    {
+      "id": "headless-arrows",
+      "date": "2026-11-19",
+      "reason": "Legacy or disabled content; retain its historical check date."
+    },
+    {
+      "id": "iron-armor",
+      "date": "2026-11-24",
+      "reason": "Archived or absent item; retain its historical check date."
+    },
+    {
+      "id": "iron-arrows",
+      "date": "2026-11-24",
+      "reason": "Archived or absent item; retain its historical check date."
+    },
+    {
+      "id": "iron-arrowtips",
+      "date": "2026-11-19",
+      "reason": "Archived or absent item; retain its historical check date."
+    },
+    {
+      "id": "iron-axe",
+      "date": "2026-11-24",
+      "reason": "Archived or absent item; retain its historical check date."
+    },
+    {
+      "id": "iron-dagger",
+      "date": "2026-11-24",
+      "reason": "Archived or absent item; retain its historical check date."
+    },
+    {
+      "id": "iron-med-helm",
+      "date": "2026-11-24",
+      "reason": "Archived or absent item; retain its historical check date."
+    },
+    {
+      "id": "iron-scimitar",
+      "date": "2026-11-24",
+      "reason": "Archived or absent item; retain its historical check date."
+    },
+    {
+      "id": "iron-sq-shield",
+      "date": "2026-11-24",
+      "reason": "Archived or absent item; retain its historical check date."
+    },
+    {
+      "id": "jesters-pouch",
+      "date": "2026-11-17",
+      "reason": "Archived or absent item; retain its historical check date."
+    },
+    {
+      "id": "kraken-club",
+      "date": "2026-11-24",
+      "reason": "Archived or absent item; retain its historical check date."
+    },
+    {
+      "id": "lava-rod",
+      "date": "2026-11-24",
+      "reason": "Current acquisition source remains unconfirmed; retain the existing warning and date."
+    },
+    {
+      "id": "off-you-go-talisman",
+      "date": "2026-11-24",
+      "reason": "Archived or absent item; retain its historical check date."
+    },
+    {
+      "id": "santa-hat",
+      "date": "2026-11-24",
+      "reason": "Current acquisition source remains unconfirmed; retain the existing warning and date."
+    },
+    {
+      "id": "soft-clay",
+      "date": "2026-11-19",
+      "reason": "Legacy or disabled content; retain its historical check date."
+    },
+    {
+      "id": "steel-pickaxe",
+      "date": "2026-11-24",
+      "reason": "Archived or absent item; retain its historical check date."
+    },
+    {
+      "id": "uncut-dragonstone",
+      "date": "2026-11-19",
+      "reason": "Current acquisition source remains unconfirmed; retain the existing warning and date."
+    },
+    {
+      "id": "unstrung-diamond-amulet",
+      "date": "2026-11-24",
+      "reason": "Archived or absent item; retain its historical check date."
+    },
+    {
+      "id": "unstrung-dragonstone-amulet",
+      "date": "2026-11-24",
+      "reason": "Archived or absent item; retain its historical check date."
+    },
+    {
+      "id": "unstrung-emerald-amulet",
+      "date": "2026-11-24",
+      "reason": "Archived or absent item; retain its historical check date."
+    },
+    {
+      "id": "unstrung-evil-amulet",
+      "date": "2026-11-24",
+      "reason": "Archived or absent item; retain its historical check date."
+    },
+    {
+      "id": "unstrung-gold-amulet",
+      "date": "2026-11-24",
+      "reason": "Archived or absent item; retain its historical check date."
+    },
+    {
+      "id": "unstrung-holy-amulet",
+      "date": "2026-11-24",
+      "reason": "Archived or absent item; retain its historical check date."
+    },
+    {
+      "id": "unstrung-ruby-amulet",
+      "date": "2026-11-24",
+      "reason": "Archived or absent item; retain its historical check date."
+    },
+    {
+      "id": "unstrung-sapphire-amulet",
+      "date": "2026-11-24",
+      "reason": "Archived or absent item; retain its historical check date."
+    },
+    {
+      "id": "pet-dwarven-cannon",
+      "date": "2026-11-19",
+      "reason": "Archived or absent item; retain its historical check date."
+    }
+  ]
+}
