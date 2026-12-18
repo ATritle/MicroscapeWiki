@@ -16,7 +16,7 @@ export function overlayStats(exp){
 export function overlayConfiguration(params){
   const p=new URLSearchParams(params),player=p.get("player")?.trim()||"",channel=p.get("channel")?.trim()||player;
   if(!validOverlayName(player)||!validOverlayName(channel))throw Error("Enter a valid game username and Twitch channel name (letters, numbers and underscores).");
-  return {player,channel:channel.toLowerCase(),skill:overlaySkills.includes(p.get("skill"))?p.get("skill"):"auto",accent:["teal","gold","violet"].includes(p.get("accent"))?p.get("accent"):"teal",layout:p.get("layout")==="frame"?"frame":"card",tab:p.get("tab")==="gear"?"gear":"bonuses"};
+  return {player,channel:channel.toLowerCase(),skill:overlaySkills.includes(p.get("skill"))?p.get("skill"):"auto",accent:["teal","gold","violet"].includes(p.get("accent"))?p.get("accent"):"teal",layout:["compact","frame"].includes(p.get("layout"))?p.get("layout"):"card",tab:p.get("tab")==="gear"?"gear":"bonuses",size:["small","large"].includes(p.get("size"))?p.get("size"):"standard",position:["top-left","top-right","bottom-right"].includes(p.get("position"))?p.get("position"):"bottom-left"};
 }
 // Infer only an observed XP change. Cached/older profiles cannot reset tracking.
 export function trackOverlayXp(state,profile){

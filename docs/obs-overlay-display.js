@@ -1,4 +1,4 @@
-import {overlayConfiguration,skillProgress,skillName,overlayStats,freshSnapshot,overlayEvent,trackOverlayXp,overlayRefreshMs} from "./obs-overlay-model.js?v=obs-gear-20261218";
+import {overlayConfiguration,skillProgress,skillName,overlayStats,freshSnapshot,overlayEvent,trackOverlayXp,overlayRefreshMs} from "./obs-overlay-model.js?v=obs-layout-20261218";
 import {readOverlaySnapshot} from "./obs-overlay-data.js?v=obs-auto-20261218";
 import {overlayCharacter,overlayPet} from "./obs-overlay-sprite.js?v=obs-pets-20261218";
 import {renderOverlayEquipment} from "./obs-overlay-equipment-view.js?v=obs-gear-20261218";
@@ -38,7 +38,7 @@ function render(){
         e("div",{class:"obs-skill-line"},e("span",{},skill?skillName(skill)+" ":"Watching skill XP",...(p?[e("b",{},"Lv "+p.level)]:[])),e("small",{"data-obs-follow":""})),
         e("div",{class:"obs-xp-track",role:"progressbar","aria-label":skill?skillName(skill)+" level progress":"Waiting for an XP increase","aria-valuemin":0,"aria-valuemax":100,"aria-valuenow":(p?.percent||0).toFixed(1)},e("div",{class:"obs-xp-fill",style:"width:"+(p?.percent||0)+"%"})),
         e("div",{class:"obs-xp-detail"},e("span",{},!p?"Waiting for an XP increase":p.next===undefined?"Maximum supported level":number(p.remaining)+" XP to "+(p.level+1)),e("span",{},p?"+"+number(gain)+" XP since opened":"Checks every 30s")))));
-    if(art){
+    if(art&&config.layout!=="compact"){
       card.append(renderOverlayEquipment(player,art,e,{activeTab:config.tab,onTab:tab=>{
         config.tab=tab;const url=new URL(window.location.href);url.searchParams.set("tab",tab);window.history.replaceState(null,"",url);
         if(window.parent!==window)window.parent.postMessage({type:"microscape-obs-tab",player:config.player.toLowerCase(),tab},window.location.origin);
@@ -64,7 +64,8 @@ async function refresh(){
 function start(){if(!poll)poll=setInterval(refresh,overlayRefreshMs);if(!ticker)ticker=setInterval(status,10000);refresh();}
 function suspend(){disposed=true;clearInterval(poll);clearInterval(ticker);poll=null;ticker=null;pending=false;controller?.abort();characterView?.dispose();characterView=null;characterKey=null;petView?.dispose();petView=null;petKey=null;}
 try{
-  config=overlayConfiguration(window.location.search);document.body.dataset.layout=config.layout;
+  config=overlayConfiguration(window.location.search);document.body.dataset.layout=config.layout;document.body.dataset.position=config.position;
+  document.body.style.setProperty("--obs-scale",{small:.8,standard:1,large:1.25}[config.size]);
   document.body.style.setProperty("--obs-accent",{teal:"#62d9bc",gold:"#e6be75",violet:"#c2a6ff"}[config.accent]);render();
   fetch(new URL("./player-reference.json?v=patch-20261217",import.meta.url)).then(r=>{if(!r.ok)throw Error("Artwork unavailable");return r.json();}).then(data=>{art=data;if(!disposed)render();}).catch(()=>{artError=true;if(!disposed)render();});
   start();

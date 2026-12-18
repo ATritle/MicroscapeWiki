@@ -9,8 +9,13 @@ import {renderOverlayEquipment} from "../docs/obs-overlay-equipment-view.js";
 const now=Date.now(),origin="https://microscapewiki.com";
 const config=overlayConfiguration("player=User12345&channel=MzDunk&skill=cooking&accent=violet&layout=frame");
 assert.equal(config.channel,"mzdunk");
-assert.equal(overlayUrl(config,origin),origin+"/overlays/obs/?player=User12345&channel=mzdunk&skill=cooking&accent=violet&layout=frame&tab=bonuses");
-assert(overlayUrl({...config,tab:"gear"},origin).endsWith("&tab=gear"));assert.equal(overlayConfiguration("player=User12345&tab=invalid").tab,"bonuses");
+assert.equal(overlayUrl(config,origin),origin+"/overlays/obs/?player=User12345&channel=mzdunk&skill=cooking&accent=violet&layout=frame&tab=bonuses&size=standard&position=bottom-left");
+assert.equal(new URL(overlayUrl({...config,tab:"gear"},origin)).searchParams.get("tab"),"gear");assert.equal(overlayConfiguration("player=User12345&tab=invalid").tab,"bonuses");
+const defaults=overlayConfiguration("player=User12345");assert.equal(defaults.size,"standard");assert.equal(defaults.position,"bottom-left");assert.equal(defaults.layout,"card");
+const invalidPresentation=overlayConfiguration("player=User12345&size=999&position=outside&layout=invalid");assert.equal(invalidPresentation.size,"standard");assert.equal(invalidPresentation.position,"bottom-left");assert.equal(invalidPresentation.layout,"card");
+for(const layout of ["card","compact","frame"])for(const size of ["small","standard","large"])for(const position of ["top-left","top-right","bottom-left","bottom-right"]){
+  const chosen={...defaults,layout,size,position,tab:"gear"};assert.deepEqual(overlayConfiguration(new URL(overlayUrl(chosen,origin)).search),chosen,"Copied links retain card layout, size, corner and starting tab");
+}
 assert.throws(()=>overlayConfiguration("player=%3Cscript%3E"),/valid/);
 assert.throws(()=>overlayConfiguration("player="),/valid/);
 assert.equal(overlayConfiguration("player=User12345").channel,"user12345");
@@ -116,6 +121,10 @@ assert.match(page.querySelector("main").textContent,/OBS Overlay.*BETA/s);
 assert.equal(page.querySelector('#obs-player').getAttribute("placeholder"),"e.g. User12345");
 assert.equal(page.querySelector('#obs-player').getAttribute("value"),null);
 assert.equal(page.querySelector('#obs-skill option').getAttribute("value"),"auto");
+assert.equal(page.querySelector('#obs-size option').getAttribute("value"),"standard");
+assert.equal(page.querySelectorAll('#obs-position option').length,4);
+assert(page.querySelector('#obs-layout option[value="compact"]'));
+assert.match(page.querySelector('.obs-instructions').textContent,/1920.*1080/);
 assert(!page.querySelector('#obs-community-search'));assert(!page.querySelector('#obs-custom-channel'));
 assert.equal(page.querySelector('#obs-channel').getAttribute("role"),"combobox");
 assert.equal(page.querySelector('label[for="obs-channel"]').textContent,"Twitch community (optional)");
