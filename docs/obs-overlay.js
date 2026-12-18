@@ -6,12 +6,11 @@ export function renderObsOverlay({main,element:e,crumbs,footer,initialParams=""}
   const player=e("input",{name:"player",id:"obs-player",type:"text",required:"",maxlength:25,pattern:"[A-Za-z0-9_]+",placeholder:"e.g. User12345",autocomplete:"off",spellcheck:"false","aria-controls":"obs-player-matches","aria-autocomplete":"list","aria-expanded":"false"});
   const playerMatches=e("div",{id:"obs-player-matches",class:"obs-player-matches",hidden:""});
   const playerField=e("div",{class:"obs-field"},e("label",{for:"obs-player"},"Game username"),player,playerMatches,e("small",{},"Type at least two characters and select a matching player, or enter a full username."));
-  const communitySearch=e("input",{type:"search",id:"obs-community-search",placeholder:"Search ranked communities…","aria-label":"Find a Twitch community"});
-  const channel=e("select",{name:"channel",id:"obs-channel","aria-label":"Twitch community"},e("option",{value:""},"Same as game username"));
-  const communityStatus=e("small",{class:"obs-community-status",role:"status"},"Loading the community directory…");
-  const customChannel=e("input",{id:"obs-custom-channel",type:"text",maxlength:25,pattern:"[A-Za-z0-9_]+",placeholder:"Channel username",autocomplete:"off",spellcheck:"false"});
-  const communityField=e("div",{class:"obs-field"},e("label",{for:"obs-community-search"},"Find a Twitch community"),communitySearch,e("label",{for:"obs-channel"},"Twitch community (optional)"),channel,communityStatus,
-    e("details",{class:"obs-custom-community"},e("summary",{},"Channel not listed?"),e("label",{for:"obs-custom-channel"},"Enter a Twitch channel username"),customChannel));
+  const channel=e("input",{name:"channel",id:"obs-channel",type:"text",role:"combobox",maxlength:80,placeholder:"Search communities or enter a channel",autocomplete:"off",spellcheck:"false","aria-controls":"obs-community-matches","aria-autocomplete":"list","aria-expanded":"false","aria-describedby":"obs-community-status"});
+  const communityMatches=e("div",{id:"obs-community-matches",class:"obs-player-matches",role:"listbox","aria-label":"Matching Twitch communities",hidden:""});
+  const communityStatus=e("small",{id:"obs-community-status",class:"obs-community-status",role:"status"},"Loading the community directory…");
+  const communityField=e("div",{class:"obs-field"},e("label",{for:"obs-channel"},"Twitch community (optional)"),channel,communityMatches,communityStatus,
+    e("small",{},"Select a community, enter a channel username, or leave blank to use your game username."));
   const skill=e("select",{name:"skill",id:"obs-skill"},e("option",{value:"auto"},"Auto · follow XP gains"),...overlaySkills.map(id=>e("option",{value:id},skillName(id))));
   const accent=e("select",{name:"accent",id:"obs-accent"},...[['teal','Community teal'],['gold','Lantern gold'],['violet','Twitch violet']].map(([value,label])=>e("option",{value},label)));
   const layout=e("select",{name:"layout",id:"obs-layout"},e("option",{value:"card"},"Character card"),e("option",{value:"frame"},"Gameplay frame"));
@@ -50,33 +49,36 @@ export function renderObsOverlay({main,element:e,crumbs,footer,initialParams=""}
       playerMatches.replaceChildren(e("p",{role:"status"},names.length?"Matching players · select a name":"No matching names found. You can still enter a full username."),...buttons);
     }catch(error){if(disposed||version!==suggestionVersion)return;playerMatches.replaceChildren(e("p",{role:"status"},"Player suggestions are unavailable. You can still enter a full username."));}
   }
+  function hideCommunities(){communityMatches.hidden=true;communityMatches.replaceChildren();channel.setAttribute("aria-expanded","false");}
   function fillCommunities(){
-    const matches=matchingOverlayCommunities(communities,communitySearch.value),selected=communities.find(row=>row.channel===channel.value);
-    const options=selected&&!matches.includes(selected)?[selected,...matches]:matches,value=channel.value;
-    channel.replaceChildren(e("option",{value:""},"Same as game username"),...options.map(row=>e("option",{value:row.channel},row.name)));
-    channel.value=options.some(row=>row.channel===value)?value:"";
-    communityStatus.textContent=matches.length+" matching ranked communities · "+communities.length+" communities available";
+    const matches=matchingOverlayCommunities(communities,channel.value),shown=matches.slice(0,20);
+    const buttons=shown.map(row=>{const b=e("button",{type:"button",class:"obs-player-option",role:"option","aria-selected":"false"},row.name);b.addEventListener("click",()=>{channel.value=row.name;hideCommunities();communityStatus.textContent="Selected community: "+row.name;dirty();channel.focus();hideCommunities();});return b;});
+    buttons.forEach((b,index)=>b.addEventListener("keydown",event=>{if(["ArrowDown","ArrowUp"].includes(event.key)){event.preventDefault();buttons[(index+(event.key==="ArrowDown"?1:buttons.length-1))%buttons.length].focus();}else if(event.key==="Escape"){channel.focus();hideCommunities();}}));
+    communityMatches.replaceChildren(...buttons);communityMatches.hidden=!buttons.length;channel.setAttribute("aria-expanded",String(buttons.length>0));
+    communityStatus.textContent=matches.length?matches.length+" matching communities"+(matches.length>20?" · showing the first 20; type to narrow the list":""):communities.length?"No matching community. You can enter a Twitch channel username directly.":"You can enter a Twitch channel username directly while the directory loads.";
   }
   async function loadCommunities(){
     communityController=new AbortController();
     try{communities=await readOverlayCommunities({signal:communityController.signal});if(disposed)return;
-      const initial=communities.find(row=>row.channel===customChannel.value.toLowerCase());
-      fillCommunities();if(initial){communitySearch.value="";fillCommunities();channel.value=initial.channel;customChannel.value="";}
-    }catch(error){if(!disposed)communityStatus.textContent="Community list unavailable. Use Channel not listed? to enter a channel manually.";}
+      const initial=communities.find(row=>row.channel===channel.value.toLowerCase());if(initial)channel.value=initial.name;
+      if(document.activeElement===channel)fillCommunities();else communityStatus.textContent=communities.length+" communities available · type to search";
+    }catch(error){if(!disposed)communityStatus.textContent="Community list unavailable. You can still enter a Twitch channel username directly.";}
   }
   function create(){
-    try{current=overlayConfiguration(new URLSearchParams({player:player.value.trim(),channel:customChannel.value.trim()||channel.value,skill:skill.value,accent:accent.value,layout:layout.value}));}
+    const value=channel.value.trim(),match=communities.find(row=>row.channel===value.toLowerCase()||row.name.toLocaleLowerCase()===value.toLocaleLowerCase());
+    try{current=overlayConfiguration(new URLSearchParams({player:player.value.trim(),channel:match?.channel||value,skill:skill.value,accent:accent.value,layout:layout.value}));}
     catch(error){status.textContent=error.message;status.dataset.state="error";return;}
-    const url=overlayUrl(current,window.location.origin);unapplied=false;copy.disabled=true;open.disabled=true;output.value=url;clearSuggestions();
+    const url=overlayUrl(current,window.location.origin);unapplied=false;copy.disabled=true;open.disabled=true;output.value=url;clearSuggestions();hideCommunities();
     status.textContent="Loading your public profile…";status.dataset.state="loading";iframe?.remove();placeholder.hidden=true;
     iframe=e("iframe",{src:url,title:"Your Microscape OBS overlay preview",class:"obs-preview-frame",referrerpolicy:"no-referrer"});stage.append(iframe);
   }
   const onSubmit=event=>{event.preventDefault();create();};form.addEventListener("submit",onSubmit);
   player.addEventListener("input",()=>{clearSuggestions();dirty();const query=player.value.trim();if(/^[a-zA-Z0-9_]{2,25}$/.test(query)){const version=suggestionVersion;suggestionTimer=setTimeout(()=>suggest(query,version),350);}});
   player.addEventListener("keydown",event=>{if(event.key==="Escape")clearSuggestions();if(event.key==="ArrowDown"&&playerMatches.querySelector("button")){event.preventDefault();playerMatches.querySelector("button").focus();}});
-  communitySearch.addEventListener("input",fillCommunities);
-  channel.addEventListener("change",()=>{customChannel.value="";dirty();});
-  customChannel.addEventListener("input",()=>{if(customChannel.value.trim())channel.value="";dirty();});
+  channel.addEventListener("input",()=>{dirty();fillCommunities();});
+  channel.addEventListener("focus",fillCommunities);
+  channel.addEventListener("keydown",event=>{const buttons=communityMatches.querySelectorAll("button");if(event.key==="Escape")hideCommunities();else if(["ArrowDown","ArrowUp"].includes(event.key)&&buttons.length){event.preventDefault();buttons[event.key==="ArrowDown"?0:buttons.length-1].focus();}else if(event.key==="Enter"&&!communityMatches.hidden&&buttons.length===1){event.preventDefault();buttons[0].click();}});
+  communityField.addEventListener("focusout",event=>{if(!communityField.contains(event.relatedTarget))hideCommunities();});
   for(const control of [skill,accent,layout])control.addEventListener("change",dirty);
   const onMessage=event=>{
     if(disposed||unapplied||!iframe||event.origin!==window.location.origin||event.source!==iframe.contentWindow||event.data?.type!=="microscape-obs-status")return;
@@ -88,7 +90,7 @@ export function renderObsOverlay({main,element:e,crumbs,footer,initialParams=""}
   copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(output.value);if(!disposed)status.textContent="OBS link copied. Paste it into an OBS Browser Source.";}catch{output.focus();output.select();status.textContent="Select and copy the link above.";}});
   open.addEventListener("click",()=>{if(output.value)window.open(output.value,"_blank","noopener");});
   if(!globalThis.__WIKI_PRERENDER__&&initialParams){
-    try{const initial=overlayConfiguration(initialParams);player.value=initial.player;customChannel.value=initial.channel;skill.value=initial.skill;accent.value=initial.accent;layout.value=initial.layout;create();}catch{}
+    try{const initial=overlayConfiguration(initialParams);player.value=initial.player;channel.value=initial.channel;skill.value=initial.skill;accent.value=initial.accent;layout.value=initial.layout;create();}catch{}
   }
   if(!globalThis.__WIKI_PRERENDER__)loadCommunities();
   return ()=>{disposed=true;clearSuggestions();communityController?.abort();window.removeEventListener("message",onMessage);iframe?.remove();};

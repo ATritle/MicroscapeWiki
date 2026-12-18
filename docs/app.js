@@ -14,7 +14,7 @@ import {publicUrl, legacyRoute, pageMetadata, updateMetadata, homepageUpdate} fr
 import {lookupXpPlayer, lookupXpSuggestions, xpPlayerProgress, xpSkills} from "./xp-player.js?v=hypothetical-20261121";
 import {spriteMotion,prepareSpriteFrame,stopSpritePreviews} from "./sprite-animation.js?v=equipment-20261124";
 import {renderWorldMap} from "./world-map.js?v=map-food-search-20261121";
-import {renderObsOverlay} from "./obs-overlay.js?v=obs-auto-20261218";
+import {renderObsOverlay} from "./obs-overlay.js?v=obs-community-20261218";
 
 const groups = {
   guides: { title: "Guides", icon: "▤", blurb: "Start here, earn Energy, trade and plan dungeon runs." },
