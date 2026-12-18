@@ -58,7 +58,12 @@ use Leaderboards' complete ranked-community directory, including offline channel
 The character automatically plays Player Lookup's idle/weapon/shield motion and
 honors reduced motion. Animation loops survive profile refreshes and are disposed
 when equipment changes or the source closes. No local server or script is
-needed by a streamer. Current activity, HP, location and loot are excluded;
+needed by a streamer. The equipped pet appears beside the character and plays its
+original sprite-strip idle/special frames automatically. Gear totals and the
+Equipment panel's base My Stats values refresh with the public profile: Max HP is
+max(10, combat level), and max hits use the trained Strength/Ranged level plus
+their matching gear bonus. Live potions, prayers and current remaining health are
+excluded. Current activity, location and loot are also excluded;
 Auto follows the largest positive XP change since the previous profile snapshot;
 it waits for evidence on first load and labels old observations as last XP gains.
 A fixed skill can still be selected. Observed XP gain resets on reload.

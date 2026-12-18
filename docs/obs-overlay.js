@@ -30,10 +30,11 @@ export function renderObsOverlay({main,element:e,crumbs,footer,initialParams=""}
       e("li",{},"Set Width to 1280 and Height to 720. Place the browser source above your game capture, then move or resize it to suit your scene.")),
       e("p",{},"The overlay background is transparent. For a cleaner game window, use Microscape’s Settings → Streamer Tools → Popup Mode and capture that window beneath the overlay.")),
     e("section",{class:"obs-data-note"},e("h2",{},"What the beta shows"),
-      e("p",{},"Your character animates automatically using the same weapon, shield and breathing movements as Player Lookup. These are display animations, not a live view of your character’s actions."),
+      e("p",{},"Your character and equipped pet animate automatically side by side using their in-game motion data. These are display animations, not a live view of your character’s actions."),
+      e("p",{},"Equipment bonuses and base max-hit values use the same formulas as the Equipment panel. Max HP is the greater of 10 or combat level; it is not your current remaining health. Active potion and prayer bonuses are not public and are excluded."),
       e("p",{},"Combat level, total level, skill levels, XP progress and XP gained refresh automatically every 30 seconds. No manual overlay reload is needed during a session; cached public data can lag slightly."),
       e("p",{},"Auto waits for an XP increase, then follows the skill with the largest XP gain between profile checks. If no more XP is reported, it keeps the last observed skill on screen and shows how long ago that gain was detected. Choose a specific skill to keep its progress bar fixed."),
-      e("p",{},"XP changes are an estimate of recent training, not a verified live activity. Exact activity, location, HP and loot alerts are not connected. Community live status refers to the game’s Streams list. XP gained resets when the overlay reloads."),
+      e("p",{},"XP changes are an estimate of recent training, not a verified live activity. Exact activity, location, current health and loot alerts are not connected. Community live status refers to the game’s Streams list. XP gained resets when the overlay reloads."),
       e("p",{},"No sign-in, download or local script is needed. This community overlay reads public data and does not control your character.")));
   main.append(page,footer());
   let iframe,disposed=false,current,communities=[],communityController,suggestionController,suggestionTimer,suggestionVersion=0,unapplied=false;
