@@ -35271,8 +35271,12 @@
       "sour-stomach",
       "ticks"
     ],
-    "statsDate": "2026-11-18",
+    "statsDate": "2026-12-17",
     "sources": [
+      [
+        "December 17 game-client review",
+        "./assets/game-data/patch-2026-12-17.json"
+      ],
       [
         "Archived beta game data · November 18, 2026",
         "./assets/game-data/beta-2026-11-18.json"
@@ -72439,8 +72443,12 @@
         "Foes use a separate formula: max(1, floor((((Attack + Strength) / 2) + Defense) / 2)). Their HP, Evil Magic and Ranged stats are still relevant in combat but are not inputs to this displayed foe-level calculation."
       ]
     ],
-    "statsDate": "2026-11-18",
+    "statsDate": "2026-12-17",
     "sources": [
+      [
+        "December 17 game-client review",
+        "./assets/game-data/patch-2026-12-17.json"
+      ],
       [
         "Archived beta game data · November 18, 2026",
         "./assets/game-data/beta-2026-11-18.json"
@@ -82813,8 +82821,12 @@
         ]
       }
     ],
-    "statsDate": "2026-11-18",
+    "statsDate": "2026-12-17",
     "sources": [
+      [
+        "December 17 game-client review",
+        "./assets/game-data/patch-2026-12-17.json"
+      ],
       [
         "Archived beta game data · November 18, 2026",
         "./assets/game-data/beta-2026-11-18.json"
@@ -122785,8 +122797,12 @@
       "smithing",
       "mining"
     ],
-    "statsDate": "2026-11-18",
+    "statsDate": "2026-12-17",
     "sources": [
+      [
+        "December 17 game-client review",
+        "./assets/game-data/patch-2026-12-17.json"
+      ],
       [
         "Archived beta game data · November 18, 2026",
         "./assets/game-data/beta-2026-11-18.json"
@@ -123238,8 +123254,12 @@
       "falcrest-reach-temple",
       "piety"
     ],
-    "statsDate": "2026-11-18",
+    "statsDate": "2026-12-17",
     "sources": [
+      [
+        "December 17 game-client review",
+        "./assets/game-data/patch-2026-12-17.json"
+      ],
       [
         "Archived beta game data · November 18, 2026",
         "./assets/game-data/beta-2026-11-18.json"
