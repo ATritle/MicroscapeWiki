@@ -967,6 +967,7 @@ function renderEntry(entry, category) {
     .map(ref => [normalize(ref.title), ref.id]));
   const title = [
     element("h1", {}, entry.title),
+    ...(category === "pets" && entry.petDescription ? [element("p", {class:"pet-description"}, element("em", {}, entry.petDescription))] : []),
     ...(entry.summary ? [element("p", {class:"intro"}, ...linkMentions(entry.summary, inlineReferences))] : [])
   ];
   const facts = entry.facts?.length ? [

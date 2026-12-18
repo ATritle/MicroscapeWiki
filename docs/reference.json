@@ -138932,6 +138932,10 @@
       [
         "Official Microscape game",
         "https://microscape.cc/play/"
+      ],
+      [
+        "In-game pet descriptions · December 18, 2026",
+        "./assets/game-data/pet-descriptions-2026-12-18.json"
       ]
     ],
     "releasePet": true,
@@ -138958,7 +138962,8 @@
     "portrait": {
       "src": "https://microscape.cc/play/assets/petAmber-Z1ir0iKE.png",
       "source": "https://microscape.cc/play/"
-    }
+    },
+    "petDescription": "An orange butterfly that warms its wings on fresh cut logs."
   },
   {
     "id": "pet-beatrix",
@@ -139142,6 +139147,10 @@
       [
         "Official Microscape game",
         "https://microscape.cc/play/"
+      ],
+      [
+        "In-game pet descriptions · December 18, 2026",
+        "./assets/game-data/pet-descriptions-2026-12-18.json"
       ]
     ],
     "releasePet": true,
@@ -139168,7 +139177,8 @@
     "portrait": {
       "src": "https://microscape.cc/play/assets/petBeatrix-C9xwiR5Q.png",
       "source": "https://microscape.cc/play/"
-    }
+    },
+    "petDescription": "A single loyal bee. She hums along beside you, forever between flowers."
   },
   {
     "id": "pet-biscuit",
@@ -139538,6 +139548,10 @@
       [
         "Official Microscape game",
         "https://microscape.cc/play/"
+      ],
+      [
+        "In-game pet descriptions · December 18, 2026",
+        "./assets/game-data/pet-descriptions-2026-12-18.json"
       ]
     ],
     "releasePet": true,
@@ -139564,7 +139578,8 @@
     "portrait": {
       "src": "https://microscape.cc/play/assets/petBiscuit-CQs-qz6c.png",
       "source": "https://microscape.cc/play/"
-    }
+    },
+    "petDescription": "A pale golden capybara that smells faintly of fresh bread."
   },
   {
     "id": "pet-blue-lobster",
@@ -139644,6 +139659,10 @@
       [
         "Official Microscape game",
         "https://microscape.cc/play/"
+      ],
+      [
+        "In-game pet descriptions · December 18, 2026",
+        "./assets/game-data/pet-descriptions-2026-12-18.json"
       ]
     ],
     "releasePet": true,
@@ -139670,7 +139689,8 @@
     "portrait": {
       "src": "https://microscape.cc/play/assets/petBlueLobster-DzZNqMgI.png",
       "source": "https://microscape.cc/play/"
-    }
+    },
+    "petDescription": "This appears to be a blue lobster, a catch so rare you begin to wonder if others are just painting regular lobsters..."
   },
   {
     "id": "pet-bog",
@@ -139908,6 +139928,10 @@
       [
         "Official Microscape game",
         "https://microscape.cc/play/"
+      ],
+      [
+        "In-game pet descriptions · December 18, 2026",
+        "./assets/game-data/pet-descriptions-2026-12-18.json"
       ]
     ],
     "releasePet": true,
@@ -139934,7 +139958,8 @@
     "portrait": {
       "src": "https://microscape.cc/play/assets/petBog-ByUg3vom.png",
       "source": "https://microscape.cc/play/"
-    }
+    },
+    "petDescription": "A loyal frog found in the swamps."
   },
   {
     "id": "pet-chia",
@@ -140348,6 +140373,10 @@
       [
         "Official Microscape game",
         "https://microscape.cc/play/"
+      ],
+      [
+        "In-game pet descriptions · December 18, 2026",
+        "./assets/game-data/pet-descriptions-2026-12-18.json"
       ]
     ],
     "releasePet": true,
@@ -140374,7 +140403,8 @@
     "portrait": {
       "src": "https://microscape.cc/play/assets/petChia-CkMka0qs.png",
       "source": "https://microscape.cc/play/"
-    }
+    },
+    "petDescription": "A gray squirrel that hides seeds in every pocket you own."
   },
   {
     "id": "pet-cinder",
@@ -140592,6 +140622,10 @@
       [
         "Official Microscape game",
         "https://microscape.cc/play/"
+      ],
+      [
+        "In-game pet descriptions · December 18, 2026",
+        "./assets/game-data/pet-descriptions-2026-12-18.json"
       ]
     ],
     "releasePet": true,
@@ -140618,7 +140652,8 @@
     "portrait": {
       "src": "https://microscape.cc/play/assets/petCinder-BkDLsmPW.png",
       "source": "https://microscape.cc/play/"
-    }
+    },
+    "petDescription": "An orange capybara, always warm to the touch."
   },
   {
     "id": "pet-clement",
@@ -140744,6 +140779,10 @@
       [
         "Official Microscape game",
         "https://microscape.cc/play/"
+      ],
+      [
+        "In-game pet descriptions · December 18, 2026",
+        "./assets/game-data/pet-descriptions-2026-12-18.json"
       ]
     ],
     "releasePet": true,
@@ -140770,7 +140809,8 @@
     "portrait": {
       "src": "https://microscape.cc/play/assets/petClement-DzaKYnTO.png",
       "source": "https://microscape.cc/play/"
-    }
+    },
+    "petDescription": "An off-white capybara named by the monks."
   },
   {
     "id": "pet-crumpet",
@@ -141140,6 +141180,10 @@
       [
         "Official Microscape game",
         "https://microscape.cc/play/"
+      ],
+      [
+        "In-game pet descriptions · December 18, 2026",
+        "./assets/game-data/pet-descriptions-2026-12-18.json"
       ]
     ],
     "releasePet": true,
@@ -141166,7 +141210,8 @@
     "portrait": {
       "src": "https://microscape.cc/play/assets/petCrumpet-CMsGTBqs.png",
       "source": "https://microscape.cc/play/"
-    }
+    },
+    "petDescription": "A cream colored cat that waits by the stove for a taste."
   },
   {
     "id": "pet-ember",
@@ -141384,6 +141429,10 @@
       [
         "Official Microscape game",
         "https://microscape.cc/play/"
+      ],
+      [
+        "In-game pet descriptions · December 18, 2026",
+        "./assets/game-data/pet-descriptions-2026-12-18.json"
       ]
     ],
     "releasePet": true,
@@ -141410,7 +141459,8 @@
     "portrait": {
       "src": "https://microscape.cc/play/assets/petEmber-DUGSWYJS.png",
       "source": "https://microscape.cc/play/"
-    }
+    },
+    "petDescription": "A low smoldering flame that never quite goes out."
   },
   {
     "id": "pet-fibs",
@@ -141824,6 +141874,10 @@
       [
         "Official Microscape game",
         "https://microscape.cc/play/"
+      ],
+      [
+        "In-game pet descriptions · December 18, 2026",
+        "./assets/game-data/pet-descriptions-2026-12-18.json"
       ]
     ],
     "releasePet": true,
@@ -141850,7 +141904,8 @@
     "portrait": {
       "src": "https://microscape.cc/play/assets/petFibs-CgIOv76l.png",
       "source": "https://microscape.cc/play/"
-    }
+    },
+    "petDescription": "A squirrel that chittered at you until you fed it. Now it won't leave."
   },
   {
     "id": "pet-gloop",
@@ -142324,6 +142379,10 @@
       [
         "Official Microscape game",
         "https://microscape.cc/play/"
+      ],
+      [
+        "In-game pet descriptions · December 18, 2026",
+        "./assets/game-data/pet-descriptions-2026-12-18.json"
       ]
     ],
     "releasePet": true,
@@ -142350,7 +142409,8 @@
     "portrait": {
       "src": "https://microscape.cc/play/assets/petGloop-qY65PvPs.png",
       "source": "https://microscape.cc/play/"
-    }
+    },
+    "petDescription": "A mossy green slime that smells faintly of herbs."
   },
   {
     "id": "pet-golem-core",
@@ -142548,6 +142608,10 @@
       [
         "Official Microscape game",
         "https://microscape.cc/play/"
+      ],
+      [
+        "In-game pet descriptions · December 18, 2026",
+        "./assets/game-data/pet-descriptions-2026-12-18.json"
       ]
     ],
     "releasePet": true,
@@ -142574,7 +142638,8 @@
     "portrait": {
       "src": "https://microscape.cc/play/assets/petGolemCore-H-gojbI-.png",
       "source": "https://microscape.cc/play/"
-    }
+    },
+    "petDescription": "A small golem fragment found deep within the mines. It seems to have taken a liking to you."
   },
   {
     "id": "pet-greta",
@@ -143172,6 +143237,10 @@
       [
         "Official Microscape game",
         "https://microscape.cc/play/"
+      ],
+      [
+        "In-game pet descriptions · December 18, 2026",
+        "./assets/game-data/pet-descriptions-2026-12-18.json"
       ]
     ],
     "releasePet": true,
@@ -143198,7 +143267,8 @@
     "portrait": {
       "src": "https://microscape.cc/play/assets/petGreta-oQE3-0nu.png",
       "source": "https://microscape.cc/play/"
-    }
+    },
+    "petDescription": "A bronze enchanted hammer. She keeps time with every strike at the anvil."
   },
   {
     "id": "pet-hilda",
@@ -143796,6 +143866,10 @@
       [
         "Official Microscape game",
         "https://microscape.cc/play/"
+      ],
+      [
+        "In-game pet descriptions · December 18, 2026",
+        "./assets/game-data/pet-descriptions-2026-12-18.json"
       ]
     ],
     "releasePet": true,
@@ -143822,7 +143896,8 @@
     "portrait": {
       "src": "https://microscape.cc/play/assets/petHilda-UIg1_GwQ.png",
       "source": "https://microscape.cc/play/"
-    }
+    },
+    "petDescription": "A hammer forged with one strike too many. Now it drifts at your side, dreaming of metal to shape."
   },
   {
     "id": "pet-hubble",
@@ -144296,6 +144371,10 @@
       [
         "Official Microscape game",
         "https://microscape.cc/play/"
+      ],
+      [
+        "In-game pet descriptions · December 18, 2026",
+        "./assets/game-data/pet-descriptions-2026-12-18.json"
       ]
     ],
     "releasePet": true,
@@ -144322,7 +144401,8 @@
     "portrait": {
       "src": "https://microscape.cc/play/assets/petHubble-YrzJRpK4.png",
       "source": "https://microscape.cc/play/"
-    }
+    },
+    "petDescription": "A bubbly slime that wobbles along beside you. It seems to have absorbed one too many potions."
   },
   {
     "id": "pet-mercy",
@@ -144448,6 +144528,10 @@
       [
         "Official Microscape game",
         "https://microscape.cc/play/"
+      ],
+      [
+        "In-game pet descriptions · December 18, 2026",
+        "./assets/game-data/pet-descriptions-2026-12-18.json"
       ]
     ],
     "releasePet": true,
@@ -144474,7 +144558,8 @@
     "portrait": {
       "src": "https://microscape.cc/play/assets/petMercy-BMLQbTDs.png",
       "source": "https://microscape.cc/play/"
-    }
+    },
+    "petDescription": "A pale white moth that settles softly on gravestones."
   },
   {
     "id": "pet-merlin",
@@ -144716,6 +144801,10 @@
       [
         "Official Microscape game",
         "https://microscape.cc/play/"
+      ],
+      [
+        "In-game pet descriptions · December 18, 2026",
+        "./assets/game-data/pet-descriptions-2026-12-18.json"
       ]
     ],
     "releasePet": true,
@@ -144742,7 +144831,8 @@
     "portrait": {
       "src": "https://microscape.cc/play/assets/petMerlin-DJpfccWe.png",
       "source": "https://microscape.cc/play/"
-    }
+    },
+    "petDescription": "A silvery capybara with the barest blue cast, calm even around sparks."
   },
   {
     "id": "pet-mossy",
@@ -144940,6 +145030,10 @@
       [
         "Official Microscape game",
         "https://microscape.cc/play/"
+      ],
+      [
+        "In-game pet descriptions · December 18, 2026",
+        "./assets/game-data/pet-descriptions-2026-12-18.json"
       ]
     ],
     "releasePet": true,
@@ -144966,7 +145060,8 @@
     "portrait": {
       "src": "https://microscape.cc/play/assets/petMossy-pRJ4NFwy.png",
       "source": "https://microscape.cc/play/"
-    }
+    },
+    "petDescription": "A golem fragment overgrown with moss. It hums quietly near fresh ore."
   },
   {
     "id": "pet-murk",
@@ -145204,6 +145299,10 @@
       [
         "Official Microscape game",
         "https://microscape.cc/play/"
+      ],
+      [
+        "In-game pet descriptions · December 18, 2026",
+        "./assets/game-data/pet-descriptions-2026-12-18.json"
       ]
     ],
     "releasePet": true,
@@ -145230,7 +145329,8 @@
     "portrait": {
       "src": "https://microscape.cc/play/assets/petMurk-BirNw8O4.png",
       "source": "https://microscape.cc/play/"
-    }
+    },
+    "petDescription": "A brown toad that blends right into the riverbank mud."
   },
   {
     "id": "pet-otter",
@@ -145468,6 +145568,10 @@
       [
         "Official Microscape game",
         "https://microscape.cc/play/"
+      ],
+      [
+        "In-game pet descriptions · December 18, 2026",
+        "./assets/game-data/pet-descriptions-2026-12-18.json"
       ]
     ],
     "releasePet": true,
@@ -145494,7 +145598,8 @@
     "portrait": {
       "src": "https://microscape.cc/play/assets/petOtter-ClsP5KzV.png",
       "source": "https://microscape.cc/play/"
-    }
+    },
+    "petDescription": "An unbothered capybara that likes to sit beside people who fish."
   },
   {
     "id": "pet-peace-moth",
@@ -145620,6 +145725,10 @@
       [
         "Official Microscape game",
         "https://microscape.cc/play/"
+      ],
+      [
+        "In-game pet descriptions · December 18, 2026",
+        "./assets/game-data/pet-descriptions-2026-12-18.json"
       ]
     ],
     "releasePet": true,
@@ -145646,7 +145755,8 @@
     "portrait": {
       "src": "https://microscape.cc/play/assets/petPeaceMoth-DSbDxywN.png",
       "source": "https://microscape.cc/play/"
-    }
+    },
+    "petDescription": "A pale moth that flutters silently beside you. It seems to glow faintly in the dark."
   },
   {
     "id": "pet-pebble",
@@ -145844,6 +145954,10 @@
       [
         "Official Microscape game",
         "https://microscape.cc/play/"
+      ],
+      [
+        "In-game pet descriptions · December 18, 2026",
+        "./assets/game-data/pet-descriptions-2026-12-18.json"
       ]
     ],
     "releasePet": true,
@@ -145870,7 +145984,8 @@
     "portrait": {
       "src": "https://microscape.cc/play/assets/petPebble-kKk4uFmc.png",
       "source": "https://microscape.cc/play/"
-    }
+    },
+    "petDescription": "A gray capybara that holds perfectly still and pretends to be a boulder."
   },
   {
     "id": "pet-pickles",
@@ -146240,6 +146355,10 @@
       [
         "Official Microscape game",
         "https://microscape.cc/play/"
+      ],
+      [
+        "In-game pet descriptions · December 18, 2026",
+        "./assets/game-data/pet-descriptions-2026-12-18.json"
       ]
     ],
     "releasePet": true,
@@ -146266,7 +146385,8 @@
     "portrait": {
       "src": "https://microscape.cc/play/assets/petPickles-BNzDoN8r.png",
       "source": "https://microscape.cc/play/"
-    }
+    },
+    "petDescription": "A scruffy cat that lingers near campfires, waiting for scraps."
   },
   {
     "id": "pet-quill",
@@ -146680,6 +146800,10 @@
       [
         "Official Microscape game",
         "https://microscape.cc/play/"
+      ],
+      [
+        "In-game pet descriptions · December 18, 2026",
+        "./assets/game-data/pet-descriptions-2026-12-18.json"
       ]
     ],
     "releasePet": true,
@@ -146706,7 +146830,8 @@
     "portrait": {
       "src": "https://microscape.cc/play/assets/petQuill-DsEFZuuI.png",
       "source": "https://microscape.cc/play/"
-    }
+    },
+    "petDescription": "A wheat gold capybara that dozes in the pile of arrow shavings."
   },
   {
     "id": "pet-riddle",
@@ -146948,6 +147073,10 @@
       [
         "Official Microscape game",
         "https://microscape.cc/play/"
+      ],
+      [
+        "In-game pet descriptions · December 18, 2026",
+        "./assets/game-data/pet-descriptions-2026-12-18.json"
       ]
     ],
     "releasePet": true,
@@ -146974,7 +147103,8 @@
     "portrait": {
       "src": "https://microscape.cc/play/assets/petRiddle-D0lg4CZq.png",
       "source": "https://microscape.cc/play/"
-    }
+    },
+    "petDescription": "An old tome that sprung to life as you were practicing how to be a good magic user, its pages flutter with excitement."
   },
   {
     "id": "pet-sage",
@@ -147448,6 +147578,10 @@
       [
         "Official Microscape game",
         "https://microscape.cc/play/"
+      ],
+      [
+        "In-game pet descriptions · December 18, 2026",
+        "./assets/game-data/pet-descriptions-2026-12-18.json"
       ]
     ],
     "releasePet": true,
@@ -147474,7 +147608,8 @@
     "portrait": {
       "src": "https://microscape.cc/play/assets/petSage-ZKWoThjk.png",
       "source": "https://microscape.cc/play/"
-    }
+    },
+    "petDescription": "A moss brown capybara, smells of every herb!"
   },
   {
     "id": "pet-sandy",
@@ -148124,6 +148259,10 @@
       [
         "Official Microscape game",
         "https://microscape.cc/play/"
+      ],
+      [
+        "In-game pet descriptions · December 18, 2026",
+        "./assets/game-data/pet-descriptions-2026-12-18.json"
       ]
     ],
     "releasePet": true,
@@ -148150,7 +148289,8 @@
     "portrait": {
       "src": "https://microscape.cc/play/assets/petSandy-BJldR3qM.png",
       "source": "https://microscape.cc/play/"
-    }
+    },
+    "petDescription": "A sandy platypus that leaves little tracks across your workbench."
   },
   {
     "id": "pet-scales",
@@ -148286,6 +148426,10 @@
       [
         "Official Microscape game",
         "https://microscape.cc/play/"
+      ],
+      [
+        "In-game pet descriptions · December 18, 2026",
+        "./assets/game-data/pet-descriptions-2026-12-18.json"
       ]
     ],
     "releasePet": true,
@@ -148312,7 +148456,8 @@
     "portrait": {
       "src": "https://microscape.cc/play/assets/petScales-BYhS8znX.png",
       "source": "https://microscape.cc/play/"
-    }
+    },
+    "petDescription": "Harmless enough, if you ignore the way it eyes the mountain when the sky turns red."
   },
   {
     "id": "pet-scoop",
@@ -148962,6 +149107,10 @@
       [
         "Official Microscape game",
         "https://microscape.cc/play/"
+      ],
+      [
+        "In-game pet descriptions · December 18, 2026",
+        "./assets/game-data/pet-descriptions-2026-12-18.json"
       ]
     ],
     "releasePet": true,
@@ -148988,7 +149137,8 @@
     "portrait": {
       "src": "https://microscape.cc/play/assets/petScoop-B3gRDEfx.png",
       "source": "https://microscape.cc/play/"
-    }
+    },
+    "petDescription": "A curious platypus that waddles after you, bill first."
   },
   {
     "id": "pet-scribble",
@@ -149230,6 +149380,10 @@
       [
         "Official Microscape game",
         "https://microscape.cc/play/"
+      ],
+      [
+        "In-game pet descriptions · December 18, 2026",
+        "./assets/game-data/pet-descriptions-2026-12-18.json"
       ]
     ],
     "releasePet": true,
@@ -149256,7 +149410,8 @@
     "portrait": {
       "src": "https://microscape.cc/play/assets/petScribble-ashPc_mO.png",
       "source": "https://microscape.cc/play/"
-    }
+    },
+    "petDescription": "A navy bound book that doodles in its own margins when it thinks no one is reading."
   },
   {
     "id": "pet-smudge",
@@ -149854,6 +150009,10 @@
       [
         "Official Microscape game",
         "https://microscape.cc/play/"
+      ],
+      [
+        "In-game pet descriptions · December 18, 2026",
+        "./assets/game-data/pet-descriptions-2026-12-18.json"
       ]
     ],
     "releasePet": true,
@@ -149880,7 +150039,8 @@
     "portrait": {
       "src": "https://microscape.cc/play/assets/petSmudge-CLPbMpYL.png",
       "source": "https://microscape.cc/play/"
-    }
+    },
+    "petDescription": "A coal black capybara. Loves to nap by the forge."
   },
   {
     "id": "pet-stitch",
@@ -150530,6 +150690,10 @@
       [
         "Official Microscape game",
         "https://microscape.cc/play/"
+      ],
+      [
+        "In-game pet descriptions · December 18, 2026",
+        "./assets/game-data/pet-descriptions-2026-12-18.json"
       ]
     ],
     "releasePet": true,
@@ -150556,7 +150720,8 @@
     "portrait": {
       "src": "https://microscape.cc/play/assets/petStitch-B3RQpP4J.png",
       "source": "https://microscape.cc/play/"
-    }
+    },
+    "petDescription": "A taupe capybara with an eye for good leather."
   },
   {
     "id": "pet-stump",
@@ -150726,6 +150891,10 @@
       [
         "Official Microscape game",
         "https://microscape.cc/play/"
+      ],
+      [
+        "In-game pet descriptions · December 18, 2026",
+        "./assets/game-data/pet-descriptions-2026-12-18.json"
       ]
     ],
     "releasePet": true,
@@ -150752,7 +150921,8 @@
     "portrait": {
       "src": "https://microscape.cc/play/assets/petStump-BKqlJ_HJ.png",
       "source": "https://microscape.cc/play/"
-    }
+    },
+    "petDescription": "An olive brown capybara, easily mistaken for undergrowth until it moves."
   },
   {
     "id": "pet-tinderling",
@@ -150970,6 +151140,10 @@
       [
         "Official Microscape game",
         "https://microscape.cc/play/"
+      ],
+      [
+        "In-game pet descriptions · December 18, 2026",
+        "./assets/game-data/pet-descriptions-2026-12-18.json"
       ]
     ],
     "releasePet": true,
@@ -150996,7 +151170,8 @@
     "portrait": {
       "src": "https://microscape.cc/play/assets/petTinderling-VmY5XRBI.png",
       "source": "https://microscape.cc/play/"
-    }
+    },
+    "petDescription": "A small floating flame that drifts beside you. It gives off a gentle warmth."
   },
   {
     "id": "pet-winkle",
@@ -151166,6 +151341,10 @@
       [
         "Official Microscape game",
         "https://microscape.cc/play/"
+      ],
+      [
+        "In-game pet descriptions · December 18, 2026",
+        "./assets/game-data/pet-descriptions-2026-12-18.json"
       ]
     ],
     "releasePet": true,
@@ -151192,7 +151371,8 @@
     "portrait": {
       "src": "https://microscape.cc/play/assets/petWinkle-CxEXDKJC.png",
       "source": "https://microscape.cc/play/"
-    }
+    },
+    "petDescription": "A shimmering blue butterfly that seems to enjoy the sound of chopping wood."
   },
   {
     "id": "pet-dwarven-cannon",
@@ -151298,11 +151478,16 @@
       [
         "Microscape official game",
         "https://microscape.cc/play/"
+      ],
+      [
+        "Archived beta pet description",
+        "./assets/game-data/pet-descriptions-2026-12-18.json"
       ]
     ],
     "availabilityStatus": "absent-current-build",
     "gameId": "dwarvenCannon",
-    "releasePet": true
+    "releasePet": true,
+    "petDescription": "This thing feels out of place to you..."
   },
   {
     "id": "shop-avas-cookery",

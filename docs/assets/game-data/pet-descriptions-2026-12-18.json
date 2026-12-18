@@ -1,0 +1,273 @@
+{
+  "checkedAt": "2026-12-18",
+  "current": {
+    "build": "index-CRQP536T.js",
+    "url": "https://microscape.cc/play/assets/index-CRQP536T.js",
+    "sha256": "94e3e4135763037a8bcba110be913b4c04e40acb0f37d662f536c816262c20ad"
+  },
+  "archived": {
+    "label": "Archived pre-1.0 client",
+    "sha256": "0d137962bcd42a8f4c36bfe24ae6329afa8a050559a18b8fd38439eee08aac78"
+  },
+  "pets": [
+    {
+      "wikiId": "pet-amber",
+      "gameId": "petAmber",
+      "name": "Amber",
+      "description": "An orange butterfly that warms its wings on fresh cut logs.",
+      "source": "current"
+    },
+    {
+      "wikiId": "pet-beatrix",
+      "gameId": "petBeatrix",
+      "name": "Beatrix",
+      "description": "A single loyal bee. She hums along beside you, forever between flowers.",
+      "source": "current"
+    },
+    {
+      "wikiId": "pet-biscuit",
+      "gameId": "petBiscuit",
+      "name": "Biscuit",
+      "description": "A pale golden capybara that smells faintly of fresh bread.",
+      "source": "current"
+    },
+    {
+      "wikiId": "pet-blue-lobster",
+      "gameId": "petBlueLobster",
+      "name": "Blob",
+      "description": "This appears to be a blue lobster, a catch so rare you begin to wonder if others are just painting regular lobsters...",
+      "source": "current"
+    },
+    {
+      "wikiId": "pet-bog",
+      "gameId": "petBog",
+      "name": "Bog",
+      "description": "A loyal frog found in the swamps.",
+      "source": "current"
+    },
+    {
+      "wikiId": "pet-chia",
+      "gameId": "petChia",
+      "name": "Chia",
+      "description": "A gray squirrel that hides seeds in every pocket you own.",
+      "source": "current"
+    },
+    {
+      "wikiId": "pet-cinder",
+      "gameId": "petCinder",
+      "name": "Cinder",
+      "description": "An orange capybara, always warm to the touch.",
+      "source": "current"
+    },
+    {
+      "wikiId": "pet-clement",
+      "gameId": "petClement",
+      "name": "Clement",
+      "description": "An off-white capybara named by the monks.",
+      "source": "current"
+    },
+    {
+      "wikiId": "pet-crumpet",
+      "gameId": "petCrumpet",
+      "name": "Crumpet",
+      "description": "A cream colored cat that waits by the stove for a taste.",
+      "source": "current"
+    },
+    {
+      "wikiId": "pet-ember",
+      "gameId": "petEmber",
+      "name": "Ember",
+      "description": "A low smoldering flame that never quite goes out.",
+      "source": "current"
+    },
+    {
+      "wikiId": "pet-fibs",
+      "gameId": "petFibs",
+      "name": "Fibs",
+      "description": "A squirrel that chittered at you until you fed it. Now it won't leave.",
+      "source": "current"
+    },
+    {
+      "wikiId": "pet-gloop",
+      "gameId": "petGloop",
+      "name": "Gloop",
+      "description": "A mossy green slime that smells faintly of herbs.",
+      "source": "current"
+    },
+    {
+      "wikiId": "pet-golem-core",
+      "gameId": "petGolemCore",
+      "name": "Golem Core",
+      "description": "A small golem fragment found deep within the mines. It seems to have taken a liking to you.",
+      "source": "current"
+    },
+    {
+      "wikiId": "pet-greta",
+      "gameId": "petGreta",
+      "name": "Greta",
+      "description": "A bronze enchanted hammer. She keeps time with every strike at the anvil.",
+      "source": "current"
+    },
+    {
+      "wikiId": "pet-hilda",
+      "gameId": "petHilda",
+      "name": "Hilda",
+      "description": "A hammer forged with one strike too many. Now it drifts at your side, dreaming of metal to shape.",
+      "source": "current"
+    },
+    {
+      "wikiId": "pet-hubble",
+      "gameId": "petHubble",
+      "name": "Hubble",
+      "description": "A bubbly slime that wobbles along beside you. It seems to have absorbed one too many potions.",
+      "source": "current"
+    },
+    {
+      "wikiId": "pet-mercy",
+      "gameId": "petMercy",
+      "name": "Mercy",
+      "description": "A pale white moth that settles softly on gravestones.",
+      "source": "current"
+    },
+    {
+      "wikiId": "pet-merlin",
+      "gameId": "petMerlin",
+      "name": "Merlin",
+      "description": "A silvery capybara with the barest blue cast, calm even around sparks.",
+      "source": "current"
+    },
+    {
+      "wikiId": "pet-mossy",
+      "gameId": "petMossy",
+      "name": "Mossy",
+      "description": "A golem fragment overgrown with moss. It hums quietly near fresh ore.",
+      "source": "current"
+    },
+    {
+      "wikiId": "pet-murk",
+      "gameId": "petMurk",
+      "name": "Murk",
+      "description": "A brown toad that blends right into the riverbank mud.",
+      "source": "current"
+    },
+    {
+      "wikiId": "pet-otter",
+      "gameId": "petOtter",
+      "name": "Otter",
+      "description": "An unbothered capybara that likes to sit beside people who fish.",
+      "source": "current"
+    },
+    {
+      "wikiId": "pet-peace-moth",
+      "gameId": "petPeaceMoth",
+      "name": "Peace Moth",
+      "description": "A pale moth that flutters silently beside you. It seems to glow faintly in the dark.",
+      "source": "current"
+    },
+    {
+      "wikiId": "pet-pebble",
+      "gameId": "petPebble",
+      "name": "Pebble",
+      "description": "A gray capybara that holds perfectly still and pretends to be a boulder.",
+      "source": "current"
+    },
+    {
+      "wikiId": "pet-pickles",
+      "gameId": "petPickles",
+      "name": "Pickles",
+      "description": "A scruffy cat that lingers near campfires, waiting for scraps.",
+      "source": "current"
+    },
+    {
+      "wikiId": "pet-quill",
+      "gameId": "petQuill",
+      "name": "Quill",
+      "description": "A wheat gold capybara that dozes in the pile of arrow shavings.",
+      "source": "current"
+    },
+    {
+      "wikiId": "pet-riddle",
+      "gameId": "petRiddle",
+      "name": "Riddle",
+      "description": "An old tome that sprung to life as you were practicing how to be a good magic user, its pages flutter with excitement.",
+      "source": "current"
+    },
+    {
+      "wikiId": "pet-sage",
+      "gameId": "petSage",
+      "name": "Sage",
+      "description": "A moss brown capybara, smells of every herb!",
+      "source": "current"
+    },
+    {
+      "wikiId": "pet-sandy",
+      "gameId": "petSandy",
+      "name": "Sandy",
+      "description": "A sandy platypus that leaves little tracks across your workbench.",
+      "source": "current"
+    },
+    {
+      "wikiId": "pet-scales",
+      "gameId": "petScales",
+      "name": "Scales",
+      "description": "Harmless enough, if you ignore the way it eyes the mountain when the sky turns red.",
+      "source": "current"
+    },
+    {
+      "wikiId": "pet-scoop",
+      "gameId": "petScoop",
+      "name": "Scoop",
+      "description": "A curious platypus that waddles after you, bill first.",
+      "source": "current"
+    },
+    {
+      "wikiId": "pet-scribble",
+      "gameId": "petScribble",
+      "name": "Scribble",
+      "description": "A navy bound book that doodles in its own margins when it thinks no one is reading.",
+      "source": "current"
+    },
+    {
+      "wikiId": "pet-smudge",
+      "gameId": "petSmudge",
+      "name": "Smudge",
+      "description": "A coal black capybara. Loves to nap by the forge.",
+      "source": "current"
+    },
+    {
+      "wikiId": "pet-stitch",
+      "gameId": "petStitch",
+      "name": "Stitch",
+      "description": "A taupe capybara with an eye for good leather.",
+      "source": "current"
+    },
+    {
+      "wikiId": "pet-stump",
+      "gameId": "petStump",
+      "name": "Stump",
+      "description": "An olive brown capybara, easily mistaken for undergrowth until it moves.",
+      "source": "current"
+    },
+    {
+      "wikiId": "pet-tinderling",
+      "gameId": "petTinderling",
+      "name": "Tinderling",
+      "description": "A small floating flame that drifts beside you. It gives off a gentle warmth.",
+      "source": "current"
+    },
+    {
+      "wikiId": "pet-winkle",
+      "gameId": "petWinkle",
+      "name": "Winkle",
+      "description": "A shimmering blue butterfly that seems to enjoy the sound of chopping wood.",
+      "source": "current"
+    },
+    {
+      "wikiId": "pet-dwarven-cannon",
+      "gameId": "dwarvenCannon",
+      "name": "Dwarven Cannon",
+      "description": "This thing feels out of place to you...",
+      "source": "archived-beta"
+    }
+  ]
+}
