@@ -1,22 +1,26 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import {parseHTML} from "linkedom";
-import {overlaySkills,overlayConfiguration,overlayUrl,skillProgress,overlayStats,freshSnapshot,overlayEvent,trackOverlayXp,overlayRefreshMs} from "../docs/obs-overlay-model.js";
+import {overlaySkills,overlayLayouts,overlayConfiguration,overlayUrl,skillProgress,overlayStats,freshSnapshot,overlayEvent,trackOverlayXp,overlayRefreshMs,overlayLevelGains,overlayPopupDurationMs} from "../docs/obs-overlay-model.js";
 import {streamCommunities} from "../api-gateway/stream-communities.js";
 import gateway from "../api-gateway/_worker.js";
 import {overlayEquipment,equippedOverlayItems} from "../docs/obs-overlay-equipment.js";
 import {renderOverlayEquipment} from "../docs/obs-overlay-equipment-view.js";
 import {overlayChannelIdentity,renderOverlayChannel} from "../docs/obs-overlay-channel.js";
+import {renderOverlayFormat} from "../docs/obs-overlay-formats.js";
 const now=Date.now(),origin="https://microscapewiki.com";
 const config=overlayConfiguration("player=User12345&channel=MzDunk&skill=cooking&accent=violet&layout=frame");
 assert.equal(config.channel,"mzdunk");
-assert.equal(overlayUrl(config,origin),origin+"/overlays/obs/?player=User12345&channel=mzdunk&skill=cooking&accent=violet&layout=frame&tab=bonuses&size=standard&position=bottom-left");
+assert.equal(overlayUrl(config,origin),origin+"/overlays/obs/?player=User12345&channel=mzdunk&skill=cooking&accent=violet&layout=frame&tab=bonuses&size=standard&position=bottom-left&nameplate=show");
 assert.equal(new URL(overlayUrl({...config,tab:"gear"},origin)).searchParams.get("tab"),"gear");assert.equal(overlayConfiguration("player=User12345&tab=invalid").tab,"bonuses");
 const defaults=overlayConfiguration("player=User12345");assert.equal(defaults.size,"standard");assert.equal(defaults.position,"bottom-left");assert.equal(defaults.layout,"card");
 const invalidPresentation=overlayConfiguration("player=User12345&size=999&position=outside&layout=invalid");assert.equal(invalidPresentation.size,"standard");assert.equal(invalidPresentation.position,"bottom-left");assert.equal(invalidPresentation.layout,"card");
-for(const layout of ["card","compact","frame"])for(const size of ["small","standard","large"])for(const position of ["top-left","top-right","bottom-left","bottom-right"]){
-  const chosen={...defaults,layout,size,position,tab:"gear"};assert.deepEqual(overlayConfiguration(new URL(overlayUrl(chosen,origin)).search),chosen,"Copied links retain card layout, size, corner and starting tab");
+for(const layout of overlayLayouts)for(const size of ["small","standard","large"])for(const position of ["top-left","top-right","bottom-left","bottom-right"])for(const nameplate of ["show","hide"]){
+  const chosen={...defaults,layout,size,position,nameplate,tab:"gear"};assert.deepEqual(overlayConfiguration(new URL(overlayUrl(chosen,origin)).search),chosen,"Copied links retain format, size, corner, nameplate and starting tab");
 }
+assert.equal(defaults.nameplate,"show");assert.equal(overlayConfiguration("player=User12345&nameplate=invalid").nameplate,"show");
+assert(!new URL(overlayUrl({...defaults,layout:"popup",preview:"1"},origin)).searchParams.has("preview"),"Copied OBS sources must exclude simulated preview events");
+assert.equal(overlayPopupDurationMs,8000);
 assert.throws(()=>overlayConfiguration("player=%3Cscript%3E"),/valid/);
 assert.throws(()=>overlayConfiguration("player="),/valid/);
 assert.equal(overlayConfiguration("player=User12345").channel,"user12345");
@@ -83,6 +87,13 @@ try{
   assert.equal(trackOverlayXp(tracking,profile),tracking,"Older responses must not roll XP back");
   tracking=trackOverlayXp(tracking,{...cooking,checkedAt:now+60000});assert.equal(tracking.observedAt,now+30000,"No new XP is not proof of a current activity");
   tracking=trackOverlayXp(tracking,{...cooking,checkedAt:now+90000,player:{...cooking.player,exp:{...cooking.player.exp,ranged:850}}});assert.equal(tracking.skill,"ranged");assert.equal(tracking.baseline.cooking,830);
+  const baseline={checkedAt:now,player:{name:"User12345",exp:startingExp}},levelled={checkedAt:now+30000,player:{name:"User12345",exp:{...startingExp,attack:830,cooking:1740}}};
+  assert.deepEqual(overlayLevelGains(null,levelled),[],"First load is a baseline, not a level-up alert");
+  assert.deepEqual(overlayLevelGains(baseline,levelled).map(({skill,from,to})=>({skill,from,to})),[{skill:"attack",from:1,to:2},{skill:"cooking",from:1,to:3}],"Detect all skills and multi-level jumps in in-game order");
+  assert.deepEqual(overlayLevelGains(levelled,levelled),[],"Cached snapshots cannot replay alerts");assert.deepEqual(overlayLevelGains(levelled,baseline),[],"Older data cannot trigger alerts");
+  assert.deepEqual(overlayLevelGains(baseline,{...levelled,player:{...levelled.player,name:"SomeoneElse"}}),[],"Different players cannot share an alert baseline");
+  assert.deepEqual(overlayLevelGains(baseline,{...levelled,player:{...levelled.player,exp:{...startingExp,attack:829}}}),[],"XP gain below a level threshold is not a level-up");
+  assert.deepEqual(overlayLevelGains(levelled,{...baseline,checkedAt:now+60000}),[],"An XP rollback is not a level gain");
 }finally{globalThis.fetch=actualFetch;}
 // Exercise real sprite setup with a fake canvas/clock, without hover or network.
 const oldImage=globalThis.Image,oldRaf=globalThis.requestAnimationFrame,oldCancel=globalThis.cancelAnimationFrame;
@@ -117,7 +128,7 @@ const brandedView=renderOverlayChannel(brandedIdentity,uiE);assert.equal(branded
 brandedView.querySelector('img').dispatchEvent(new ui.window.Event("error"));assert(!brandedView.querySelector('img'));assert(brandedView.querySelector('.obs-channel-placeholder'));
 assert.equal(overlayChannelIdentity("mzdunk",{channel:"other",name:"Wrong Name"},{channel:"mzdunk",name:"MzDunk",avatar:"javascript:alert(1)"}).avatar,null);
 assert.equal(overlayChannelIdentity("mzdunk",null,{channel:"mzdunk",name:"MzDunk"}).name,"MzDunk");
-const uiPlayer={exp:startingExp,equipment:{skin:"skin1",hair:"ponytailPeach",head:"mithrilMedHelm",weapon:"adamantDagger",pet:"petPickles",potion1:"attackPotion"}};
+const uiPlayer={name:"User12345",exp:startingExp,equipment:{skin:"skin1",hair:"ponytailPeach",head:"mithrilMedHelm",weapon:"adamantDagger",pet:"petPickles",potion1:"attackPotion"}};
 let chosenTab="bonuses";
 const equipmentView=renderOverlayEquipment(uiPlayer,uiArt,uiE,{onTab:tab=>{chosenTab=tab;}});ui.document.querySelector("main").append(equipmentView);
 assert.equal(equipmentView.querySelector('#obs-equipment-tab-bonuses').getAttribute("aria-selected"),"true");
@@ -126,6 +137,16 @@ assert.equal(equipmentView.querySelectorAll('.obs-gear-item img').length,4,"Only
 assert.equal(equipmentView.querySelectorAll('.obs-derived-stats > div').length,3,"HP and max hits remain visible on the gear tab");
 const refreshedView=renderOverlayEquipment(uiPlayer,uiArt,uiE,{activeTab:chosenTab});assert.equal(refreshedView.querySelector('#obs-equipment-tab-gear').getAttribute("aria-selected"),"true");
 refreshedView.querySelector('#obs-equipment-tab-bonuses').dispatchEvent(new ui.window.Event("click"));assert(refreshedView.querySelector('.obs-equipment-grid'));assert(!refreshedView.querySelector('.obs-gear-grid'));
+const formatInput={player:uiPlayer,identity:brandedIdentity,art:uiArt,skill:"cooking",progress:skillProgress(0),gain:0,stats:overlayStats(startingExp),nameplate:"show"};
+for(const layout of ["ribbon","sprites","sidebar","popup"]){
+  const formatView=renderOverlayFormat({...formatInput,layout,character:uiE("div",{class:"test-character"}),pet:uiE("div",{class:"test-pet"}),event:{skill:"cooking",from:1,to:2}},uiE);
+  assert(formatView.querySelector('.test-character'));assert(formatView.querySelector('.test-pet'));assert.match(formatView.textContent,/User12345/);
+  if(layout==="popup"){assert.match(formatView.textContent,/Cooking.*Level 1 → 2/s);assert(!formatView.querySelector('.obs-demo-badge'),"Actual level-up alerts must not be labelled as simulations");}
+  if(["ribbon","sidebar"].includes(layout))assert.equal(formatView.querySelector('[role=progressbar]').getAttribute('aria-valuenow'),"0.0");
+}
+const nameless=renderOverlayFormat({...formatInput,layout:"sprites",nameplate:"hide",character:uiE("div")},uiE);assert(!nameless.querySelector('.obs-sprite-nameplate'));
+const demoAlert=renderOverlayFormat({...formatInput,layout:"popup",character:uiE("div"),event:{skill:"fishing",from:46,to:47,demo:true}},uiE);assert.equal(demoAlert.querySelector('.obs-demo-badge').textContent,"DEMO");
+const autoRibbon=renderOverlayFormat({...formatInput,layout:"ribbon",character:uiE("div"),skill:null,progress:null},uiE);assert.match(autoRibbon.textContent,/Waiting for an XP increase/);
 const {document:page}=parseHTML(await fs.readFile(new URL("../.seo-site/obs-overlay/index.html",import.meta.url),"utf8"));
 assert.match(page.querySelector("main").textContent,/OBS Overlay.*BETA/s);
 assert.equal(page.querySelector('#obs-player').getAttribute("placeholder"),"e.g. User12345");
@@ -134,6 +155,9 @@ assert.equal(page.querySelector('#obs-skill option').getAttribute("value"),"auto
 assert.equal(page.querySelector('#obs-size option').getAttribute("value"),"standard");
 assert.equal(page.querySelectorAll('#obs-position option').length,4);
 assert(page.querySelector('#obs-layout option[value="compact"]'));
+assert.deepEqual([...page.querySelectorAll('#obs-layout option')].map(n=>n.getAttribute('value')),overlayLayouts);
+assert(page.querySelector('#obs-nameplate option[value="hide"]'));
+assert.match(page.querySelector('.obs-popup-preview-help').textContent,/simulated 8-second/);
 assert.match(page.querySelector('.obs-instructions').textContent,/1920.*1080/);
 assert(!page.querySelector('#obs-community-search'));assert(!page.querySelector('#obs-custom-channel'));
 assert.equal(page.querySelector('#obs-channel').getAttribute("role"),"combobox");
@@ -143,4 +167,5 @@ assert.equal(page.querySelector('#wiki-nav .nav-beta').textContent,"BETA");
 const {document:overlay}=parseHTML(await fs.readFile(new URL("../.seo-site/overlays/obs/index.html",import.meta.url),"utf8"));
 assert.match(overlay.querySelector('meta[name=robots]').getAttribute("content"),/noindex/);
 assert(!overlay.querySelector(".site-header"));
-console.log("Passed: equipment tabs and retained selection, gear-only icons, copied starting-view URLs, persistent HP/max hits, animated player/pet frames, equipment formulas, XP tracking and generated overlay pages.");
+await import("./check-obs-alerts.mjs");
+console.log("Passed: all seven formats, 168 presentation URL combinations, optional nameplates, preview-only demos, real level gains, alert timing, equipment tabs, animated player/pet frames, equipment formulas, XP tracking and generated overlay pages.");

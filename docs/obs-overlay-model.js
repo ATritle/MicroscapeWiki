@@ -2,6 +2,8 @@ export const overlaySkills=["attack","strength","defense","evilMagic","ranged","
 export const skillName=id=>({evilMagic:"Evil Magic",goodMagic:"Good Magic"}[id]||id[0].toUpperCase()+id.slice(1));
 export const validOverlayName=value=>typeof value==="string"&&/^[a-zA-Z0-9_]{1,25}$/.test(value);
 export const overlayRefreshMs=30000;
+export const overlayLayouts=["card","compact","ribbon","sprites","sidebar","popup","frame"];
+export const overlayPopupDurationMs=8000;
 const thresholds=[0,0];let points=0;
 for(let n=1;n<999;n++){points+=Math.floor(n+300*2**(n/7));thresholds[n+1]=Math.floor(points/4)*10;}
 export function skillProgress(xp){
@@ -16,7 +18,7 @@ export function overlayStats(exp){
 export function overlayConfiguration(params){
   const p=new URLSearchParams(params),player=p.get("player")?.trim()||"",channel=p.get("channel")?.trim()||player;
   if(!validOverlayName(player)||!validOverlayName(channel))throw Error("Enter a valid game username and Twitch channel name (letters, numbers and underscores).");
-  return {player,channel:channel.toLowerCase(),skill:overlaySkills.includes(p.get("skill"))?p.get("skill"):"auto",accent:["teal","gold","violet"].includes(p.get("accent"))?p.get("accent"):"teal",layout:["compact","frame"].includes(p.get("layout"))?p.get("layout"):"card",tab:p.get("tab")==="gear"?"gear":"bonuses",size:["small","large"].includes(p.get("size"))?p.get("size"):"standard",position:["top-left","top-right","bottom-right"].includes(p.get("position"))?p.get("position"):"bottom-left"};
+  return {player,channel:channel.toLowerCase(),skill:overlaySkills.includes(p.get("skill"))?p.get("skill"):"auto",accent:["teal","gold","violet"].includes(p.get("accent"))?p.get("accent"):"teal",layout:overlayLayouts.includes(p.get("layout"))?p.get("layout"):"card",tab:p.get("tab")==="gear"?"gear":"bonuses",size:["small","large"].includes(p.get("size"))?p.get("size"):"standard",position:["top-left","top-right","bottom-right"].includes(p.get("position"))?p.get("position"):"bottom-left",nameplate:p.get("nameplate")==="hide"?"hide":"show"};
 }
 // Infer only an observed XP change. Cached/older profiles cannot reset tracking.
 export function trackOverlayXp(state,profile){
@@ -25,6 +27,14 @@ export function trackOverlayXp(state,profile){
   if(profile.checkedAt<=state.checkedAt)return state;
   const gains=overlaySkills.map(id=>({id,gain:exp[id]-state.previous[id]})).filter(row=>row.gain>0).sort((a,b)=>b.gain-a.gain);
   return {...state,previous:{...exp},checkedAt:profile.checkedAt,...(gains.length?{skill:gains[0].id,observedAt:profile.checkedAt}:{})};
+}
+// First load establishes a baseline. Only newer snapshots of the same player can trigger alerts.
+export function overlayLevelGains(previous,next){
+  if(!previous||!next||next.checkedAt<=previous.checkedAt||next.player.name.toLowerCase()!==previous.player.name.toLowerCase())return [];
+  return overlaySkills.flatMap(skill=>{
+    const from=skillProgress(previous.player.exp[skill]).level,to=skillProgress(next.player.exp[skill]).level;
+    return to>from?[{skill,from,to,player:next.player.name,checkedAt:next.checkedAt}]:[];
+  });
 }
 export function overlayUrl(config,base){
   const url=new URL("/overlays/obs/",base);url.search=new URLSearchParams(overlayConfiguration(new URLSearchParams(config))).toString();return url.href;
