@@ -20,6 +20,7 @@ export function publicUrl(value, byId) {
   return result + (query ? "?" + query : "");
 }
 export function legacyRoute(location, byId, groups) {
+  if (/^#\/entry\/activity-queue(?:\?|$)/.test(location.hash)) return "/entry/activity-planner";
   if (location.hash.startsWith("#/")) return location.hash.slice(1);
   let parts;
   try { parts = location.pathname.replace(/\/index\.html$/, "/").split("/").filter(Boolean).map(decodeURIComponent); }

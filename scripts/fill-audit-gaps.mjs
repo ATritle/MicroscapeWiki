@@ -143,7 +143,7 @@ for (const id of sourceIds) {
     entry.sections = [];
     section(entry, "How to obtain", "The item definition identifies Food Scraps as leftovers from eating. They can appear as a by-product of food consumption rather than a standard crafting output or enemy drop. The public client does not specify a per-meal probability or which foods produce them.");
     section(entry, "Managing the leftovers", "Food Scraps occupy space in the loot bag. Check Activity & Loot when managing supplies; do not plan a farming rate from an unspecified chance.");
-    related(entry, "food", "combat", "activity-queue");
+    related(entry, "food", "combat", "activity-planner");
   }
   facts(entry, [["Availability", {
     "documented-source":"Mechanic documented in checked beta client",
@@ -185,7 +185,7 @@ table(nonCombat, {title:"Non-combat skills", columns:["Skill", "What you do"], r
   ["Fletching", "Make bows and ammunition"], ["Herblaw", "Brew potions"], ["Good Magic", "Cast utility spells"],
   ["Piety", "Bury remains and perform offerings or exchanges"]
 ]});
-related(nonCombat, "cooking", "crafting", "double-up-bonus", "ticks", "energy", "activity-queue");
+related(nonCombat, "cooking", "crafting", "double-up-bonus", "ticks", "energy", "activity-planner");
 checked(nonCombat);
 
 const doubleUp = named("double-up-bonus");

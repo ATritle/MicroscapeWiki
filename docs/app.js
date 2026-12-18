@@ -2,16 +2,15 @@ import {communityApiBase} from "./api-config.js?v=community-api-20261119";
 import {trackPageView} from "./analytics.js?v=ga4-20261123";
 import {renderLeaderboards} from "./leaderboards.js?v=patch-20261217";
 import {renderAchievementsBook} from "./achievements-book.js?v=patch-20261217";
-import {renderActivityPlanner} from "./queue-planner.js?v=patch-20261217";
-import {renderMembershipQueue} from "./membership-queue.js?v=patch-20261217";
-import { guides } from "./guides.js?v=patch-20261217";
+import {renderActivityPlanner} from "./queue-planner.js?v=remove-queue-20261218";
+import { guides } from "./guides.js?v=remove-queue-20261218";
 import {renderBazaar} from "./bazaar.js?v=patch-20261217";
 import {renderBazaarWalkthrough} from "./bazaar-walkthrough.js?v=patch-20261217";
 import { tutorials } from "./tutorials.js?v=release-20261119";
 import { buildPetEntries } from "./pets.js?v=release-20261119";
 import { itemIcons, itemIconGroups } from "./item-icons.js?v=patch-20261217";
 import { renderPlayerLookup } from "./player-lookup.js?v=patch-20261217";
-import {publicUrl, legacyRoute, pageMetadata, updateMetadata} from "./seo.js?v=community-averages-20261216";
+import {publicUrl, legacyRoute, pageMetadata, updateMetadata} from "./seo.js?v=remove-queue-20261218";
 import {lookupXpPlayer, lookupXpSuggestions, xpPlayerProgress, xpSkills} from "./xp-player.js?v=hypothetical-20261121";
 import {spriteMotion,prepareSpriteFrame,stopSpritePreviews} from "./sprite-animation.js?v=equipment-20261124";
 import {renderWorldMap} from "./world-map.js?v=map-food-search-20261121";
@@ -52,7 +51,7 @@ const mzDunkProfile = {
 };
 const mzDunkStatusMaxAge = 10 * 60_000;
 const topicOrder = ["skills", "items", "foes", "locations", "shops", "abilities", "pets", "achievements", "bazaar", "reference"];
-const featured = ["release-changes", "getting-started", "energy", "dungeons", "bazaar", "activity-queue"];
+const featured = ["release-changes", "getting-started", "energy", "dungeons", "bazaar", "activity-planner"];
 const displayCount = 36;
 let referenceLoadFailed = false;
 let liveDropsSnapshot;
@@ -173,8 +172,7 @@ function renderNav(category, currentId, home, liveDrops, playerLookup, activityC
       ["Activity comparison", "#/activity-comparison", "⇄", activityComparison],
       ["Gear comparison", "#/gear-comparison", "◇", gearComparison],
       ["Release notes", entryUrl("release-notes"), "◷", currentId === "release-notes"],
-      ["About and sources", entryUrl("about"), "ⓘ", currentId === "about"],
-      ["BETA-Activity Queue", entryUrl("activity-queue"), "☷", currentId === "activity-queue"]
+      ["About and sources", entryUrl("about"), "ⓘ", currentId === "about"]
     ]]
   ];
   nav.replaceChildren(...sections.map(([heading, links]) => element("div", {class:"nav-group"},
@@ -993,8 +991,8 @@ function renderEntry(entry, category) {
   if (entry.id === "bazaar") article.append(link("Search live Bazaar orders →", "#/bazaar", "button"),renderBazaarWalkthrough(element,"bazaar-article-visual"),element("h2",{},"More detail and common questions"));
   if (entry.calculator) article.append(calculator(), link("Open Activity Comparison", "#/activity-comparison", "button"));
   if (entry.id === "vendor") article.append(link("Browse shops and vendors", categoryUrl("shops"), "button"));
-  if (entry.id === "activity-queue" || entry.id === "activity-planner") {
-    const planner=(entry.id === "activity-queue" ? renderMembershipQueue : renderActivityPlanner)({e:element,byId,entryUrl});
+  if (entry.id === "activity-planner") {
+    const planner=renderActivityPlanner({e:element,byId,entryUrl});
     article.append(planner.node);
     disposeQueuePlanner=planner.dispose;
   }

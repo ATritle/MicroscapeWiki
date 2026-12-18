@@ -7,8 +7,7 @@ export function queueDuration(seconds){if(!Number.isFinite(seconds))return 'Not 
 export function renderActivityPlanner({e,byId,entryUrl}){
   const node=e('section',{class:'queue-planner',id:'queue-planner','aria-labelledby':'queue-planner-title'},
     e('div',{class:'queue-heading'},e('div',{},e('p',{class:'queue-eyebrow'},'MATERIALS · XP · TIME'),e('h2',{id:'queue-planner-title'},'Activity Planner')),e('span',{class:'queue-count'},'Up to 20 steps')),
-    e('p',{class:'queue-intro'},'Choose activities to calculate materials, projected XP and active time. Save a plan on this device or share a link.'),
-    e('p',{class:'queue-help'},'Need activities with saved-loadout changes between them? ',e('a',{href:entryUrl('activity-queue')},'Open Activity Queue')));
+    e('p',{class:'queue-intro'},'Choose activities to calculate materials, projected XP and active time. Save a plan on this device or share a link.'));
   const loading=e('p',{role:'status'},'Loading the activity planner…');node.append(loading);
   let disposed=false,request,timer,suggestionRequest;
   if(globalThis.__WIKI_PRERENDER__){loading.textContent='Choose activities, estimate XP and time, and budget materials across your plan. The interactive planner loads in your browser.';return {node,dispose(){}};}

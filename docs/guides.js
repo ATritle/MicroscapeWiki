@@ -1,4 +1,4 @@
-import {releaseGuide} from "./release-guide.js?v=release-20261119";
+import {releaseGuide} from "./release-guide.js?v=remove-queue-20261218";
 const official = "https://microscape.cc/";
 const patches = "https://microscape.cc/patch-notes/";
 const wiki = "https://microscape.miraheze.org/wiki/";
@@ -36,7 +36,7 @@ export const guides = [
       ["If an activity stops", "Check for an Energy runout event in the Journal. Then review the activity for exhausted materials, ammunition, runes or food. For a dungeon run, also examine its entry or chamber requirements."],
       ["Redeem Channel Points for Energy", "Open the Channel Points menu below Twitch chat. Look for Microscape rewards such as I’m lurkin’ n scapin’, +6hr for Me, or +1hr for All. The first counts as participation; the other two grant bonus Energy to you or the community, respectively. " + lurkPrice + " A streamer can rename or disable rewards, so read the description and point cost before redeeming."]
     ],
-    related: ["getting-started", "activity-queue", "audience-favor"],
+    related: ["getting-started", "activity-planner", "audience-favor"],
     sources: [["Microscape game: Streams and Journal", official + "play/"], ["Twitch Channel Points viewer guide", twitchPoints], ["Energy reference on Miraheze", wiki + "Energy"]]
   },
   {
@@ -61,7 +61,7 @@ export const guides = [
       ["Start with the encounter", "The Sump is home to Gurgle. Its battle shows your progress through three splits. King Onyx Dragon now has 2,790 HP in the release definition. Follow phase cues and review the current foe record before committing supplies."],
       ["Spend coins inside the boss lairs", "The Rusty Chest in The Sump exchanges 16 Rusty Coins for Rubber Boots, 128 for Fletcher’s Cloak or 256 for a Wedding Band. The Bloodied Chest in Havendell Lair and Scorched Chest in King Onyx Dragon’s lair offer their own fixed rewards. Each exchange requires Piety 1. See the location and coin pages for full costs. The beta Jester’s Pouch coin exchanges were removed."]
     ],
-    related: ["the-sump", "gurgle", "king-onyx-dragon", "havendell-lair", "rusty-coin", "bloodied-coin", "scorched-coin", "combat", "activity-queue", "release-changes"],
+    related: ["the-sump", "gurgle", "king-onyx-dragon", "havendell-lair", "rusty-coin", "bloodied-coin", "scorched-coin", "combat", "activity-planner", "release-changes"],
     sources: [["September 21, September 30 and October 28 patch notes", patches], ["Gurgle reference on Miraheze", wiki + "Foe/Gurgle"]]
   },
   {
@@ -90,26 +90,6 @@ export const guides = [
     sources: [["December 17 Bazaar history update and November 19 trading rules", patches], ["Archived factual Bazaar mechanics · November 20", "./assets/game-data/bazaar-2026-11-20.json"], ["Current official game and Bazaar", official + "play/"]]
   },
   {
-    id: "activity-queue",
-    title: "Activity Queue",
-    summary: "Beta: build an ordered sequence of activities, stopping conditions and custom equipment loadouts for Microscape’s membership queue.",
-    sections: [
-      ["Membership activity queue", "Microscape’s Adventurer’s Guild membership includes an Activity Queue with up to 20 steps. Add activities with their own stopping conditions and saved-loadout changes in the order you want them to happen. The wiki builder is a setup reference: you enter the steps manually in the game."],
-      ["Example: shrimp → loadout → cows", "First, add Fishing / Shrimp and stop when your inventory reaches 100 Raw Shrimp. Next, configure a Melee loadout with the weapon, armor and other equipment you want to use. Finally, add Attack / Cow and stop after 20 kills. The loadout change is its own step between the two activities, and takes effect before the Cow activity starts."],
-      ["Choose each activity’s stopping condition", "An activity can stop after a number of actions or combat kills, at a skill level, or when an inventory item reaches or falls to a specified count. An activity set to run indefinitely holds the queue there until you intervene. Inventory targets refer to your inventory count, including items you already had."],
-      ["Load a player’s equipped gear", "Enter a username or choose a matching suggestion, then load the player’s public equipped gear. New loadouts start from that equipment. In an existing loadout, use Use current equipped gear to replace the editor’s selections, then save the step. Loading a profile does not change saved queue steps by itself."],
-      ["Available equipment", "The game’s public profile does not include the player’s inventory. Loadout choices are therefore limited to current equipped items plus any extra equipment the player manually confirms they own. Availability is checked for this visit and is not inferred from gear in a saved or shared queue. Look up the player and confirm any additional items again after reloading. Item quantities, potion charges and level requirements are not verified. This filter applies to loadout equipment, not future activity outputs or inventory targets."],
-      ["Configure a loadout", "Name the setup and choose equipment for each slot directly in the wiki. Item icons, page links and required levels help you check your choices. Empty slots mean unequip, rather than keep equipment from a previous step. A two-handed weapon and shield cannot be selected together. Existing plans keep their gear, but selections outside your available list are flagged and must be replaced or confirmed before saving loadout edits or copying the in-game setup."],
-      ["Recreate the setup in-game", "Before starting the game’s queue, equip the items you chose and save that setup in one of your four Equipment loadout slots. Select that saved loadout for the corresponding in-game queue step. The wiki configuration is a manual reference and never changes your character."],
-      ["Login and resource queues are different", "Queued for login appears before you connect. The game keeps your queue ticket and checks again at intervals supplied by the server. Once inside, a resource queue means all usable spots at an activity are occupied. The developer’s launch notes confirm that resource queues are intentional. The December 17 patch raises world population caps without adding worlds; lower-looking occupancy indicators do not necessarily mean fewer players. These are separate from the member activity queue described below."],
-      ["Starting with an unusable first step", "Since December 17, Start Queue skips the first step if it cannot start and moves on to the following step. It previously refused to start in that situation. The first step now follows the same skipping behavior as later steps. Check that each activity has the supplies and requirements it needs before starting."],
-      ["Check whether a queue is running", "Look for the running-queue indicator near the upper-right corner or review the queue summary in Activity & Loot. The December 17 update also adds an indicator when a queue is configured but inactive. A saved setup is not proof that its steps are currently running."],
-      ["Set a fallback", "Select a fallback activity that can run with your available supplies. The September patch notes say one-off actions such as buying a map skip fallback and the first dungeon chamber supports it."]
-    ],
-    related: ["activity-planner", "energy", "dungeons", "experience"],
-    sources: [["December 17 queue update and September membership patch notes", patches], ["Official membership terms", official + "terms-of-service/"]]
-  },
-  {
     id: "activity-planner",
     title: "Activity Planner",
     summary: "Plan material chains and estimate XP and time across activities. Save or share a plan for manual use in-game.",
@@ -117,9 +97,8 @@ export const guides = [
       ["Plan materials, XP and time", "Choose activities by skill or item, set a target for each step and enter your starting inventory. Materials produced earlier in the plan carry forward to later steps. The totals show the additional supplies needed and the guaranteed products left over."],
       ["Optional player profile", "Look up a public player profile to fill current skill XP and base equipped gear, or enter these values manually. Inventory counts must be entered manually. The lookup username is excluded from saved and shared plans."],
       ["Understand the estimates", "Skilling estimates use base action durations and preparation time, excluding movement between activities, resource queues, Double Ups, abilities and potions. Explicit boat-trip steps include their base action time. Zero-XP activities are labeled, random rewards are excluded from guaranteed inventory, and single-action recipes or exchanges show their limits. Combat uses the Activity Comparison model and displays its limitations. Indefinite or unsupported steps leave partial totals."],
-      ["Build a membership queue", "Use the separate Activity Queue guide when you want an ordered sequence with saved-loadout changes between activities. This Activity Planner focuses on requirements and estimates; players enter all activities manually in-game."]
     ],
-    related: ["activity-queue", "experience", "equipment-bonuses", "energy"],
+    related: ["experience", "equipment-bonuses", "energy"],
     sources: [["Current official activities and recipes", official + "play/"]]
   },
   {
@@ -164,7 +143,7 @@ export const guides = [
       ["Experience curve", "The October 6 patch adopted the Old School RuneScape experience thresholds multiplied by ten. Enter a start level and a target level to see the total required. If you know the XP per action, enter it to estimate how many actions you need. Enter your exact current XP to account for progress through your current level."],
       ["Compare training activities", "Open Activity Comparison from Resources in the left panel. Enter a player’s username, choose a skill and select two activities in that skill. The tool compares training rates using the reported base levels and equipped gear. Check the displayed timing assumptions and requirements before using an estimate."]
     ],
-    related: ["getting-started", "level", "activity-queue"],
+    related: ["getting-started", "level", "activity-planner"],
     sources: [["October 6 patch notes", patches], ["Experience table on Miraheze", wiki + "Experience"]]
   },
   {
@@ -182,7 +161,7 @@ export const guides = [
       ["October 28 • Item and ability updates", "The hatchet became the logging axe and slag became dross. Equipment swaps and potions began taking effect immediately during combat. The patch revised several ability effects and investment counts."],
       ["October 21 and October 6 • Rebalance", "The patches changed recipes, XP rates, several spells, ability breakpoints and the experience curve. Use the original dates when comparing beta observations."]
     ],
-    related: ["activity-queue", "bazaar", "audience-favor", "release-changes", "getting-started", "experience", "limit-breaks"],
+    related: ["activity-planner", "bazaar", "audience-favor", "release-changes", "getting-started", "experience", "limit-breaks"],
     sources: [["Official patch notes", patches], ["December 17 build and artwork comparison", "./assets/game-data/patch-2026-12-17.json"]]
   },
   {

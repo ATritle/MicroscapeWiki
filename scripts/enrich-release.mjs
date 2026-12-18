@@ -71,7 +71,7 @@ const changes={
     ['Removed beta content','Archived pages keep their original URLs and locally preserved artwork. A missing release definition establishes absence from this captured client, not a promise that an item can never return. Candy Cane, Elper’s Hat, Lava Rod, Santa Hat and Uncut Dragonstone still lack a confirmed public acquisition source and remain explicitly marked.'],
     ['Launch commitment','The official launch announcement commits to no further character-progress wipes, with rollbacks still possible for serious bugs. This page records the checked launch build; future hotfixes may change it.']
   ],
-  tables:[],related:['getting-started','tutabay-atoll','pets','dungeons','bazaar','activity-queue','release-notes'],
+  tables:[],related:['getting-started','tutabay-atoll','pets','dungeons','bazaar','activity-planner','release-notes'],
   sources:[source,['Official November 19 launch notes','https://microscape.cc/patch-notes/'],['Archived beta game data · November 18, 2026','./assets/game-data/beta-2026-11-18.json']]
 };
 const add=(title,columns,rows)=>changes.tables.push({title,columns,rows});

@@ -398,7 +398,7 @@ and GPC produce no tag or events. `node scripts/check-analytics.mjs` verifies
 route counting, navigation, redaction and these guards. The About page discloses
 analytics. Removing the import/call in `docs/app.js` disables this integration.
 
-## Activity Planner and BETA-Activity Queue
+## Activity Planner
 
 The Activity Planner guide (`/guides/activity-planner/`) contains the original
 browser-only material and XP/time planner for up to 20 steps.
@@ -415,8 +415,7 @@ consumes that item plus runes and calculates the client's gross coin proceeds
 for High). Saves, share links and item-count goals retain the chosen item. It also
 includes Enchant Amulet 5 with a manual restart note, and Dark Ritual with its
 Death's Bargain requirement, Evil Magic XP and no guaranteed random shard output.
-The shared BETA-Activity Queue also records alchemy's chosen item. This remains
-wiki-only planning; no actions are sent to the game.
+Planning is wiki-only; no actions are sent to the game.
 
 The November 27 all-skill audit added 93 more definitions: five advanced XP
 recipes and 88 zero-XP actions. The planner now includes all 546 active activities
@@ -427,7 +426,6 @@ Random rewards are shown with their chances but excluded from guaranteed product
 and item-count goals. Single-action recipes and exchanges default to one action,
 with restart and unlock/ownership-limit notes. Boat travel uses one trip per step;
 return journeys are separate and general movement between steps is not modeled.
-The shared Activity Queue preserves these same labels and restrictions.
 
 Activity Planner defaults to **Training activities**, meaning XP in the selected
 skill (or combat). **Other activities** contains utility tasks, trades, travel and
@@ -442,37 +440,13 @@ inventory counts; the lookup username is not copied. Players enter all steps
 manually in-game. The planner never connects to the game's signed-in socket or
 sends character-control commands. Its existing storage keys remain unchanged.
 
-The separate Activity Queue guide (`/guides/activity-queue/`) models the Guild
-membership queue: activity plus stopping condition, or a custom equipment
-loadout change, in sequence. Its initial example is 100 Raw Shrimp → a configured
-bronze Melee loadout → 20 Cow kills. Equipment is selected per slot with icons,
-requirements and item links. Empty slots mean unequip. Weapon/shield conflicts
-use the existing Gear Comparison rules. Configurations are included in saves
-and validated `#queue=` share links. Earlier saved-slot references remain visible
-with a prompt to configure them, since their gear was never known. The player
-recreates and saves each setup in-game before selecting it in the game's queue.
-Old `#plan=` links on this guide offer a link to Activity Planner instead.
-
-The beta queue reuses the public username lookup/suggestions to seed new
-loadouts with current equipped items. The public character response has no
-inventory field (rechecked November 24). Gear choices are restricted to equipped
-items plus extra items the reader manually confirms owning. Availability stays
-in memory for the visit; no username, inventory claim or lookup snapshot enters
-saved/shared queues. Refreshing or changing players requires new confirmation;
-refreshing the same player retains manual confirmations for that visit. Saved
-queue gear never establishes ownership. Unavailable saved selections remain
-visible but disabled and flagged; committing a loadout or copying the manual
-setup is blocked until they are replaced or confirmed. Quantities/charges and
-level requirements are not checked. Requests/timers are canceled on name changes
-and navigation; late responses cannot overwrite a newer lookup.
-
 `node scripts/check-queue-planner.mjs` checks material chains, sequential targets,
-combat, invalid imports, sharing and the step limit. `node scripts/check-membership-queue.mjs`
-checks mixed activity/loadout steps, stopping rules, saved slots and share validation.
-Refresh the committed data
+combat, invalid imports, sharing and the step limit. Refresh the committed data
 with `node scripts/build-queue-catalog.mjs PATH_TO_EXTRACTED_GAME_DATA_JSON` after
-updating the main activity catalog. The Activity Queue is published as a beta,
-linked last in Resources as **BETA-Activity Queue**, and remains under refinement.
+updating the main activity catalog.
+
+The BETA-Activity Queue was retired December 18, 2026. Its old URL redirects to
+Activity Planner; the separate custom-loadout queue builder is no longer shipped.
 
 ## Future additions
 

@@ -958,7 +958,7 @@ export const releaseGuide = {
     "pets",
     "dungeons",
     "bazaar",
-    "activity-queue",
+    "activity-planner",
     "release-notes"
   ],
   "sources": [

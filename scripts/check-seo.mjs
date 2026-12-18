@@ -54,6 +54,8 @@ assert(paths.has("/gear-comparison/"));
 assert(paths.has("/leaderboards/"));
 assert.equal(legacyRoute(new URL("https://microscapewiki.com/leaderboards/?community=195104909&skill=fishing"),byId,groups),"/leaderboards?community=195104909&skill=fishing");
 assert.equal(legacyRoute(new URL("https://microscapewiki.com/#/entry/rubber-boots"),byId,groups),"/entry/rubber-boots");
+assert.equal(legacyRoute(new URL("https://microscapewiki.com/#/entry/activity-queue"),byId,groups),"/entry/activity-planner");
+assert(!paths.has("/guides/activity-queue/"),"The retired beta queue must not remain a searchable wiki page");
 const sitemap = await fs.readFile(path.join(root,"sitemap.xml"),"utf8");
 assert.equal((sitemap.match(/<loc>/g)||[]).length,manifest.filter(page=>page.indexable).length);
 assert([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].every(([,url])=>!url.includes("#")&&!url.includes("?")));

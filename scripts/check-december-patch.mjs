@@ -26,7 +26,7 @@ for(const id of evidence.affectedEntries){
 const guide=id=>{const result=guides.find(entry=>entry.id===id);assert(result,id);return result;};
 const text=id=>JSON.stringify(guide(id));
 assert.match(text("release-notes"),/December 17/);assert.match(text("release-notes"),/November 19/);
-assert.match(text("activity-queue"),/first step/);assert.match(text("activity-queue"),/inactive/);
+assert.match(text("release-notes"),/first step/);assert.match(text("release-notes"),/inactive/);
 assert.match(text("bazaar"),/last 200 trades/);
 assert.match(text("audience-favor"),/retroactively/);assert.match(text("audience-favor"),/400/);assert.match(text("audience-favor"),/2,000|2000/);
 const favor=reference.find(entry=>entry.id==="item-audience-favor");
