@@ -227,7 +227,7 @@ function renderHome() {
     )
   );
   const launch = element("div", {class:"notice"}, glyph("◷"),
-    element("p", {}, entryLink("release-changes", "November 19 release comparison"), " · Stats, recipes, drops, pets and maps checked against the launch files. Removed beta content is labeled as archived.")
+    element("p", {}, entryLink("release-notes", "December 17 patch notes"), " · Rankings, activity queues, Bazaar history and Drop Festivals updated for the latest game build.")
   );
   const topics = element("section", {"aria-labelledby":"topic-heading"},
     element("h2", {id:"topic-heading"}, "Browse the compendium"),
