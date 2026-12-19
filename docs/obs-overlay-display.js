@@ -1,14 +1,20 @@
-import {overlayConfiguration,skillProgress,skillName,overlayStats,freshSnapshot,overlayEvent,trackOverlayXp,overlayRefreshMs,overlayLevelGains,overlayPopupDurationMs} from "./obs-overlay-model.js?v=obs-formats-20261218";
+import {overlayConfiguration,overlayFrameViewport,skillProgress,skillName,overlayStats,freshSnapshot,overlayEvent,trackOverlayXp,overlayRefreshMs,overlayLevelGains,overlayPopupDurationMs} from "./obs-overlay-model.js?v=obs-readable-20261218";
 import {readOverlaySnapshot} from "./obs-overlay-data.js?v=obs-branding-20261218";
 import {overlayChannelIdentity,renderOverlayChannel} from "./obs-overlay-channel.js?v=obs-branding-20261218";
 import {overlayCharacter,overlayPet} from "./obs-overlay-sprite.js?v=obs-pets-20261218";
 import {renderOverlayEquipment} from "./obs-overlay-equipment-view.js?v=obs-gear-20261218";
-import {renderOverlayFormat} from "./obs-overlay-formats.js?v=obs-formats-20261218";
+import {renderOverlayFormat,renderReadableCompact} from "./obs-overlay-formats.js?v=obs-readable-20261218";
 const root=document.getElementById("obs-overlay-root"),format=new Intl.NumberFormat("en");
 const e=(tag,attrs={},...children)=>{const node=document.createElement(tag);for(const [name,value]of Object.entries(attrs))node.setAttribute(name,String(value));node.append(...children);return node;};
 const number=n=>format.format(Math.round(n));
 let config,art,artError=false,snapshot={},tracking,controller,disposed=false,characterView,characterKey,petView,petKey,poll,ticker,pending=false,lastRequestAt=0;
 let activePopup=null,popupQueue=[],popupTimer;
+function resizeFrame(){
+  if(config?.layout!=="frame")return;
+  const viewport=overlayFrameViewport(window.innerWidth,window.innerHeight);
+  root.style.setProperty("--obs-frame-scale",viewport.scale);
+  root.style.setProperty("--obs-frame-width",viewport.width+"px");root.style.setProperty("--obs-frame-height",viewport.height+"px");
+}
 const preview=window.parent!==window&&new URLSearchParams(window.location.search).get("preview")==="1";
 function clearSprites(){characterView?.dispose();characterView=null;characterKey=null;petView?.dispose();petView=null;petKey=null;}
 function nextPopup(){
@@ -48,6 +54,9 @@ function render(){
     const petId=player.equipment.pet;
     if(!petId){petView?.dispose();petView=null;petKey=null;}
     else if(art&&(!petView||petKey!==petId)){petView?.dispose();petView=overlayPet(petId,art,e);petKey=petId;}
+    if(config.layout==="compact"){
+      root.replaceChildren(renderReadableCompact({player,identity,character:characterView?.node||e("div",{class:"obs-character-tile obs-art-error"},artError?"Sprite unavailable":"Loading sprite…"),pet:petView?.node,skill,progress:p,gain,stats:s,delayed:Boolean(snapshot.profileError||!freshSnapshot(snapshot.profile.checkedAt))},e));status();return;
+    }
     if(["ribbon","sprites","sidebar","popup"].includes(config.layout)){
       root.replaceChildren(renderOverlayFormat({layout:config.layout,player,identity,character:characterView?.node||e("div",{class:"obs-character-tile obs-art-error"},artError?"Sprite unavailable":"Loading sprite…"),pet:petView?.node,art,skill,progress:p,gain,stats:s,event:activePopup,nameplate:config.nameplate},e));status();return;
     }
@@ -65,7 +74,8 @@ function render(){
     }
   }else card.append(e("p",{class:"obs-empty"},snapshot.profileError||"Loading public player profile…"));
   card.append(e("div",{class:"obs-event-strip"},e("span",{"data-obs-event":""}),e("small",{"data-obs-stamp":""})));
-  root.replaceChildren(...(config.layout==="frame"?[e("div",{class:"obs-frame-heading"},e("strong",{},"MICROSCAPE"),e("span",{class:"obs-frame-community"},renderOverlayChannel(identity,e,{showGame:false}),e("span",{"data-obs-energy":""})))]:[]),card);status();
+  if(config.layout==="frame")root.replaceChildren(e("div",{class:"obs-frame-stage"},e("div",{class:"obs-frame-heading"},e("strong",{},"MICROSCAPE"),e("span",{class:"obs-frame-community"},renderOverlayChannel(identity,e,{showGame:false}),e("span",{"data-obs-energy":""}))),card));
+  else root.replaceChildren(card);status();
 }
 async function refresh(){
   if(disposed||pending)return;pending=true;lastRequestAt=Date.now();
@@ -87,6 +97,7 @@ function start(){if(!poll)poll=setInterval(refresh,overlayRefreshMs);if(!ticker)
 function suspend(){disposed=true;clearInterval(poll);clearInterval(ticker);clearTimeout(popupTimer);activePopup=null;popupQueue=[];poll=null;ticker=null;pending=false;controller?.abort();clearSprites();}
 try{
   config=overlayConfiguration(window.location.search);document.body.dataset.layout=config.layout;document.body.dataset.position=config.position;
+  if(config.layout==="frame"){resizeFrame();window.addEventListener("resize",resizeFrame);}
   document.body.style.setProperty("--obs-scale",{small:.8,standard:1,large:1.25}[config.size]);
   document.body.style.setProperty("--obs-accent",{teal:"#62d9bc",gold:"#e6be75",violet:"#c2a6ff"}[config.accent]);render();
   fetch(new URL("./player-reference.json?v=patch-20261217",import.meta.url)).then(r=>{if(!r.ok)throw Error("Artwork unavailable");return r.json();}).then(data=>{art=data;if(!disposed)render();}).catch(()=>{artError=true;if(!disposed)render();});

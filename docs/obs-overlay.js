@@ -1,4 +1,4 @@
-import {overlaySkills,skillName,overlayConfiguration,overlayUrl} from "./obs-overlay-model.js?v=obs-formats-20261218";
+import {overlaySkills,skillName,overlayConfiguration,overlayUrl} from "./obs-overlay-model.js?v=obs-readable-20261218";
 import {readOverlayPlayers,readOverlayCommunities,matchingOverlayCommunities} from "./obs-overlay-data.js?v=obs-auto-20261218";
 export function renderObsOverlay({main,element:e,crumbs,footer,initialParams=""}){
   const page=e("article",{class:"obs-overlay-page"}),form=e("form",{class:"obs-setup-form"});
@@ -14,13 +14,18 @@ export function renderObsOverlay({main,element:e,crumbs,footer,initialParams=""}
   const skill=e("select",{name:"skill",id:"obs-skill"},e("option",{value:"auto"},"Auto · follow XP gains"),...overlaySkills.map(id=>e("option",{value:id},skillName(id))));
   const skillHelp=e("small",{});
   const accent=e("select",{name:"accent",id:"obs-accent"},...[['teal','Community teal'],['gold','Lantern gold'],['violet','Twitch violet']].map(([value,label])=>e("option",{value},label)));
-  const layout=e("select",{name:"layout",id:"obs-layout"},...[['card','Character card · full details'],['compact','Compact card · character + XP'],['ribbon','XP ribbon · slim progress strip'],['sprites','Sprites only · transparent character + pet'],['sidebar','Vertical sidebar · narrow character card'],['popup','Level-up popup · appears after a level gain'],['frame','Gameplay frame']].map(([value,label])=>e("option",{value},label)));
+  const layout=e("select",{name:"layout",id:"obs-layout"},...[['card','Character card · full details'],['compact','Readable compact card · character + XP'],['ribbon','XP ribbon · slim progress strip'],['sprites','Sprites only · transparent character + pet'],['sidebar','Vertical sidebar · narrow character card'],['popup','Level-up popup · appears after a level gain'],['frame','Gameplay frame']].map(([value,label])=>e("option",{value},label)));
   const nameplate=e("select",{name:"nameplate",id:"obs-nameplate"},e("option",{value:"show"},"Show player and pet names"),e("option",{value:"hide"},"Hide nameplate · sprites only"));
   const nameplateField=field("Sprite nameplate",nameplate,"Choose whether the transparent sprites include a nameplate and channel avatar.");nameplateField.hidden=true;
   const size=e("select",{name:"size",id:"obs-size"},e("option",{value:"standard"},"Standard · 100%"),e("option",{value:"small"},"Small · 80%"),e("option",{value:"large"},"Large · 125%"));
   const position=e("select",{name:"position",id:"obs-position"},...[['bottom-left','Bottom left'],['bottom-right','Bottom right'],['top-left','Top left'],['top-right','Top right']].map(([value,label])=>e("option",{value},label)));
+  const frameWidth=e("input",{id:"obs-frame-width",type:"number",min:240,max:7680,step:1,value:1920,required:""});
+  const frameHeight=e("input",{id:"obs-frame-height",type:"number",min:240,max:7680,step:1,value:1080,required:""});
+  const frameFields=e("div",{class:"obs-frame-size-fields",hidden:""},field("OBS canvas width",frameWidth),field("OBS canvas height",frameHeight),e("p",{},"Match OBS Settings → Video → Base (Canvas) Resolution. The frame follows the whole canvas and scales its text, sprites and panels together."));
+  const frameObsHelp=e("p",{class:"obs-frame-obs-help",hidden:""});
+  const previewCaption=e("p",{class:"obs-preview-caption"},"1920 × 1080 scene preview · background is transparent in OBS");
   const layoutHelp=e("small",{id:"obs-format-help"});
-  form.append(playerField,communityField,e("label",{},"Skill to showcase",skill,skillHelp),field("Accent",accent),e("label",{},"Overlay format",layout,layoutHelp),field("Overlay size",size,"Standard is 100%; Small is 80% and Large is 125%. Gameplay frame uses the source's full width."),field("Overlay position",position,"Corners are relative to the OBS Browser Source. Size the source to match your scene for the placement shown below."),nameplateField,e("button",{type:"submit",class:"button obs-create"},"Create overlay link"));
+  form.append(playerField,communityField,e("label",{},"Skill to showcase",skill,skillHelp),field("Accent",accent),e("label",{},"Overlay format",layout,layoutHelp),field("Overlay size",size,"Standard is 100%; Small is 80% and Large is 125%. Gameplay frame scales automatically to the OBS canvas."),field("Overlay position",position,"Corners are relative to the OBS Browser Source. Size the source to match your scene for the placement shown below."),nameplateField,frameFields,e("button",{type:"submit",class:"button obs-create"},"Create overlay link"));
   const status=e("p",{class:"obs-setup-status",role:"status"},"Enter a username to preview your character and create an OBS link.");
   const placeholder=e("div",{class:"obs-preview-placeholder"},e("span",{"aria-hidden":"true"},"◈"),e("p",{},"Your overlay preview will appear here."));
   const stage=e("div",{class:"obs-preview-stage"},placeholder);
@@ -30,7 +35,7 @@ export function renderObsOverlay({main,element:e,crumbs,footer,initialParams=""}
   const popupHelp=e("div",{class:"obs-popup-preview-help",hidden:""},e("span",{},"This format stays hidden until a level is gained. Preview a simulated 8-second alert here; the copied OBS link shows actual level gains only."),demo);
   page.append(crumbs(null,"OBS Overlay"),e("div",{class:"obs-title"},e("h1",{},"OBS Overlay"),e("span",{class:"obs-beta"},"BETA")),
     e("p",{class:"intro"},"Show your Microscape character, levels and skill progress on stream. Enter your username, preview the overlay, then copy its link into an OBS Browser Source."),
-    form,status,e("p",{class:"obs-preview-caption"},"1920 × 1080 scene preview · background is transparent in OBS"),popupHelp,stage,e("div",{class:"obs-link-row"},output,copy,open),
+    form,status,frameObsHelp,previewCaption,popupHelp,stage,e("div",{class:"obs-link-row"},output,copy,open),
     e("section",{class:"obs-instructions"},e("h2",{},"Add it to OBS"),e("ol",{},
       e("li",{},"Enter your Microscape username and choose a skill, layout, card size and corner. Click Create overlay link."),
       e("li",{},"Check the preview, then click Copy OBS link."),
@@ -40,7 +45,8 @@ export function renderObsOverlay({main,element:e,crumbs,footer,initialParams=""}
     e("section",{class:"obs-data-note"},e("h2",{},"What the beta shows"),
       e("p",{},"Your character and equipped pet animate automatically side by side using their in-game motion data. These are display animations, not a live view of your character’s actions."),
       e("p",{},"Channel avatars and display names use the wiki's existing Twitch and community feeds. Active favor and dungeon-key events appear in Character card, Compact card and Gameplay frame; the no-active-drops message is omitted."),
-      e("p",{},"Compact card is a smaller character-and-XP display for streams focused on another game. It keeps the animated character and pet, combat and total levels, skill progress and community status. Equipment panels stay on the full Character card. Standard size is selected by default; Small and Large scale the selected card to 80% or 125%."),
+      e("p",{},"Gameplay frame scales as one complete frame to the Browser Source canvas. Set its width and height to your OBS Base (Canvas) Resolution, then use Transform → Fit to Screen and keep it above the game capture. If you place the game in a smaller part of the scene, give the capture and frame the same dimensions and group them in OBS before resizing or moving them."),
+      e("p",{},"Readable compact card is a 320 px character-and-XP display with a solid backdrop, larger community and XP text, and a compact session-XP badge. It removes the routine update footer for streams focused on another game. It keeps the animated character and pet, combat and total levels, skill progress and community status. Equipment panels stay on the full Character card. Standard size is selected by default; Small and Large scale the selected card to 80% or 125%."),
       e("p",{},"XP ribbon (420 × 70 px) puts your channel avatar, animated character and pet, and selected skill progress in one slim line. Sprites only (200 × 144 px) has a fully transparent background and an optional nameplate. Vertical sidebar (220 × 310 px) keeps character, pet, combat and total levels, and skill XP in a narrow card. These are Standard-size dimensions."),
       e("p",{},"Level-up popup (380 × 132 px) is normally invisible. After the first profile check establishes a baseline, a newer public profile that shows a higher skill level triggers an 8-second alert. It watches all skills; multiple skill gains appear one after another. Alerts follow the 30-second profile checks and may lag the game. The setup's Preview level-up button is clearly labelled DEMO and is excluded from copied OBS links."),
       e("p",{},"Switch between Bonuses and Equipped Gear above the equipment panel. Choose a tab in the preview before copying your link to use it as the starting view. In OBS, right-click the Browser Source and choose Interact to click the tabs."),
@@ -50,13 +56,14 @@ export function renderObsOverlay({main,element:e,crumbs,footer,initialParams=""}
       e("p",{},"XP changes are an estimate of recent training, not a verified live activity. Exact activity, location, current health and loot alerts are not connected. Community live status refers to the game’s Streams list. XP gained resets when the overlay reloads."),
       e("p",{},"No sign-in, download or local script is needed. This community overlay reads public data and does not control your character.")));
   main.append(page,footer());
-  let iframe,disposed=false,current,communities=[],communityController,suggestionController,suggestionTimer,suggestionVersion=0,unapplied=false,preferredTab="bonuses";
-  const resizePreview=()=>{if(iframe)iframe.style.transform="scale("+stage.clientWidth/1920+")";};
+  let iframe,disposed=false,current,communities=[],communityController,suggestionController,suggestionTimer,suggestionVersion=0,unapplied=false,preferredTab="bonuses",previewWidth=1920,previewHeight=1080;
+  const resizePreview=()=>{if(iframe)iframe.style.transform="scale("+stage.clientWidth/previewWidth+")";};
   const previewObserver=typeof ResizeObserver!=="undefined"&&!globalThis.__WIKI_PRERENDER__?new ResizeObserver(resizePreview):null;previewObserver?.observe(stage);
   function layoutControls(){
     size.disabled=position.disabled=layout.value==="frame";nameplateField.hidden=layout.value!=="sprites";nameplate.disabled=layout.value!=="sprites";
+    frameFields.hidden=frameWidth.disabled=frameHeight.disabled=layout.value!=="frame";if(layout.value!=="frame")frameObsHelp.hidden=true;
     skill.disabled=layout.value==="sprites";skillHelp.textContent=layout.value==="sprites"?"This format shows your character and pet without a skill bar.":layout.value==="popup"?"Actual alerts watch all skills. This selection chooses the skill used by Preview level-up.":"Auto follows observed XP gains. Choose a specific skill to keep its bar on screen.";
-    layoutHelp.textContent={card:"Full details, equipment bonuses and equipped gear · 480 px wide.",compact:"Animated character, pet, levels and XP · 360 px wide.",ribbon:"A slim skill-progress strip with your character and pet · 420 × 70 px.",sprites:"Transparent animated character and pet with an optional nameplate · 200 × 144 px.",sidebar:"A narrow card for beside a webcam or game window · 220 × 310 px.",popup:"Hidden until a skill level increases · 8-second alert · 380 × 132 px.",frame:"Character and equipment panels across the full Browser Source width."}[layout.value];
+    layoutHelp.textContent={card:"Full details, equipment bonuses and equipped gear · 480 px wide.",compact:"Larger community and XP text, animated character and pet · 320 px wide.",ribbon:"A slim skill-progress strip with your character and pet · 420 × 70 px.",sprites:"Transparent animated character and pet with an optional nameplate · 200 × 144 px.",sidebar:"A narrow card for beside a webcam or game window · 220 × 310 px.",popup:"Hidden until a skill level increases · 8-second alert · 380 × 132 px.",frame:"A full-canvas frame that scales proportionally with your game scene. Match its source dimensions below to OBS."}[layout.value];
   }
   layoutControls();
   function dirty(){if(iframe){unapplied=true;copy.disabled=true;open.disabled=true;demo.disabled=true;status.dataset.state="loading";status.textContent="Click Create overlay link to apply your changes.";}}
@@ -88,12 +95,15 @@ export function renderObsOverlay({main,element:e,crumbs,footer,initialParams=""}
   }
   function create(){
     const value=channel.value.trim(),match=communities.find(row=>row.channel===value.toLowerCase()||row.name.toLocaleLowerCase()===value.toLocaleLowerCase());
-    try{current=overlayConfiguration(new URLSearchParams({player:player.value.trim(),channel:match?.channel||value,skill:skill.value,accent:accent.value,layout:layout.value,tab:preferredTab,size:size.value,position:position.value,nameplate:nameplate.value}));}
+    try{current=overlayConfiguration(new URLSearchParams({player:player.value.trim(),channel:match?.channel||value,skill:skill.value,accent:accent.value,layout:layout.value,tab:preferredTab,size:size.value,position:position.value,nameplate:nameplate.value,...(layout.value==="frame"?{frameWidth:frameWidth.value,frameHeight:frameHeight.value}:{})}));}
     catch(error){status.textContent=error.message;status.dataset.state="error";return;}
     const url=overlayUrl(current,window.location.origin);unapplied=false;copy.disabled=true;open.disabled=true;demo.disabled=true;output.value=url;clearSuggestions();hideCommunities();popupHelp.hidden=current.layout!=="popup";
     status.textContent="Loading your public profile…";status.dataset.state="loading";iframe?.remove();placeholder.hidden=true;
     const previewUrl=new URL(url);if(current.layout==="popup")previewUrl.searchParams.set("preview","1");
-    iframe=e("iframe",{src:previewUrl.href,title:"Your Microscape OBS overlay preview",class:"obs-preview-frame",referrerpolicy:"no-referrer"});stage.append(iframe);resizePreview();
+    previewWidth=current.layout==="frame"?current.frameWidth||1920:1920;previewHeight=current.layout==="frame"?current.frameHeight||1080:1080;
+    stage.style.aspectRatio=previewWidth+" / "+previewHeight;previewCaption.textContent=previewWidth+" × "+previewHeight+" scene preview · background is transparent in OBS";
+    frameObsHelp.hidden=current.layout!=="frame";frameObsHelp.replaceChildren(e("strong",{},"OBS Browser Source: Width "+previewWidth+" · Height "+previewHeight+". "),"Set these in the source’s Properties. Then right-click the source → Transform → Fit to Screen. Keep it above your full-screen game capture; matching the canvas prevents stretching or empty borders.");
+    iframe=e("iframe",{src:previewUrl.href,title:"Your Microscape OBS overlay preview",class:"obs-preview-frame",referrerpolicy:"no-referrer",style:"width:"+previewWidth+"px;height:"+previewHeight+"px"});stage.append(iframe);resizePreview();
   }
   const onSubmit=event=>{event.preventDefault();create();};form.addEventListener("submit",onSubmit);
   player.addEventListener("input",()=>{clearSuggestions();dirty();const query=player.value.trim();if(/^[a-zA-Z0-9_]{2,25}$/.test(query)){const version=suggestionVersion;suggestionTimer=setTimeout(()=>suggest(query,version),350);}});
@@ -102,7 +112,7 @@ export function renderObsOverlay({main,element:e,crumbs,footer,initialParams=""}
   channel.addEventListener("focus",fillCommunities);
   channel.addEventListener("keydown",event=>{const buttons=communityMatches.querySelectorAll("button");if(event.key==="Escape")hideCommunities();else if(["ArrowDown","ArrowUp"].includes(event.key)&&buttons.length){event.preventDefault();buttons[event.key==="ArrowDown"?0:buttons.length-1].focus();}else if(event.key==="Enter"&&!communityMatches.hidden&&buttons.length===1){event.preventDefault();buttons[0].click();}});
   communityField.addEventListener("focusout",event=>{if(!communityField.contains(event.relatedTarget))hideCommunities();});
-  for(const control of [skill,accent,layout,size,position,nameplate])control.addEventListener("change",dirty);
+  for(const control of [skill,accent,layout,size,position,nameplate,frameWidth,frameHeight])control.addEventListener("change",dirty);
   layout.addEventListener("change",layoutControls);
   const onMessage=event=>{
     if(disposed||!iframe||event.origin!==window.location.origin||event.source!==iframe.contentWindow)return;
@@ -121,7 +131,7 @@ export function renderObsOverlay({main,element:e,crumbs,footer,initialParams=""}
   copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(output.value);if(!disposed)status.textContent="OBS link copied. Paste it into an OBS Browser Source.";}catch{output.focus();output.select();status.textContent="Select and copy the link above.";}});
   open.addEventListener("click",()=>{if(output.value)window.open(output.value,"_blank","noopener");});
   if(!globalThis.__WIKI_PRERENDER__&&initialParams){
-    try{const initial=overlayConfiguration(initialParams);player.value=initial.player;channel.value=initial.channel;skill.value=initial.skill;accent.value=initial.accent;layout.value=initial.layout;size.value=initial.size;position.value=initial.position;nameplate.value=initial.nameplate;preferredTab=initial.tab;layoutControls();create();}catch{}
+    try{const initial=overlayConfiguration(initialParams);player.value=initial.player;channel.value=initial.channel;skill.value=initial.skill;accent.value=initial.accent;layout.value=initial.layout;size.value=initial.size;position.value=initial.position;nameplate.value=initial.nameplate;frameWidth.value=initial.frameWidth||1920;frameHeight.value=initial.frameHeight||1080;preferredTab=initial.tab;layoutControls();create();}catch{}
   }
   if(!globalThis.__WIKI_PRERENDER__)loadCommunities();
   return ()=>{disposed=true;clearSuggestions();communityController?.abort();previewObserver?.disconnect();window.removeEventListener("message",onMessage);iframe?.remove();};

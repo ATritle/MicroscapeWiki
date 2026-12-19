@@ -123,3 +123,57 @@
 @keyframes obs-popup-arrival{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
 @media(max-width:600px){.obs-popup-preview-help{flex-wrap:wrap;gap:10px}}
 @media(prefers-reduced-motion:reduce){.obs-alt.obs-popup{animation:none}}
+/* Gameplay frame uses the Browser Source canvas, including proportional text/art. */
+.obs-broadcast[data-layout=frame] #obs-overlay-root{height:100vh;min-height:0;overflow:hidden}
+.obs-frame-stage{position:absolute;left:0;top:0;width:var(--obs-frame-width,1920px);height:var(--obs-frame-height,1080px);transform:scale(var(--obs-frame-scale,1));transform-origin:top left}
+.obs-broadcast[data-layout=frame] .obs-frame-stage .obs-stream-card{left:22px;right:22px;top:auto;bottom:20px;width:auto;max-width:none}
+.obs-broadcast[data-layout=frame] .obs-frame-stage .obs-character-row{gap:9px;padding:9px 16px}
+.obs-broadcast[data-layout=frame] .obs-frame-stage .obs-character-title{gap:9px}
+.obs-broadcast[data-layout=frame] .obs-frame-stage .obs-character-title h1{font-size:18px}
+.obs-broadcast[data-layout=frame] .obs-frame-stage .obs-character-title small{font-size:8px}
+.obs-broadcast[data-layout=frame] .obs-frame-stage .obs-character-tile canvas{width:128px;height:128px}
+.obs-broadcast[data-layout=frame] .obs-frame-stage .obs-portrait-pair{gap:5px}
+.obs-broadcast[data-layout=frame] .obs-frame-stage .obs-pet-companion,.obs-broadcast[data-layout=frame] .obs-frame-stage .obs-pet-tile{width:48px}
+.obs-broadcast[data-layout=frame] .obs-frame-stage .obs-pet-companion figcaption{max-width:48px;font-size:8px}
+.obs-broadcast[data-layout=frame] .obs-frame-stage .obs-pet-tile canvas{width:68px;height:68px}
+.obs-broadcast[data-layout=frame] .obs-frame-stage .obs-skill-line small{display:block}
+.obs-broadcast[data-layout=frame] .obs-frame-stage .obs-xp-detail{font-size:8px}
+.obs-broadcast[data-layout=frame] .obs-frame-stage .obs-equipment-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.obs-broadcast[data-layout=frame] .obs-frame-stage .obs-equipment-heading small{font-size:9px}
+.obs-frame-size-fields{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.obs-frame-size-fields>p{grid-column:1/-1;margin:0;color:var(--muted);font-size:12px}
+.obs-frame-obs-help{padding:14px 18px;margin:16px 0;border:1px solid #41675f;border-radius:9px;background:var(--panel);font-size:13px;color:var(--muted)}
+.obs-frame-obs-help strong{color:var(--mint)}
+/* Approved readable compact card. Existing layout=compact links keep working. */
+.obs-broadcast[data-layout=compact]{--obs-card-width:320px}
+.obs-readable-compact{color:#f2f8f5;font:12px/1.25 "Segoe UI",system-ui,sans-serif;background:#0c1920;border:1px solid #558577;border-left:3px solid var(--obs-accent);border-radius:9px;box-shadow:0 5px 15px #0007}
+.obs-readable-header{display:flex;align-items:center;gap:7px;min-height:29px;padding:4px 10px;background:#142a2e;border-bottom:1px solid #34554f}
+.obs-readable-header>.obs-channel-identity{flex:1}
+.obs-broadcast[data-layout=compact] .obs-readable-compact .obs-channel-identity{gap:7px;font-size:14px;font-weight:650;letter-spacing:0}
+.obs-broadcast[data-layout=compact] .obs-readable-compact .obs-channel-avatar,.obs-broadcast[data-layout=compact] .obs-readable-compact .obs-avatar,.obs-broadcast[data-layout=compact] .obs-readable-compact .obs-channel-placeholder{width:20px;height:20px}
+.obs-readable-brand{flex:none;font-size:8px;color:#b1c8c2;border:1px solid #497064;border-radius:4px;padding:3px 5px;letter-spacing:.08em;white-space:nowrap}
+.obs-readable-body{display:flex;align-items:center;gap:8px;padding:6px 10px 7px}
+.obs-readable-portraits{width:59px;flex:none;position:relative;align-self:stretch;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:5px}
+.obs-readable-portraits[data-has-pet]{width:80px;justify-content:flex-start}
+.obs-broadcast[data-layout=compact] .obs-readable-compact .obs-character-tile{position:relative;width:59px;height:70px;flex:none;border:0;background:transparent}
+.obs-broadcast[data-layout=compact] .obs-readable-compact .obs-character-tile:after{display:none}
+.obs-broadcast[data-layout=compact] .obs-readable-compact .obs-character-tile canvas{position:absolute;left:50%;top:50%;width:96px;height:96px;transform:translate(-50%,-50%)}
+.obs-broadcast[data-layout=compact] .obs-readable-compact .obs-pet-companion{position:absolute;right:0;bottom:3px;margin:0;width:30px;height:40px}
+.obs-broadcast[data-layout=compact] .obs-readable-compact .obs-pet-tile{width:30px;height:40px}
+.obs-broadcast[data-layout=compact] .obs-readable-compact .obs-pet-tile canvas{width:48px;height:48px}
+.obs-broadcast[data-layout=compact] .obs-readable-compact .obs-pet-companion figcaption{display:none}
+.obs-readable-info{min-width:0;flex:1}
+.obs-readable-name{font-size:18px;font-weight:750;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.025em;margin:0}
+.obs-readable-meta{font-size:9.5px;line-height:1.2;color:#b8ccc7;margin-top:2px}
+.obs-readable-skill{display:flex;justify-content:space-between;align-items:center;margin-top:4px;gap:6px;white-space:nowrap}
+.obs-readable-skill>strong{min-width:0;font-size:13px;font-weight:650;overflow:hidden;text-overflow:ellipsis}
+.obs-readable-level{color:var(--obs-accent)}
+.obs-readable-gain{flex:none;font-size:11px;font-weight:700;padding:2px 5px;border-radius:4px;background:#204b3e;color:#b0ffdb}
+.obs-readable-progress{height:6px;border-radius:8px;background:#345148;margin:4px 0;overflow:hidden}
+.obs-readable-progress>span{display:block;height:100%;background:var(--obs-accent);border-radius:8px;transition:width .5s}
+.obs-readable-xp{font-size:12px;font-weight:550;color:#e0eee7;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.obs-readable-xp strong{color:#fff;font-weight:700}
+.obs-readable-events:not([hidden]),.obs-readable-warning{display:block;padding:5px 10px;border-top:1px solid #34554f;font-size:11px;color:#c7f5df}
+.obs-readable-events[hidden]{display:none}
+.obs-readable-warning{color:#edce98}
+@media(prefers-reduced-motion:reduce){.obs-readable-progress>span{transition:none}}

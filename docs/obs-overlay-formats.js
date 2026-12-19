@@ -1,5 +1,18 @@
-import {skillName} from "./obs-overlay-model.js?v=obs-formats-20261218";
+import {skillName} from "./obs-overlay-model.js?v=obs-readable-20261218";
 import {renderOverlayChannel} from "./obs-overlay-channel.js?v=obs-branding-20261218";
+
+export function renderReadableCompact({player,identity,character,pet,skill,progress:p,gain,stats,delayed=false},e){
+  const number=value=>new Intl.NumberFormat("en").format(Math.round(value));
+  const portraits=e("div",{class:"obs-readable-portraits",...(pet?{"data-has-pet":""}:{})},character,...(pet?[pet]:[]));
+  const training=e("div",{class:"obs-readable-skill"},e("strong",{},skill?skillName(skill):"Watching skill XP",...(p?[" ",e("span",{class:"obs-readable-level"},"Lv "+p.level)]:[])),...(p?[e("span",{class:"obs-readable-gain","aria-label":"XP gained since this overlay opened"},"+"+number(gain)+" XP")]:[]));
+  const bar=e("div",{class:"obs-readable-progress",role:"progressbar","aria-label":skill?skillName(skill)+" level progress":"Waiting for an XP increase","aria-valuemin":0,"aria-valuemax":100,"aria-valuenow":(p?.percent||0).toFixed(1)},e("span",{style:"width:"+(p?.percent||0)+"%"}));
+  const xp=e("div",{class:"obs-readable-xp"},...(!p?["Waiting for an XP increase"]:p.next===undefined?["Maximum supported level"]:[e("strong",{},number(p.remaining))," XP to level "+(p.level+1)]));
+  return e("section",{class:"obs-stream-card obs-readable-compact","aria-label":"Microscape readable compact overlay"},
+    e("div",{class:"obs-readable-header"},renderOverlayChannel(identity,e,{showGame:false}),e("span",{class:"obs-readable-brand"},"MICROSCAPE")),
+    e("div",{class:"obs-readable-body"},portraits,e("div",{class:"obs-readable-info"},e("h1",{class:"obs-readable-name",title:player.name},player.name),e("div",{class:"obs-readable-meta"},"Combat "+stats.combatLevel+" · Total level "+number(stats.totalLevel)),training,bar,xp)),
+    e("span",{class:"obs-readable-events","data-obs-event":"",hidden:""}),
+    ...(delayed?[e("div",{class:"obs-readable-warning",role:"status"},"Profile refresh delayed")]:[]));
+}
 
 export function renderOverlayFormat({layout,player,identity,character,pet,art,skill,progress:p,gain,stats,event,nameplate},e){
   const number=value=>new Intl.NumberFormat("en").format(Math.round(value));

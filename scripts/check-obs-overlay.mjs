@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import {parseHTML} from "linkedom";
-import {overlaySkills,overlayLayouts,overlayConfiguration,overlayUrl,skillProgress,overlayStats,freshSnapshot,overlayEvent,trackOverlayXp,overlayRefreshMs,overlayLevelGains,overlayPopupDurationMs} from "../docs/obs-overlay-model.js";
+import {overlaySkills,overlayLayouts,overlayConfiguration,overlayUrl,overlayFrameViewport,skillProgress,overlayStats,freshSnapshot,overlayEvent,trackOverlayXp,overlayRefreshMs,overlayLevelGains,overlayPopupDurationMs} from "../docs/obs-overlay-model.js";
 import {streamCommunities} from "../api-gateway/stream-communities.js";
 import gateway from "../api-gateway/_worker.js";
 import {overlayEquipment,equippedOverlayItems} from "../docs/obs-overlay-equipment.js";
 import {renderOverlayEquipment} from "../docs/obs-overlay-equipment-view.js";
 import {overlayChannelIdentity,renderOverlayChannel} from "../docs/obs-overlay-channel.js";
-import {renderOverlayFormat} from "../docs/obs-overlay-formats.js";
+import {renderOverlayFormat,renderReadableCompact} from "../docs/obs-overlay-formats.js";
 const now=Date.now(),origin="https://microscapewiki.com";
 const config=overlayConfiguration("player=User12345&channel=MzDunk&skill=cooking&accent=violet&layout=frame");
 assert.equal(config.channel,"mzdunk");
@@ -19,6 +19,12 @@ for(const layout of overlayLayouts)for(const size of ["small","standard","large"
   const chosen={...defaults,layout,size,position,nameplate,tab:"gear"};assert.deepEqual(overlayConfiguration(new URL(overlayUrl(chosen,origin)).search),chosen,"Copied links retain format, size, corner, nameplate and starting tab");
 }
 assert.equal(defaults.nameplate,"show");assert.equal(overlayConfiguration("player=User12345&nameplate=invalid").nameplate,"show");
+const frame=overlayConfiguration("player=User12345&layout=frame&frameWidth=2560&frameHeight=1440");assert.equal(frame.frameWidth,2560);assert.equal(frame.frameHeight,1440);assert.deepEqual(overlayConfiguration(new URL(overlayUrl(frame,origin)).search),frame);
+for(const value of ["-1","0","239","7681","1920.5","<script>"])assert.throws(()=>overlayConfiguration("player=User12345&layout=frame&frameWidth="+encodeURIComponent(value)),/canvas dimensions/);
+assert(!("frameWidth"in overlayConfiguration("player=User12345&layout=card&frameWidth=9999")),"Frame dimensions must not change the other overlay formats.");
+for(const [width,height,scale]of [[1280,720,2/3],[1920,1080,1],[2560,1440,4/3],[3840,2160,2],[800,600,5/12],[3440,1440,4/3]]){
+  const viewport=overlayFrameViewport(width,height);assert(Math.abs(viewport.scale-scale)<1e-10);assert(Math.abs(viewport.width*viewport.scale-width)<1e-8);assert(Math.abs(viewport.height*viewport.scale-height)<1e-8);
+}
 assert(!new URL(overlayUrl({...defaults,layout:"popup",preview:"1"},origin)).searchParams.has("preview"),"Copied OBS sources must exclude simulated preview events");
 assert.equal(overlayPopupDurationMs,8000);
 assert.throws(()=>overlayConfiguration("player=%3Cscript%3E"),/valid/);
@@ -138,6 +144,12 @@ assert.equal(equipmentView.querySelectorAll('.obs-derived-stats > div').length,3
 const refreshedView=renderOverlayEquipment(uiPlayer,uiArt,uiE,{activeTab:chosenTab});assert.equal(refreshedView.querySelector('#obs-equipment-tab-gear').getAttribute("aria-selected"),"true");
 refreshedView.querySelector('#obs-equipment-tab-bonuses').dispatchEvent(new ui.window.Event("click"));assert(refreshedView.querySelector('.obs-equipment-grid'));assert(!refreshedView.querySelector('.obs-gear-grid'));
 const formatInput={player:uiPlayer,identity:brandedIdentity,art:uiArt,skill:"cooking",progress:skillProgress(0),gain:0,stats:overlayStats(startingExp),nameplate:"show"};
+const readable=renderReadableCompact({...formatInput,character:uiE('div',{class:'test-character'}),pet:uiE('div',{class:'test-pet'}),gain:12345},uiE);
+assert.equal(readable.querySelector('.obs-readable-name').textContent,uiPlayer.name);assert.equal(readable.querySelector('.obs-channel-name').textContent,'MzDunk');
+assert.equal(readable.querySelector('.obs-readable-gain').textContent,'+12,345 XP');assert.equal(readable.querySelector('.obs-readable-xp').textContent,'830 XP to level 2');
+assert(readable.querySelector('.test-character'));assert(readable.querySelector('.test-pet'));assert.equal(readable.querySelector('[role=progressbar]').getAttribute('aria-valuenow'),'0.0');
+assert(readable.querySelector('[data-obs-event]').hasAttribute('hidden'));assert(!readable.querySelector('[data-obs-stamp]'));assert(!readable.querySelector('.obs-readable-warning'));
+const waitingCompact=renderReadableCompact({...formatInput,character:uiE('div'),skill:null,progress:null,delayed:true},uiE);assert.match(waitingCompact.textContent,/Waiting for an XP increase/);assert(!waitingCompact.querySelector('.obs-readable-gain'));assert.match(waitingCompact.querySelector('.obs-readable-warning').textContent,/delayed/);
 for(const layout of ["ribbon","sprites","sidebar","popup"]){
   const formatView=renderOverlayFormat({...formatInput,layout,character:uiE("div",{class:"test-character"}),pet:uiE("div",{class:"test-pet"}),event:{skill:"cooking",from:1,to:2}},uiE);
   assert(formatView.querySelector('.test-character'));assert(formatView.querySelector('.test-pet'));assert.match(formatView.textContent,/User12345/);
@@ -154,6 +166,7 @@ assert.equal(page.querySelector('#obs-player').getAttribute("value"),null);
 assert.equal(page.querySelector('#obs-skill option').getAttribute("value"),"auto");
 assert.equal(page.querySelector('#obs-size option').getAttribute("value"),"standard");
 assert.equal(page.querySelectorAll('#obs-position option').length,4);
+assert.equal(page.querySelector('#obs-frame-width').getAttribute('value'),'1920');assert.equal(page.querySelector('#obs-frame-height').getAttribute('value'),'1080');assert.match(page.querySelector('.obs-data-note').textContent,/Fit to Screen/);
 assert(page.querySelector('#obs-layout option[value="compact"]'));
 assert.deepEqual([...page.querySelectorAll('#obs-layout option')].map(n=>n.getAttribute('value')),overlayLayouts);
 assert(page.querySelector('#obs-nameplate option[value="hide"]'));

@@ -18,7 +18,18 @@ export function overlayStats(exp){
 export function overlayConfiguration(params){
   const p=new URLSearchParams(params),player=p.get("player")?.trim()||"",channel=p.get("channel")?.trim()||player;
   if(!validOverlayName(player)||!validOverlayName(channel))throw Error("Enter a valid game username and Twitch channel name (letters, numbers and underscores).");
-  return {player,channel:channel.toLowerCase(),skill:overlaySkills.includes(p.get("skill"))?p.get("skill"):"auto",accent:["teal","gold","violet"].includes(p.get("accent"))?p.get("accent"):"teal",layout:overlayLayouts.includes(p.get("layout"))?p.get("layout"):"card",tab:p.get("tab")==="gear"?"gear":"bonuses",size:["small","large"].includes(p.get("size"))?p.get("size"):"standard",position:["top-left","top-right","bottom-right"].includes(p.get("position"))?p.get("position"):"bottom-left",nameplate:p.get("nameplate")==="hide"?"hide":"show"};
+  const config={player,channel:channel.toLowerCase(),skill:overlaySkills.includes(p.get("skill"))?p.get("skill"):"auto",accent:["teal","gold","violet"].includes(p.get("accent"))?p.get("accent"):"teal",layout:overlayLayouts.includes(p.get("layout"))?p.get("layout"):"card",tab:p.get("tab")==="gear"?"gear":"bonuses",size:["small","large"].includes(p.get("size"))?p.get("size"):"standard",position:["top-left","top-right","bottom-right"].includes(p.get("position"))?p.get("position"):"bottom-left",nameplate:p.get("nameplate")==="hide"?"hide":"show"};
+  if(config.layout==="frame"&&(p.has("frameWidth")||p.has("frameHeight"))){
+    for(const [key,fallback]of [["frameWidth",1920],["frameHeight",1080]]){
+      const value=p.get(key)??String(fallback);if(!/^\d{3,4}$/.test(value)||Number(value)<240||Number(value)>7680)throw Error("Use OBS canvas dimensions between 240 and 7680 pixels.");config[key]=Number(value);
+    }
+  }
+  return config;
+}
+// Keep one coordinate system for the frame: text, sprites and panels scale together.
+export function overlayFrameViewport(width,height){
+  const w=Number.isFinite(width)&&width>0?width:1920,h=Number.isFinite(height)&&height>0?height:1080;
+  const scale=Math.min(w/1920,h/1080);return {scale,width:w/scale,height:h/scale};
 }
 // Infer only an observed XP change. Cached/older profiles cannot reset tracking.
 export function trackOverlayXp(state,profile){
