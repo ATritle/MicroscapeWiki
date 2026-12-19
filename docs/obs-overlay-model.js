@@ -2,7 +2,7 @@ export const overlaySkills=["attack","strength","defense","evilMagic","ranged","
 export const skillName=id=>({evilMagic:"Evil Magic",goodMagic:"Good Magic"}[id]||id[0].toUpperCase()+id.slice(1));
 export const validOverlayName=value=>typeof value==="string"&&/^[a-zA-Z0-9_]{1,25}$/.test(value);
 export const overlayRefreshMs=30000;
-export const overlayLayouts=["card","compact","ribbon","sprites","sidebar","popup","frame"];
+export const overlayLayouts=["card","details","compact","ribbon","sprites","sidebar","popup","frame"];
 export const overlayPopupDurationMs=8000;
 const thresholds=[0,0];let points=0;
 for(let n=1;n<999;n++){points+=Math.floor(n+300*2**(n/7));thresholds[n+1]=Math.floor(points/4)*10;}

@@ -1,4 +1,4 @@
-import {skillName} from "./obs-overlay-model.js?v=obs-readable-20261218";
+import {skillName} from "./obs-overlay-model.js?v=obs-details-20261218";
 import {renderOverlayChannel} from "./obs-overlay-channel.js?v=obs-branding-20261218";
 
 export function renderReadableCompact({player,identity,character,pet,skill,progress:p,gain,stats,delayed=false},e){

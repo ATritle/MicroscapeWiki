@@ -1,9 +1,9 @@
-import {overlayConfiguration,overlayFrameViewport,skillProgress,skillName,overlayStats,freshSnapshot,overlayEvent,trackOverlayXp,overlayRefreshMs,overlayLevelGains,overlayPopupDurationMs} from "./obs-overlay-model.js?v=obs-readable-20261218";
+import {overlayConfiguration,overlayFrameViewport,skillProgress,skillName,overlayStats,freshSnapshot,overlayEvent,trackOverlayXp,overlayRefreshMs,overlayLevelGains,overlayPopupDurationMs} from "./obs-overlay-model.js?v=obs-details-20261218";
 import {readOverlaySnapshot} from "./obs-overlay-data.js?v=obs-branding-20261218";
 import {overlayChannelIdentity,renderOverlayChannel} from "./obs-overlay-channel.js?v=obs-branding-20261218";
 import {overlayCharacter,overlayPet} from "./obs-overlay-sprite.js?v=obs-pets-20261218";
 import {renderOverlayEquipment} from "./obs-overlay-equipment-view.js?v=obs-gear-20261218";
-import {renderOverlayFormat,renderReadableCompact} from "./obs-overlay-formats.js?v=obs-readable-20261218";
+import {renderOverlayFormat,renderReadableCompact} from "./obs-overlay-formats.js?v=obs-details-20261218";
 const root=document.getElementById("obs-overlay-root"),format=new Intl.NumberFormat("en");
 const e=(tag,attrs={},...children)=>{const node=document.createElement(tag);for(const [name,value]of Object.entries(attrs))node.setAttribute(name,String(value));node.append(...children);return node;};
 const number=n=>format.format(Math.round(n));

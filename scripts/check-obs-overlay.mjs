@@ -19,6 +19,7 @@ for(const layout of overlayLayouts)for(const size of ["small","standard","large"
   const chosen={...defaults,layout,size,position,nameplate,tab:"gear"};assert.deepEqual(overlayConfiguration(new URL(overlayUrl(chosen,origin)).search),chosen,"Copied links retain format, size, corner, nameplate and starting tab");
 }
 assert.equal(defaults.nameplate,"show");assert.equal(overlayConfiguration("player=User12345&nameplate=invalid").nameplate,"show");
+assert.equal(overlayConfiguration('player=User12345&layout=details&tab=gear').layout,'details');
 const frame=overlayConfiguration("player=User12345&layout=frame&frameWidth=2560&frameHeight=1440");assert.equal(frame.frameWidth,2560);assert.equal(frame.frameHeight,1440);assert.deepEqual(overlayConfiguration(new URL(overlayUrl(frame,origin)).search),frame);
 for(const value of ["-1","0","239","7681","1920.5","<script>"])assert.throws(()=>overlayConfiguration("player=User12345&layout=frame&frameWidth="+encodeURIComponent(value)),/canvas dimensions/);
 assert(!("frameWidth"in overlayConfiguration("player=User12345&layout=card&frameWidth=9999")),"Frame dimensions must not change the other overlay formats.");
@@ -168,6 +169,7 @@ assert.equal(page.querySelector('#obs-size option').getAttribute("value"),"stand
 assert.equal(page.querySelectorAll('#obs-position option').length,4);
 assert.equal(page.querySelector('#obs-frame-width').getAttribute('value'),'1920');assert.equal(page.querySelector('#obs-frame-height').getAttribute('value'),'1080');assert.match(page.querySelector('.obs-data-note').textContent,/Fit to Screen/);
 assert(page.querySelector('#obs-layout option[value="compact"]'));
+assert(page.querySelector('#obs-layout option[value="details"]'));
 assert.deepEqual([...page.querySelectorAll('#obs-layout option')].map(n=>n.getAttribute('value')),overlayLayouts);
 assert(page.querySelector('#obs-nameplate option[value="hide"]'));
 assert.match(page.querySelector('.obs-popup-preview-help').textContent,/simulated 8-second/);
@@ -181,4 +183,4 @@ const {document:overlay}=parseHTML(await fs.readFile(new URL("../.seo-site/overl
 assert.match(overlay.querySelector('meta[name=robots]').getAttribute("content"),/noindex/);
 assert(!overlay.querySelector(".site-header"));
 await import("./check-obs-alerts.mjs");
-console.log("Passed: all seven formats, 168 presentation URL combinations, optional nameplates, preview-only demos, real level gains, alert timing, equipment tabs, animated player/pet frames, equipment formulas, XP tracking and generated overlay pages.");
+console.log("Passed: all eight formats, 192 presentation URL combinations, optional nameplates, preview-only demos, real level gains, alert timing, equipment tabs, animated player/pet frames, equipment formulas, XP tracking and generated overlay pages.");
