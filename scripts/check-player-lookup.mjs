@@ -73,10 +73,17 @@ globalThis.fetch = async (input, init = {}) => {
   }}});
 };
 const env = {TWITCH_CLIENT_ID:"test-id",TWITCH_CLIENT_SECRET:"test-secret"};
-let directoryDown=false;
-const searchEnv={...env,PLAYER_DIRECTORY:{idFromName:name=>name,get:id=>({fetch:async url=>{
-  assert.equal(id,'public-v1');assert.equal(url,'https://directory/names');calls.push(url);
-  return directoryDown?Response.json({error:'down'},{status:503}):Response.json({checkedAt:100,names:['MzDunk','mzdunk','<script>']});
+let directoryDown=false,rememberDown=false;
+const remembered=new Map();
+const searchEnv={...env,PLAYER_DIRECTORY:{idFromName:name=>name,get:id=>({fetch:async(url,init)=>{
+  assert.equal(id,'public-v1');calls.push(url);
+  if(url==='https://directory/remember'){
+    if(rememberDown)throw Error('Directory storage unavailable');
+    assert.equal(init.method,'POST');const player=JSON.parse(init.body);assert.deepEqual(Object.keys(player).sort(),['id','name']);
+    remembered.set(player.id,player.name);return Response.json({ok:true});
+  }
+  assert.equal(url,'https://directory/names');
+  return directoryDown?Response.json({error:'down'},{status:503}):Response.json({checkedAt:100,names:['MzDunk','mzdunk','<script>',...remembered.values()]});
 }})}};
 const context = {waitUntil:promise => pending.push(promise)};
 const request = name => new Request("https://worker.example/player.json?username=" + encodeURIComponent(name), {
@@ -133,19 +140,29 @@ try {
   const suggestions = await (await worker.fetch(searchRequest("mzdun"), searchEnv, context)).json();
   assert.deepEqual(suggestions.results, [{name:"mzdunk"}], "Return only safe unique names, without Twitch IDs");
   await Promise.all(pending);
-  const beforeCachedSearch = calls.length;
-  await worker.fetch(searchRequest("MZDUN"), searchEnv, context);
-  assert.equal(calls.length, beforeCachedSearch, "Normalize and cache suggestion queries separately");
+  const beforeCachedSearch = calls.filter(url=>url!=='https://directory/names').length;
+  const repeatedSearch=await worker.fetch(searchRequest("MZDUN"), searchEnv, context);
+  assert.equal(repeatedSearch.headers.get('Cache-Control'),'no-store','Do not reuse query results that could hide a newly verified name.');
+  assert.equal(calls.filter(url=>url!=='https://directory/names').length, beforeCachedSearch, "Repeated partial-name searches use the maintained directory without new upstream requests");
   const corrected = await fetchPlayerSuggestions("mzdnuk",searchEnv);
   assert.deepEqual(corrected.results, [{name:"mzdunk"}], "Find close spellings when the full fragment has no match");
   assert.deepEqual((await fetchPlayerSuggestions("zzzzzzzz",searchEnv)).results, []);
+  const beforeDiscovery=await worker.fetch(searchRequest('newco'),searchEnv,context);
+  assert.deepEqual((await beforeDiscovery.json()).results,[]);
   assert.deepEqual((await fetchPlayerSuggestions("newcomer",searchEnv)).results,[{name:'Newcomer'}], 'An exact public profile remains discoverable outside leaderboard coverage.');
+  assert.equal(remembered.get('707'),'Newcomer');
+  assert.deepEqual((await fetchPlayerSuggestions('newco',searchEnv)).results,[{name:'Newcomer'}], 'A successful exact lookup must make future partial searches work.');
+  const afterDiscovery=await worker.fetch(searchRequest('newco'),searchEnv,context);
+  assert.deepEqual((await afterDiscovery.json()).results,[{name:'Newcomer'}], 'A previous empty result must not hide a name learned by a full lookup.');
+  rememberDown=true;
+  assert.equal((await fetchPlayerSnapshot('alpha',searchEnv)).player.name,'Alpha','An unavailable directory must never break exact profile lookup.');
+  rememberDown=false;
   directoryDown=true;
   assert.deepEqual((await fetchPlayerSuggestions("newcomer",searchEnv)).results,[{name:'Newcomer'}], 'A directory outage must not break exact-profile suggestions.');
   await assert.rejects(fetchPlayerSuggestions("down",searchEnv), /temporarily unavailable/);
   directoryDown=false;
-  assert([...cache.keys()].some(key => key.endsWith("/player-search.json?query=mzdun")));
-  console.log("Passed: partial-name suggestions, spelling corrections, safe unique results, per-query cache, and independent search errors.");
+  assert(![...cache.keys()].some(key => key.includes('/player-search.json')));
+  console.log("Passed: partial-name suggestions, spelling corrections, safe unique results, immediate verified-name discovery after an empty result, no upstream calls for repeated partial queries, and independent search errors.");
   console.log("Passed: skill math, original sprite layers and hand color, input validation, safe public profile fields, separate player caches, case handling, missing profiles, upstream errors, CORS, and existing live feeds.");
 } finally {
   globalThis.fetch = actualFetch;

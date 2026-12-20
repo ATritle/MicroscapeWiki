@@ -101,10 +101,18 @@ export async function fetchPlayerSnapshot(username, env, resolveUsername = resol
     /^[a-zA-Z0-9]{1,24}$/.test(key) && typeof value === "string" && /^[a-zA-Z0-9_-]{1,80}$/.test(value)));
   // Public profiles return identical example live-state fields across players.
   // Keep only verified public profile data; see the November 19 status audit.
-  return {checkedAt:Date.now(), player:{
+  const snapshot = {checkedAt:Date.now(), player:{
     id, name:raw.name, exp, equipment, isMember:raw.isMember === true,
     liveStatusAvailable:false, location:null, activity:null, hp:null, maxHp:null
   }};
+  // Store only a name already verified against the public game profile.
+  // Directory failures must never prevent an exact profile from loading.
+  if(env.PLAYER_DIRECTORY&&validPlayerUsername(raw.name))try {
+    await env.PLAYER_DIRECTORY.get(env.PLAYER_DIRECTORY.idFromName('public-v1')).fetch('https://directory/remember',{
+      method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,name:raw.name})
+    });
+  }catch{}
+  return snapshot;
 }
 
 function twitchAvatarUrl(url) {
@@ -279,7 +287,9 @@ export default {
     if (playerLookup) cacheUrl.searchParams.set("username", username);
     if (playerSearch) cacheUrl.searchParams.set("query", query);
     const key = new Request(cacheUrl);
-    let response = await cache?.match(key).catch(() => undefined);
+    // Query responses must reflect newly verified names immediately. The
+    // directory itself caches its assembled public name list between updates.
+    let response = playerSearch ? undefined : await cache?.match(key).catch(() => undefined);
     if (!response) {
       try {
         if ((twitchStatus || playerLookup) && (!env.TWITCH_CLIENT_ID || !env.TWITCH_CLIENT_SECRET)) {
@@ -289,8 +299,8 @@ export default {
         } else {
           const snapshot = backupFeed ? await fetchBackupSnapshot(env) : playerSearch ? await fetchPlayerSuggestions(query, env) : playerLookup ? await fetchPlayerSnapshot(username, env)
             : twitchStatus ? await fetchTwitchStatus(env) : await fetchSnapshot(8_000);
-          response = Response.json(snapshot, {headers: {...headers, "Cache-Control": playerLookup ? "public, max-age=30" : "public, max-age=60"}});
-          if (cache) context.waitUntil(cache.put(key, response.clone()).catch(() => {}));
+          response = Response.json(snapshot, {headers: {...headers, "Cache-Control": playerSearch ? "no-store" : playerLookup ? "public, max-age=30" : "public, max-age=60"}});
+          if (cache&&!playerSearch) context.waitUntil(cache.put(key, response.clone()).catch(() => {}));
         }
       } catch (error) {
         const service = playerSearch ? "Name suggestions" : playerLookup ? "Player lookup" : twitchStatus ? "Twitch status" : "Microscape streams";

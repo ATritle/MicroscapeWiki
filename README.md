@@ -26,12 +26,18 @@ by `scripts/build-player-reference.mjs` from a captured public game build.
 
 Name suggestions at `/player-search.json` use our own directory of public
 Microscape leaderboard names, with partial matches and a bounded close-spelling
-fallback. The `PLAYER_DIRECTORY` Durable Object reads only the official global
-and community overall leaderboards. Each refresh handles at most 24 boards with
+fallback. The `PLAYER_DIRECTORY` Durable Object reads the official global overall
+board, all 16 global skill boards, and community overall boards. Each refresh handles at most 24 boards with
 four simultaneous requests; alarms backfill the first pass every minute, then
 refresh batches every five minutes (currently about 30 minutes for a full pass).
-Failed boards retain their last successful names for up to seven days. No private
-profiles, login tokens, inventory, or live game state are collected. The game's
+Failed boards retain their last successful names for up to seven days. Successful
+exact public-profile lookups also retain only the verified public ID/name and a
+timestamp for 30 days, so unranked players become searchable by partial name.
+Individual search responses are not cached; the assembled directory is cached
+internally and invalidated on refresh or verified-name discovery, so a previous
+empty suggestion response cannot hide a newly found player.
+Repeated profile polling updates that timestamp at most once every six hours;
+renames update immediately. No profile contents, login tokens, inventory, or live game state are collected. The game's
 500-player board limits can omit new or lower-ranked characters; an unmatched
 full name still uses the exact public-profile resolver through Twitch and
 Microscape. Existing name suggestions need no UI or URL changes. Tests:

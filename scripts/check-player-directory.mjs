@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
-import {refreshDirectory,readDirectory,matchingNames} from '../workers/player-directory.mjs';
+import {directoryVersion,refreshDirectory,readDirectory,matchingNames,rememberPublicName} from '../workers/player-directory.mjs';
 import {nameDistance} from '../workers/live-drops.mjs';
 
-const data=new Map(),calls=[];
-const storage={get:async key=>data.get(key),put:async(key,value)=>data.set(key,value),delete:async key=>data.delete(key),list:async({prefix})=>new Map([...data].filter(([key])=>key.startsWith(prefix)))};
+const data=new Map(),calls=[];let writes=0;
+const storage={get:async key=>data.get(key),put:async(key,value)=>{writes++;data.set(key,value);},delete:async key=>data.delete(key),list:async({prefix})=>new Map([...data].filter(([key])=>key.startsWith(prefix)))};
 const actual=globalThis.fetch;
 let down=false,badBoard=null,revision=0;
 globalThis.fetch=async(input,init)=>{
@@ -11,20 +11,24 @@ globalThis.fetch=async(input,init)=>{
   if(down)return Response.json({error:'down'},{status:503});
   if(url.pathname.endsWith('communities-with-highscores'))return Response.json({result:{data:[...Array.from({length:30},(_,i)=>({twitchId:String(i+1)})),{twitchId:'195104909'},{twitchId:'../invalid'}]}});
   assert.equal(url.pathname,'/server/tapi/leaderboard');
-  const inputData=JSON.parse(url.searchParams.get('input'));assert.equal(inputData.skillId,'all');assert.equal(inputData.userId,'0');
+  const inputData=JSON.parse(url.searchParams.get('input'));assert.equal(inputData.userId,'0');
+  if(inputData.communityId!=='all')assert.equal(inputData.skillId,'all');
   if(inputData.communityId===badBoard)return Response.json({error:'down'},{status:503});
-  return Response.json({result:{data:{ranking:[{displayName:'User'+inputData.communityId+'v'+revision},{displayName:'SameUser'},{displayName:'<script>'}]}}});
+  return Response.json({result:{data:{ranking:[{displayName:'User'+inputData.communityId+'v'+revision},{displayName:'SameUser'},{displayName:'<script>'},...(inputData.communityId==='all'&&inputData.skillId==='piety'?[{displayName:'LordGloom'}]:[])]}}});
 };
 try{
   const now=Date.now();
+  data.set('meta',{checkedAt:now-1,cursor:24,complete:true});
   const first=await refreshDirectory(storage,now);
-  assert.equal(first.cursor,24);assert.equal(first.complete,false);
+  assert.equal(first.cursor,24);assert.equal(first.complete,false);assert.equal(first.version,directoryVersion,'Upgrade the existing directory and restart backfill for newly added skill boards.');
   assert.equal(calls.length,25,'One directory and at most 24 boards per refresh.');
   assert(data.has('board:all')&&data.has('board:195104909'),'Cold start includes global and featured community boards.');
   let snapshot=await readDirectory(storage,now);
   assert(snapshot.names.includes('User195104909v0'));assert.equal(snapshot.names.filter(name=>name==='SameUser').length,1);assert(!snapshot.names.includes('<script>'));
+  assert.deepEqual(matchingNames(snapshot.names,'lord',nameDistance),['LordGloom'],'Skill-ranked players must be searchable without an overall rank or home community.');
+  assert.equal(calls.filter(url=>new URL(url).searchParams.get('input')?.includes('"communityId":"all"')).length,17,'Read the overall board and every global skill board.');
   const second=await refreshDirectory(storage,now+60_000);
-  assert.equal(second.cursor,0);assert.equal(second.complete,true);assert.equal(data.size,33);
+  assert.equal(second.cursor,0);assert.equal(second.complete,true);assert.equal(data.size,49);
   revision=1;badBoard='1';
   await refreshDirectory(storage,now+120_000);
   assert(data.get('board:all').names.includes('Userallv1'));
@@ -32,11 +36,22 @@ try{
   down=true;const previous=data.get('meta');await assert.rejects(refreshDirectory(storage,now+180_000),/unavailable/);
   assert.equal(data.get('meta'),previous);assert((await readDirectory(storage,now+180_000)).names.length>0);
   await assert.rejects(readDirectory(storage,now+8*24*60*60_000),/warming up/,'Do not return names from expired boards indefinitely.');
+  await rememberPublicName(storage,{id:'999',name:'UnrankedNewcomer',inventory:{private:'omit'}},now);
+  assert.deepEqual(data.get('known:999'),{name:'UnrankedNewcomer',checkedAt:now},'Retain only the verified public name and timestamp.');
+  const previousWrites=writes;
+  await rememberPublicName(storage,{id:'999',name:'UnrankedNewcomer'},now+60_000);
+  assert.equal(writes,previousWrites,'Profile polling must not write repeatedly.');
+  assert.deepEqual(matchingNames((await readDirectory(storage,now+8*24*60*60_000)).names,'unranked',nameDistance),['UnrankedNewcomer']);
+  await rememberPublicName(storage,{id:'999',name:'RenamedNewcomer'},now+120_000);
+  assert.equal(data.get('known:999').name,'RenamedNewcomer');
+  await assert.rejects(rememberPublicName(storage,{id:'../bad',name:'User'}),/Invalid/);
+  await assert.rejects(rememberPublicName(storage,{id:'1',name:'<script>'}),/Invalid/);
+  await assert.rejects(readDirectory(storage,now+31*24*60*60_000),/warming up/);
   const names=['Alpha','xMrTwister23x','Guardian_Down87','MzDunk','MZDUNK','Other','../bad'];
   assert.deepEqual(matchingNames(names,'xmrt',nameDistance),['xMrTwister23x']);
   assert.deepEqual(matchingNames(names,'twister',nameDistance),['xMrTwister23x']);
   assert.equal(matchingNames(names,'mzdnuk',nameDistance)[0].toLowerCase(),'mzdunk');
   assert.deepEqual(matchingNames(names,'no_such_name',nameDistance),[]);
   assert(matchingNames(Array.from({length:20},(_,i)=>'User'+i),'user',nameDistance).length===8);
-  console.log('Passed: official-only directory, bounded rotating refresh, cold-start coverage, safe unique names, stale-board retention/expiry, partial and complete outages, partial spelling and result limits.');
+  console.log('Passed: migration, overall and all 16 skill boards, LordGloom partial-name regression, verified-name retention/rename/expiry, throttled writes, privacy filtering, rotating refresh, source outages, partial spelling and result limits.');
 }finally{globalThis.fetch=actual;}
