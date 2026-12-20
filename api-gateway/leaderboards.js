@@ -1,5 +1,6 @@
 const skills = new Set(["all","attack","strength","defense","evilMagic","ranged","piety","woodcutting","firemaking","fishing","cooking","mining","smithing","crafting","goodMagic","fletching","herblaw"]);
 import {fetchPlayerHome,HomeLookupError} from "./player-home.js";
+import {requestedCommunities} from "./requested-communities.js";
 const idPattern = /^[1-9][0-9]{0,24}$/;
 const validName = value => typeof value === "string" && value.trim().length > 0 && value.length <= 80 && !/[\u0000-\u001f]/.test(value);
 const positive = value => Number.isSafeInteger(value) && value > 0;
@@ -36,7 +37,13 @@ export async function fetchRankings(url) {
       if(!idPattern.test(row?.twitchId)||!validName(row.displayName))throw new RankingsError("The game returned an unreadable community.");
       const channel=/^https:\/\/(?:www\.)?twitch\.tv\/([a-zA-Z0-9_]{1,25})\/?$/.exec(row.streamUrl)?.[1];
       return {id:row.twitchId,name:row.displayName,...(channel?{channel:channel.toLowerCase()}: {})};
-    }).sort((a,b)=>a.name.localeCompare(b.name));
+    });
+    for(const requested of requestedCommunities){
+      const existing=communities.find(row=>row.id===requested.id);
+      if(existing)Object.assign(existing,{displayWhenUnranked:true,...(!existing.channel?{channel:requested.channel}:{})});
+      else communities.push({...requested});
+    }
+    communities.sort((a,b)=>a.name.localeCompare(b.name));
     return {checkedAt,source:"Microscape",communities};
   }
   const input={communityId:q.community,userId:q.player};
@@ -56,7 +63,7 @@ export async function fetchRankings(url) {
   return {checkedAt,source:"Microscape",communityId:q.community,skillId:q.skill,playerId:q.player,ranking};
 }
 export async function rankingsResponse(url,context) {
-  const q=parameters(url),key=new URL("/.cache/"+(q.kind==="communities.json"?"ranked-communities-v2/":"rankings-v1/")+q.kind,url.origin);
+  const q=parameters(url),key=new URL("/.cache/"+(q.kind==="communities.json"?"ranked-communities-v3/":"rankings-v1/")+q.kind,url.origin);
   if(q.kind!=="communities.json") { key.searchParams.set("community",q.community);key.searchParams.set("player",q.player);if(q.kind==="leaderboard.json")key.searchParams.set("skill",q.skill); }
   const cache=globalThis.caches?.default,cached=await cache?.match(new Request(key));if(cached)return cached;
   const data=await fetchRankings(url),response=Response.json(data,{headers:{"Cache-Control":"public, max-age="+(["communities.json","player-home-community.json"].includes(q.kind)?300:60),"X-Content-Type-Options":"nosniff"}});

@@ -17,6 +17,12 @@ assert.equal(precise.rows[0].id,"701","Unrounded averages determine ordering eve
 const skillAverage=summarizeCommunities(communities,boards.map(b=>({...b,skillId:"fishing"})),"fishing");assert.deepEqual(skillAverage.rows.map(r=>r.id),["702","703","701"]);
 assert.deepEqual(summary.homes.get("10"),["701"]);assert(!summary.homes.has("90"),"Selected-player rows beyond rank 100 do not inflate totals");
 assert(summary.complete);assert(!summarizeCommunities(communities,boards.slice(0,2),"all").complete);
+const requested={id:'134594618',name:'Placid4U',displayWhenUnranked:true};
+const emptyRequested=summarizeCommunities([...communities,requested],[...boards,board(requested.id,[])],'all');
+assert.equal(emptyRequested.rows.at(-1).name,'Placid4U');
+assert.equal(emptyRequested.rows.at(-1).rank,null);assert.equal(emptyRequested.rows.at(-1).averageLevel,null);assert.equal(emptyRequested.rows.at(-1).players,0);
+assert.deepEqual(emptyRequested.rows.slice(0,3).map(r=>r.rank),[1,2,3],'An unranked requested community must not change existing ranks.');
+assert.equal(summarizeCommunities([{id:'999',name:'Other empty community'}],[board('999',[])],'all').rows.length,0,'Other empty communities remain hidden.');
 assert.throws(()=>summarizeCommunities(communities,[boards[0],boards[0]],"all"),/unreadable/);
 assert.throws(()=>summarizeCommunities(communities,[board("701",[],"attack")],"all"),/unreadable/);
 assert.equal(summarizeCommunities([{id:"1",name:"Full"}],[board("1",Array.from({length:100},(_,i)=>player(String(i+1),i+1,2)))],"all").rows[0].atLimit,true);

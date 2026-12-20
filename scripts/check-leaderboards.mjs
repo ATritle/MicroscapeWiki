@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import gateway from "../api-gateway/_worker.js";
 import {fetchRankings} from "../api-gateway/leaderboards.js";
+import {requestedCommunities} from '../api-gateway/requested-communities.js';
 const oldFetch=globalThis.fetch,oldCaches=globalThis.caches,cache=new Map(),pending=[],calls=[];
 let fail=false,malformed=false,expanded=false;
 globalThis.caches={default:{match:async r=>cache.get(r.url)?.clone(),put:async(r,v)=>cache.set(r.url,v.clone())}};
@@ -20,7 +21,7 @@ const request=q=>new Request("https://microscape-wiki-api.pages.dev/"+q,{headers
 try {
   cache.set("https://microscape-wiki-api.pages.dev/.cache/rankings-v1/communities.json",Response.json({checkedAt:1,communities:[{id:"999",name:"Unranked old directory entry"}]}));
   const community=await gateway.fetch(request("communities.json"),{},context),directory=await community.json();
-  assert.equal(community.status,200);assert.equal(community.headers.get("Cache-Control"),"public, max-age=300");assert.equal(community.headers.get("Access-Control-Allow-Origin"),"https://microscapewiki.com");assert.deepEqual(directory.communities,[{id:"200",name:"Community",channel:"community"}]);
+  assert.equal(community.status,200);assert.equal(community.headers.get("Cache-Control"),"public, max-age=300");assert.equal(community.headers.get("Access-Control-Allow-Origin"),"https://microscapewiki.com");assert.deepEqual(directory.communities,[{id:"200",name:"Community",channel:"community"},...requestedCommunities]);
   const board=await gateway.fetch(request("leaderboard.json?community=200&skill=attack&player=500"),{},context),data=await board.json();
   assert.equal(board.headers.get("Cache-Control"),"public, max-age=60");assert.deepEqual(data.ranking.map(r=>r.rank),[1,2,302],"Preserve exact ranks and gaps rather than numbering rows");assert.equal(data.communityId,"200");assert.equal(data.skillId,"attack");assert.equal(data.playerId,"500");assert(!JSON.stringify(data).includes("omit"));
   await Promise.all(pending);const beforeCache=calls.length;

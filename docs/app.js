@@ -1,6 +1,6 @@
 import {communityApiBase} from "./api-config.js?v=community-api-20261119";
 import {trackPageView} from "./analytics.js?v=ga4-20261123";
-import {renderLeaderboards} from "./leaderboards.js?v=patch-20261217";
+import {renderLeaderboards} from "./leaderboards.js?v=requested-communities-20261219";
 import {renderAchievementsBook} from "./achievements-book.js?v=patch-20261217";
 import {renderActivityPlanner} from "./queue-planner.js?v=remove-queue-20261218";
 import { guides } from "./guides.js?v=remove-queue-20261218";
@@ -14,7 +14,7 @@ import {publicUrl, legacyRoute, pageMetadata, updateMetadata, homepageUpdate} fr
 import {lookupXpPlayer, lookupXpSuggestions, xpPlayerProgress, xpSkills} from "./xp-player.js?v=hypothetical-20261121";
 import {spriteMotion,prepareSpriteFrame,stopSpritePreviews} from "./sprite-animation.js?v=equipment-20261124";
 import {renderWorldMap} from "./world-map.js?v=map-food-search-20261121";
-import {renderObsOverlay} from "./obs-overlay.js?v=obs-details-20261218";
+import {renderObsOverlay} from "./obs-overlay.js?v=overlay-colors-20261219";
 
 const groups = {
   guides: { title: "Guides", icon: "▤", blurb: "Start here, earn Energy, trade and plan dungeon runs." },

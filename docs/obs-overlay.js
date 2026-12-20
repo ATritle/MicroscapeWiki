@@ -1,5 +1,6 @@
-import {overlaySkills,skillName,overlayConfiguration,overlayUrl} from "./obs-overlay-model.js?v=obs-details-20261218";
-import {readOverlayPlayers,readOverlayCommunities,matchingOverlayCommunities} from "./obs-overlay-data.js?v=obs-auto-20261218";
+import {overlaySkills,skillName,overlayConfiguration,overlayUrl} from "./obs-overlay-model.js?v=overlay-colors-20261219";
+import {readOverlayPlayers,readOverlayCommunities,matchingOverlayCommunities} from "./obs-overlay-data.js?v=overlay-colors-20261219";
+import {overlayAccents} from './overlay-themes.js?v=overlay-colors-20261219';
 export function renderObsOverlay({main,element:e,crumbs,footer,initialParams=""}){
   const page=e("article",{class:"obs-overlay-page"}),form=e("form",{class:"obs-setup-form"});
   const field=(label,node,help)=>e("label",{},label,node,...(help?[e("small",{},help)]:[]));
@@ -13,7 +14,9 @@ export function renderObsOverlay({main,element:e,crumbs,footer,initialParams=""}
     e("small",{},"Select a community, enter a channel username, or leave blank to use your game username."));
   const skill=e("select",{name:"skill",id:"obs-skill"},e("option",{value:"auto"},"Auto · follow XP gains"),...overlaySkills.map(id=>e("option",{value:id},skillName(id))));
   const skillHelp=e("small",{});
-  const accent=e("select",{name:"accent",id:"obs-accent"},...[['teal','Community teal'],['gold','Lantern gold'],['violet','Twitch violet']].map(([value,label])=>e("option",{value},label)));
+  const accent=e("select",{name:"accent",id:"obs-accent"},...overlayAccents.map(row=>e("option",{value:row.id},row.name)),e('option',{value:'custom'},'Custom color…'));
+  const accentColor=e('input',{type:'color',id:'obs-accent-color',value:'#62d9bc','aria-label':'Custom overlay accent'});
+  const accentColorField=field('Custom accent',accentColor,'Choose your stream color. Text stays readable on the dark card.');accentColorField.hidden=true;
   const layout=e("select",{name:"layout",id:"obs-layout"},...[['card','Character card · full details'],['details','Compact full details · stats + equipment'],['compact','Readable compact card · character + XP'],['ribbon','XP ribbon · slim progress strip'],['sprites','Sprites only · transparent character + pet'],['sidebar','Vertical sidebar · narrow character card'],['popup','Level-up popup · appears after a level gain'],['frame','Gameplay frame']].map(([value,label])=>e("option",{value},label)));
   const nameplate=e("select",{name:"nameplate",id:"obs-nameplate"},e("option",{value:"show"},"Show player and pet names"),e("option",{value:"hide"},"Hide nameplate · sprites only"));
   const nameplateField=field("Sprite nameplate",nameplate,"Choose whether the transparent sprites include a nameplate and channel avatar.");nameplateField.hidden=true;
@@ -25,7 +28,7 @@ export function renderObsOverlay({main,element:e,crumbs,footer,initialParams=""}
   const frameObsHelp=e("p",{class:"obs-frame-obs-help",hidden:""});
   const previewCaption=e("p",{class:"obs-preview-caption"},"1920 × 1080 scene preview · background is transparent in OBS");
   const layoutHelp=e("small",{id:"obs-format-help"});
-  form.append(playerField,communityField,e("label",{},"Skill to showcase",skill,skillHelp),field("Accent",accent),e("label",{},"Overlay format",layout,layoutHelp),field("Overlay size",size,"Standard is 100%; Small is 80% and Large is 125%. Gameplay frame scales automatically to the OBS canvas."),field("Overlay position",position,"Corners are relative to the OBS Browser Source. Size the source to match your scene for the placement shown below."),nameplateField,frameFields,e("button",{type:"submit",class:"button obs-create"},"Create overlay link"));
+  form.append(playerField,communityField,e("label",{},"Skill to showcase",skill,skillHelp),field("Accent",accent),accentColorField,e("label",{},"Overlay format",layout,layoutHelp),field("Overlay size",size,"Standard is 100%; Small is 80% and Large is 125%. Gameplay frame scales automatically to the OBS canvas."),field("Overlay position",position,"Corners are relative to the OBS Browser Source. Size the source to match your scene for the placement shown below."),nameplateField,frameFields,e("button",{type:"submit",class:"button obs-create"},"Create overlay link"));
   const status=e("p",{class:"obs-setup-status",role:"status"},"Enter a username to preview your character and create an OBS link.");
   const placeholder=e("div",{class:"obs-preview-placeholder"},e("span",{"aria-hidden":"true"},"◈"),e("p",{},"Your overlay preview will appear here."));
   const stage=e("div",{class:"obs-preview-stage"},placeholder);
@@ -96,7 +99,7 @@ export function renderObsOverlay({main,element:e,crumbs,footer,initialParams=""}
   }
   function create(){
     const value=channel.value.trim(),match=communities.find(row=>row.channel===value.toLowerCase()||row.name.toLocaleLowerCase()===value.toLocaleLowerCase());
-    try{current=overlayConfiguration(new URLSearchParams({player:player.value.trim(),channel:match?.channel||value,skill:skill.value,accent:accent.value,layout:layout.value,tab:preferredTab,size:size.value,position:position.value,nameplate:nameplate.value,...(layout.value==="frame"?{frameWidth:frameWidth.value,frameHeight:frameHeight.value}:{})}));}
+    try{current=overlayConfiguration(new URLSearchParams({player:player.value.trim(),channel:match?.channel||value,skill:skill.value,accent:accent.value,...(accent.value==='custom'?{color:accentColor.value}:{}),layout:layout.value,tab:preferredTab,size:size.value,position:position.value,nameplate:nameplate.value,...(layout.value==="frame"?{frameWidth:frameWidth.value,frameHeight:frameHeight.value}:{})}));}
     catch(error){status.textContent=error.message;status.dataset.state="error";return;}
     const url=overlayUrl(current,window.location.origin);unapplied=false;copy.disabled=true;open.disabled=true;demo.disabled=true;output.value=url;clearSuggestions();hideCommunities();popupHelp.hidden=current.layout!=="popup";
     status.textContent="Loading your public profile…";status.dataset.state="loading";iframe?.remove();placeholder.hidden=true;
@@ -113,7 +116,8 @@ export function renderObsOverlay({main,element:e,crumbs,footer,initialParams=""}
   channel.addEventListener("focus",fillCommunities);
   channel.addEventListener("keydown",event=>{const buttons=communityMatches.querySelectorAll("button");if(event.key==="Escape")hideCommunities();else if(["ArrowDown","ArrowUp"].includes(event.key)&&buttons.length){event.preventDefault();buttons[event.key==="ArrowDown"?0:buttons.length-1].focus();}else if(event.key==="Enter"&&!communityMatches.hidden&&buttons.length===1){event.preventDefault();buttons[0].click();}});
   communityField.addEventListener("focusout",event=>{if(!communityField.contains(event.relatedTarget))hideCommunities();});
-  for(const control of [skill,accent,layout,size,position,nameplate,frameWidth,frameHeight])control.addEventListener("change",dirty);
+  for(const control of [skill,accent,accentColor,layout,size,position,nameplate,frameWidth,frameHeight])control.addEventListener("change",dirty);
+  accent.addEventListener('change',()=>{accentColorField.hidden=accent.value!=='custom';});
   layout.addEventListener("change",layoutControls);
   const onMessage=event=>{
     if(disposed||!iframe||event.origin!==window.location.origin||event.source!==iframe.contentWindow)return;
@@ -132,7 +136,7 @@ export function renderObsOverlay({main,element:e,crumbs,footer,initialParams=""}
   copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(output.value);if(!disposed)status.textContent="OBS link copied. Paste it into an OBS Browser Source.";}catch{output.focus();output.select();status.textContent="Select and copy the link above.";}});
   open.addEventListener("click",()=>{if(output.value)window.open(output.value,"_blank","noopener");});
   if(!globalThis.__WIKI_PRERENDER__&&initialParams){
-    try{const initial=overlayConfiguration(initialParams);player.value=initial.player;channel.value=initial.channel;skill.value=initial.skill;accent.value=initial.accent;layout.value=initial.layout;size.value=initial.size;position.value=initial.position;nameplate.value=initial.nameplate;frameWidth.value=initial.frameWidth||1920;frameHeight.value=initial.frameHeight||1080;preferredTab=initial.tab;layoutControls();create();}catch{}
+    try{const initial=overlayConfiguration(initialParams);player.value=initial.player;channel.value=initial.channel;skill.value=initial.skill;accent.value=initial.accent;accentColor.value=initial.color||'#62d9bc';accentColorField.hidden=initial.accent!=='custom';layout.value=initial.layout;size.value=initial.size;position.value=initial.position;nameplate.value=initial.nameplate;frameWidth.value=initial.frameWidth||1920;frameHeight.value=initial.frameHeight||1080;preferredTab=initial.tab;layoutControls();create();}catch{}
   }
   if(!globalThis.__WIKI_PRERENDER__)loadCommunities();
   return ()=>{disposed=true;clearSuggestions();communityController?.abort();previewObserver?.disconnect();window.removeEventListener("message",onMessage);iframe?.remove();};

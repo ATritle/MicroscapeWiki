@@ -1,0 +1,10 @@
+/* Color only: dimensions, placement and status colors stay with each layout. */
+#obs-overlay-root .obs-stream-card,#obs-overlay-root .obs-alt,#obs-overlay-root .obs-frame-heading{border-color:var(--obs-accent-border,#41675f)}
+#obs-overlay-root .obs-stream-card,#obs-overlay-root .obs-ribbon,#obs-overlay-root .obs-popup{border-left-color:var(--obs-accent)}
+#obs-overlay-root .obs-sidebar{border-top-color:var(--obs-accent)}
+#obs-overlay-root .obs-equipment-tabs [aria-selected=true]{background:var(--obs-accent-wash,#213c35)}
+#overlay-root .activity-card{border-color:var(--obs-accent-border,#416a5f);border-left-color:var(--obs-accent,#63dbb9)}
+#overlay-root .skill-line strong,#overlay-root .live-level strong,#overlay-root .live-xp-meta strong{color:var(--obs-accent-text,#8df0cb)}
+#overlay-root .xp-track>span,#overlay-root .live-xp-track>span{background:var(--obs-accent,#63dbb9)}
+#overlay-root .live-head{background:var(--obs-accent-wash,#142a2e);border-color:var(--obs-accent-border,#34554f)}
+#overlay-root .live-loot-chip,#overlay-root .live-drop,#overlay-root .history-item{background:var(--obs-accent-wash,#132a22);border-color:var(--obs-accent-border,#3e6454)}

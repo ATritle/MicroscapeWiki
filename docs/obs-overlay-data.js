@@ -1,5 +1,5 @@
 import {communityApiBase} from "./api-config.js?v=community-api-20261119";
-import {overlaySkills,validOverlayName} from "./obs-overlay-model.js?v=obs-auto-20261218";
+import {overlaySkills,validOverlayName} from "./obs-overlay-model.js?v=overlay-colors-20261219";
 const base=["localhost","127.0.0.1"].includes(window.location.hostname)?new URL("/api/",window.location.origin):new URL(communityApiBase);
 const channelProfiles=new Map();
 async function read(url,signal,fetcher){
@@ -16,7 +16,7 @@ export async function readOverlayPlayers(query,{signal,fetcher=fetch}={}){
 export async function readOverlayCommunities({signal,fetcher=fetch}={}){
   const data=await read(new URL("communities.json",base),signal,fetcher);
   if(!Array.isArray(data.communities))throw Error("The community directory is temporarily unavailable.");
-  return [...new Map(data.communities.filter(row=>validOverlayName(row?.channel)&&typeof row.name==="string"&&row.name.length<=80).map(row=>[row.channel.toLowerCase(),{channel:row.channel.toLowerCase(),name:row.name}])).values()].sort((a,b)=>a.name.localeCompare(b.name));
+  return [...new Map(data.communities.filter(row=>validOverlayName(row?.channel)&&typeof row.name==="string"&&row.name.length<=80).map(row=>[row.channel.toLowerCase(),{channel:row.channel.toLowerCase(),name:row.name,...(/^https:\/\/static-cdn\.jtvnw\.net\/jtv_user_pictures\/[a-zA-Z0-9._-]+$/.test(row.avatar||'')?{avatar:row.avatar}:{})}])).values()].sort((a,b)=>a.name.localeCompare(b.name));
 }
 export function matchingOverlayCommunities(communities,query){
   const value=query.trim().toLocaleLowerCase();return communities.filter(row=>!value||row.name.toLocaleLowerCase().includes(value)||row.channel.includes(value));
@@ -33,7 +33,7 @@ export async function readOverlayChannel(channel,{signal,fetcher=fetch}={}){
   const profile=directory.status==="fulfilled"?directory.value.find(row=>row.channel===channel):null;
   const twitch=featured.status==="fulfilled"&&Number.isFinite(featured.value?.checkedAt)&&(featured.value.stream===null||featured.value.stream?.channel===channel)?featured.value:null;
   const featuredStream=twitch?.stream?.channel===channel?twitch.stream:null;
-  const avatar=featuredStream?.avatarUrl||twitch?.avatarUrl;
+  const avatar=featuredStream?.avatarUrl||twitch?.avatarUrl||profile?.avatar;
   const name=featuredStream?.name||profile?.name||(channel==="mzdunk"&&twitch?"MzDunk":null);
   if(typeof name!=="string"||!name.trim()||name.length>80||/[\x00-\x1f\x7f]/.test(name))throw Error("Twitch channel details are unavailable.");
   const result={channel,name,avatar:typeof avatar==="string"&&/^https:\/\/static-cdn\.jtvnw\.net\/jtv_user_pictures\/[a-zA-Z0-9._-]+$/.test(avatar)?avatar:null};

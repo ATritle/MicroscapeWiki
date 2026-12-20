@@ -1,3 +1,4 @@
+import {normalizeOverlayAccent,normalizeOverlayColor} from './overlay-themes.js?v=overlay-colors-20261219';
 export const overlaySkills=["attack","strength","defense","evilMagic","ranged","piety","woodcutting","firemaking","fishing","cooking","mining","smithing","crafting","goodMagic","fletching","herblaw"];
 export const skillName=id=>({evilMagic:"Evil Magic",goodMagic:"Good Magic"}[id]||id[0].toUpperCase()+id.slice(1));
 export const validOverlayName=value=>typeof value==="string"&&/^[a-zA-Z0-9_]{1,25}$/.test(value);
@@ -18,7 +19,8 @@ export function overlayStats(exp){
 export function overlayConfiguration(params){
   const p=new URLSearchParams(params),player=p.get("player")?.trim()||"",channel=p.get("channel")?.trim()||player;
   if(!validOverlayName(player)||!validOverlayName(channel))throw Error("Enter a valid game username and Twitch channel name (letters, numbers and underscores).");
-  const config={player,channel:channel.toLowerCase(),skill:overlaySkills.includes(p.get("skill"))?p.get("skill"):"auto",accent:["teal","gold","violet"].includes(p.get("accent"))?p.get("accent"):"teal",layout:overlayLayouts.includes(p.get("layout"))?p.get("layout"):"card",tab:p.get("tab")==="gear"?"gear":"bonuses",size:["small","large"].includes(p.get("size"))?p.get("size"):"standard",position:["top-left","top-right","bottom-right"].includes(p.get("position"))?p.get("position"):"bottom-left",nameplate:p.get("nameplate")==="hide"?"hide":"show"};
+  const config={player,channel:channel.toLowerCase(),skill:overlaySkills.includes(p.get("skill"))?p.get("skill"):"auto",accent:normalizeOverlayAccent(p.get("accent")),layout:overlayLayouts.includes(p.get("layout"))?p.get("layout"):"card",tab:p.get("tab")==="gear"?"gear":"bonuses",size:["small","large"].includes(p.get("size"))?p.get("size"):"standard",position:["top-left","top-right","bottom-right"].includes(p.get("position"))?p.get("position"):"bottom-left",nameplate:p.get("nameplate")==="hide"?"hide":"show"};
+  if(config.accent==='custom')config.color=normalizeOverlayColor(p.get('color'));
   if(config.layout==="frame"&&(p.has("frameWidth")||p.has("frameHeight"))){
     for(const [key,fallback]of [["frameWidth",1920],["frameHeight",1080]]){
       const value=p.get(key)??String(fallback);if(!/^\d{3,4}$/.test(value)||Number(value)<240||Number(value)>7680)throw Error("Use OBS canvas dimensions between 240 and 7680 pixels.");config[key]=Number(value);

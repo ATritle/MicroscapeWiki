@@ -8,12 +8,23 @@ import {overlayEquipment,equippedOverlayItems} from "../docs/obs-overlay-equipme
 import {renderOverlayEquipment} from "../docs/obs-overlay-equipment-view.js";
 import {overlayChannelIdentity,renderOverlayChannel} from "../docs/obs-overlay-channel.js";
 import {renderOverlayFormat,renderReadableCompact} from "../docs/obs-overlay-formats.js";
+import {overlayAccents,overlayAccentColors} from '../docs/overlay-themes.js';
 const now=Date.now(),origin="https://microscapewiki.com";
 const config=overlayConfiguration("player=User12345&channel=MzDunk&skill=cooking&accent=violet&layout=frame");
 assert.equal(config.channel,"mzdunk");
 assert.equal(overlayUrl(config,origin),origin+"/overlays/obs/?player=User12345&channel=mzdunk&skill=cooking&accent=violet&layout=frame&tab=bonuses&size=standard&position=bottom-left&nameplate=show");
 assert.equal(new URL(overlayUrl({...config,tab:"gear"},origin)).searchParams.get("tab"),"gear");assert.equal(overlayConfiguration("player=User12345&tab=invalid").tab,"bonuses");
 const defaults=overlayConfiguration("player=User12345");assert.equal(defaults.size,"standard");assert.equal(defaults.position,"bottom-left");assert.equal(defaults.layout,"card");
+for(const row of overlayAccents){
+  const chosen=overlayConfiguration('player=User12345&accent='+row.id);
+  assert.equal(overlayConfiguration(new URL(overlayUrl(chosen,origin)).search).accent,row.id);
+  assert.equal(overlayAccentColors(row.id).accent,row.color);
+}
+const custom=overlayConfiguration('player=User12345&accent=custom&color=%231234AB');
+assert.equal(custom.color,'#1234ab');assert.deepEqual(overlayConfiguration(new URL(overlayUrl(custom,origin)).search),custom);
+assert.equal(overlayConfiguration('player=User12345&accent=custom&color=url(bad)').color,'#62d9bc');
+assert.equal(overlayConfiguration('player=User12345&accent=unknown&color=%23ffffff').accent,'teal');
+assert.notEqual(overlayAccentColors('custom','#010101').text,'#010101','Dark brand colors need readable small text.');
 const invalidPresentation=overlayConfiguration("player=User12345&size=999&position=outside&layout=invalid");assert.equal(invalidPresentation.size,"standard");assert.equal(invalidPresentation.position,"bottom-left");assert.equal(invalidPresentation.layout,"card");
 for(const layout of overlayLayouts)for(const size of ["small","standard","large"])for(const position of ["top-left","top-right","bottom-left","bottom-right"])for(const nameplate of ["show","hide"]){
   const chosen={...defaults,layout,size,position,nameplate,tab:"gear"};assert.deepEqual(overlayConfiguration(new URL(overlayUrl(chosen,origin)).search),chosen,"Copied links retain format, size, corner, nameplate and starting tab");
@@ -167,6 +178,8 @@ assert.equal(page.querySelector('#obs-player').getAttribute("value"),null);
 assert.equal(page.querySelector('#obs-skill option').getAttribute("value"),"auto");
 assert.equal(page.querySelector('#obs-size option').getAttribute("value"),"standard");
 assert.equal(page.querySelectorAll('#obs-position option').length,4);
+assert.equal(page.querySelectorAll('#obs-accent option').length,overlayAccents.length+1);
+assert(page.querySelector('#obs-accent option[value="custom"]'));assert(page.querySelector('#obs-accent-color[type="color"]'));
 assert.equal(page.querySelector('#obs-frame-width').getAttribute('value'),'1920');assert.equal(page.querySelector('#obs-frame-height').getAttribute('value'),'1080');assert.match(page.querySelector('.obs-data-note').textContent,/Fit to Screen/);
 assert(page.querySelector('#obs-layout option[value="compact"]'));
 assert(page.querySelector('#obs-layout option[value="details"]'));

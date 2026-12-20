@@ -1,5 +1,5 @@
 import {communityApiBase} from "./api-config.js?v=community-api-20261119";
-import {collectCommunityBoards} from "./community-rankings.js?v=community-averages-20261216";
+import {collectCommunityBoards} from "./community-rankings.js?v=requested-communities-20261219";
 import {collectPlayerHomes} from "./player-home.js?v=home-achievements-20261216";
 export const leaderboardSkills = [["all","Overall · Total levels"],["attack","Attack"],["strength","Strength"],["defense","Defense"],["evilMagic","Evil Magic"],["ranged","Ranged"],["piety","Piety"],["woodcutting","Woodcutting"],["firemaking","Firemaking"],["fishing","Fishing"],["cooking","Cooking"],["mining","Mining"],["smithing","Smithing"],["crafting","Crafting"],["goodMagic","Good Magic"],["fletching","Fletching"],["herblaw","Herblaw"]];
 const numericId=/^[1-9][0-9]{0,24}$/;
@@ -32,7 +32,7 @@ export function renderLeaderboards({main,element:e,crumbs,footer,initialParams="
   let homesController,forceHomes=false;
   const targetedHomes=new Map();
   let revealSelection=player!=="0",revealFrame;
-  const communitySearch=e("input",{type:"search",placeholder:"Search ranked communities…","aria-label":"Find a Twitch community"});
+  const communitySearch=e("input",{type:"search",placeholder:"Search communities…","aria-label":"Find a Twitch community"});
   const communitySelect=e("select",{"aria-label":"Twitch community"},e("option",{value:"all"},"All communities · Global"));
   const communityStatus=e("p",{class:"leaderboard-help",role:"status"},"Loading the community directory…");
   const skillSelect=e("select",{"aria-label":"Rank by skill"},...leaderboardSkills.map(([id,name])=>e("option",{value:id,...(id===currentSkill?{selected:""}:{})},name)));
@@ -60,7 +60,7 @@ export function renderLeaderboards({main,element:e,crumbs,footer,initialParams="
     const options=selected&&!matches.some(c=>c.id===selected.id)?[selected,...matches]:matches;
     communitySelect.replaceChildren(e("option",{value:"all"},"All communities · Global"),...options.map(c=>e("option",{value:c.id,...(c.id===currentCommunity?{selected:""}:{})},c.name)));
     if(currentCommunity!=="all"&&!selected)communitySelect.append(e("option",{value:currentCommunity,selected:""},"Community "+currentCommunity));
-    communityStatus.textContent=number.format(matches.length)+" matching ranked communities · "+number.format(communities.length)+" communities with rankings";
+    communityStatus.textContent=number.format(matches.length)+" matching communities · "+number.format(communities.length)+" listed communities"+(communities.some(c=>c.displayWhenUnranked)?" · Requested communities remain listed before their first public ranking":"");
   }
   function syncUrl() {
     const q=new URLSearchParams();if(currentView==="communities")q.set("view","communities");if(currentCommunity!=="all"&&currentView==="players")q.set("community",currentCommunity);if(currentSkill!=="all")q.set("skill",currentSkill);if(player!=="0"&&currentView==="players")q.set("player",player);
@@ -137,6 +137,7 @@ export function renderLeaderboards({main,element:e,crumbs,footer,initialParams="
     const fields={average:"averageLevel",players:"players",total:"totalLevel",name:"name",rank:"rank"};
     const matches=standings.rows.filter(c=>!q||c.name.toLocaleLowerCase().includes(q)||c.channel?.includes(q)).sort((a,b)=>{
       const field=fields[communitySort],comparison=field==="name"?a.name.localeCompare(b.name):a[field]-b[field];
+      if(['rank','average'].includes(communitySort)&&(a[field]===null||b[field]===null))return Number(a[field]===null)-Number(b[field]===null)||a.name.localeCompare(b.name);
       return (communityOrder==="asc"?comparison:-comparison)||a.name.localeCompare(b.name)||a.id.localeCompare(b.id);
     });
     const columns=[["rank","Rank"],["name","Community"],["average",currentSkill==="all"?"Average total level":"Average skill level"],["players","Ranked players included"],["total",currentSkill==="all"?"Combined total levels":"Combined skill levels"]];
@@ -147,7 +148,7 @@ export function renderLeaderboards({main,element:e,crumbs,footer,initialParams="
       button.addEventListener("click",()=>{communityOrder=active?(communityOrder==="asc"?"desc":"asc"):["name","rank"].includes(key)?"asc":"desc";communitySort=key;syncUrl();drawStandings(key);});
       th.append(button);return th;
     }))),
-      e("tbody",{},...matches.map(c=>e("tr",{},e("td",{},"#"+number.format(c.rank)),e("td",{},e("a",{href:"/leaderboards/?"+new URLSearchParams({community:c.id,...(currentSkill!=="all"?{skill:currentSkill}:{})})},c.name)),e("td",{},c.averageLevel.toLocaleString("en",{minimumFractionDigits:2,maximumFractionDigits:2})),e("td",{},number.format(c.players)+(c.atLimit?" (100-player limit)":"")),e("td",{},number.format(c.totalLevel))))));
+      e("tbody",{},...matches.map(c=>e("tr",{},e("td",{},c.rank===null?'Unranked':"#"+number.format(c.rank)),e("td",{},e("a",{href:"/leaderboards/?"+new URLSearchParams({community:c.id,...(currentSkill!=="all"?{skill:currentSkill}:{})})},c.name),...(!c.players?[e('small',{class:'leaderboard-help'},' · No ranked players yet')]:[])),e("td",{},c.averageLevel===null?'—':c.averageLevel.toLocaleString("en",{minimumFractionDigits:2,maximumFractionDigits:2})),e("td",{},number.format(c.players)+(c.atLimit?" (100-player limit)":"")),e("td",{},number.format(c.totalLevel))))));
     results.replaceChildren(heading,summary,...(matches.length?[e("div",{class:"table-wrap",tabindex:"0",role:"region","aria-label":"Community rankings"},table)]:[e("p",{},"No communities match this search.")]));
     if(sortKeys.has(focusKey))results.querySelector('[data-community-sort="'+focusKey+'"]')?.focus({preventScroll:true});
   }

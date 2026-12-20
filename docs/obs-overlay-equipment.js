@@ -1,4 +1,4 @@
-import {overlayStats,skillProgress} from "./obs-overlay-model.js?v=obs-auto-20261218";
+import {overlayStats,skillProgress} from "./obs-overlay-model.js?v=overlay-colors-20261219";
 // Mirrors CalculatedStats and EquipmentBonuses in index-CRQP536T.js (2026-12-18).
 const labels={attack:"Attack",strength:"Strength",defense:"Defense",ranged:"Ranged",evilMagic:"Evil Magic",goodMagic:"Good Magic",piety:"Piety",eatRecovery:"Food recovery",attackCooldown:"Attack cooldown",mining:"Mining",woodcutting:"Woodcutting",fishing:"Fishing",smithing:"Smithing",cooking:"Cooking",firemaking:"Firemaking",fletching:"Fletching",crafting:"Crafting",herblaw:"Herblaw",abilitySlots:"Extra ability slots"};
 const slots=[["head","Head"],["cape","Cape"],["amulet","Amulet"],["weapon","Weapon"],["shield","Shield"],["body","Body"],["hands","Hands"],["feet","Feet"],["ring","Ring"],["tool","Tool"],["ammo","Ammunition"],["food","Food"],["pet","Pet"],["potion1","Potion 1"],["potion2","Potion 2"],["potion3","Potion 3"]];

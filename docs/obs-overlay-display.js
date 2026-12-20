@@ -1,9 +1,10 @@
-import {overlayConfiguration,overlayFrameViewport,skillProgress,skillName,overlayStats,freshSnapshot,overlayEvent,trackOverlayXp,overlayRefreshMs,overlayLevelGains,overlayPopupDurationMs} from "./obs-overlay-model.js?v=obs-details-20261218";
-import {readOverlaySnapshot} from "./obs-overlay-data.js?v=obs-branding-20261218";
+import {overlayConfiguration,overlayFrameViewport,skillProgress,skillName,overlayStats,freshSnapshot,overlayEvent,trackOverlayXp,overlayRefreshMs,overlayLevelGains,overlayPopupDurationMs} from "./obs-overlay-model.js?v=overlay-colors-20261219";
+import {readOverlaySnapshot} from "./obs-overlay-data.js?v=overlay-colors-20261219";
 import {overlayChannelIdentity,renderOverlayChannel} from "./obs-overlay-channel.js?v=obs-branding-20261218";
 import {overlayCharacter,overlayPet} from "./obs-overlay-sprite.js?v=obs-pets-20261218";
 import {renderOverlayEquipment} from "./obs-overlay-equipment-view.js?v=obs-gear-20261218";
 import {renderOverlayFormat,renderReadableCompact} from "./obs-overlay-formats.js?v=obs-details-20261218";
+import {applyOverlayAccent} from './overlay-themes.js?v=overlay-colors-20261219';
 const root=document.getElementById("obs-overlay-root"),format=new Intl.NumberFormat("en");
 const e=(tag,attrs={},...children)=>{const node=document.createElement(tag);for(const [name,value]of Object.entries(attrs))node.setAttribute(name,String(value));node.append(...children);return node;};
 const number=n=>format.format(Math.round(n));
@@ -30,7 +31,7 @@ function previewPopup(event){
 function report(ok){if(window.parent!==window)window.parent.postMessage({type:"microscape-obs-status",player:config.player.toLowerCase(),ok},window.location.origin);}
 function status(){
   const c=snapshot.community,fresh=!snapshot.communityError&&freshSnapshot(snapshot.communityCheckedAt),live=fresh&&c?.live===true;
-  const energy=live&&c.energy?c.energy.toFixed(1)+"× Energy":fresh?c?"Community offline":"Channel not listed":"Checking community…";
+  const energy=live&&c.energy?c.energy.toFixed(1)+"× Energy":fresh?c?"Community offline":"Not in game Streams":"Checking community…";
   const events=live?c.events.map(event=>overlayEvent(event)).filter(Boolean).join(" · "):null;
   const eventText=fresh&&events?events:"";
   for(const node of root.querySelectorAll("[data-obs-energy]"))node.textContent=energy;
@@ -99,7 +100,7 @@ try{
   config=overlayConfiguration(window.location.search);document.body.dataset.layout=config.layout;document.body.dataset.position=config.position;
   if(config.layout==="frame"){resizeFrame();window.addEventListener("resize",resizeFrame);}
   document.body.style.setProperty("--obs-scale",{small:.8,standard:1,large:1.25}[config.size]);
-  document.body.style.setProperty("--obs-accent",{teal:"#62d9bc",gold:"#e6be75",violet:"#c2a6ff"}[config.accent]);render();
+  applyOverlayAccent(document.body,config.accent,config.color);render();
   fetch(new URL("./player-reference.json?v=patch-20261217",import.meta.url)).then(r=>{if(!r.ok)throw Error("Artwork unavailable");return r.json();}).then(data=>{art=data;if(!disposed)render();}).catch(()=>{artError=true;if(!disposed)render();});
   start();
   window.addEventListener("message",previewPopup);
