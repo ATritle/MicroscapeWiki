@@ -1,3 +1,4 @@
+import {matchingNames} from './player-directory.mjs';
 const source = "https://microscape.cc/server/tapi/live-communities";
 const defaultWikiOrigin = "https://microscapewiki.com";
 const wikiOrigins = new Set([defaultWikiOrigin, "https://microscapewiki.com", "https://www.microscapewiki.com"]);
@@ -39,30 +40,29 @@ export function nameDistance(a, b) {
   return rows[a.length][b.length];
 }
 
-export async function fetchPlayerSuggestions(query) {
+export async function fetchPlayerSuggestions(query, env = {}) {
   if (!validPlayerUsername(query) || query.length < 2) throw new PlayerLookupError("Type at least two letters, numbers or underscores.", 400);
   query = query.toLowerCase();
-  async function search(fragment) {
-    const url = new URL("https://microwiki.mhmm.pl/api/leaderboard/search");
-    url.searchParams.set("q", fragment);
-    const response = await fetch(url, {signal:AbortSignal.timeout(4_000)});
-    if (!response.ok) throw new PlayerLookupError("Name suggestions are temporarily unavailable. You can still look up a full username.");
-    const body = await response.json();
-    if (!Array.isArray(body.results)) throw new PlayerLookupError("Name suggestions are temporarily unavailable.");
-    return body.results.slice(0, 50).map(player => player?.displayName).filter(validPlayerUsername);
+  let directory;
+  try {
+    if(!env.PLAYER_DIRECTORY)throw Error('Directory not bound');
+    const response=await env.PLAYER_DIRECTORY.get(env.PLAYER_DIRECTORY.idFromName('public-v1')).fetch('https://directory/names');
+    if(!response.ok)throw Error('Directory unavailable');
+    directory=await response.json();
+    if(!Array.isArray(directory.names))throw Error('Unreadable directory');
+  } catch {
+    // A full public profile can still be found while the directory is warming.
+    if(env.TWITCH_CLIENT_ID&&env.TWITCH_CLIENT_SECRET)try {
+      const snapshot=await fetchPlayerSnapshot(query,env);
+      return {checkedAt:snapshot.checkedAt,results:[{name:snapshot.player.name}]};
+    }catch{}
+    throw new PlayerLookupError('Name suggestions are temporarily unavailable. You can still look up a full username.',503);
   }
-  let names = await search(query);
-  if (!names.length && query.length >= 4) {
-    const fragments = [...new Set([query.slice(0, 3), query.slice(Math.floor((query.length - 3) / 2), Math.floor((query.length - 3) / 2) + 3)])];
-    const extra = await Promise.allSettled(fragments.map(search));
-    if (extra.every(result => result.status === "rejected")) throw new PlayerLookupError("Name suggestions are temporarily unavailable. You can still look up a full username.");
-    names = extra.filter(result => result.status === "fulfilled").flatMap(result => result.value)
-      .filter(name => nameDistance(name, query) <= Math.min(4, Math.max(1, Math.floor(query.length / 3))));
-  }
-  const unique = [...new Map(names.map(name => [name.toLowerCase(), name])).values()];
-  const score = name => name.toLowerCase() === query ? -2 : name.toLowerCase().startsWith(query) ? -1 : nameDistance(name, query);
-  unique.sort((a, b) => score(a) - score(b) || a.localeCompare(b));
-  return {checkedAt:Date.now(), results:unique.slice(0, 8).map(name => ({name}))};
+  const names=matchingNames(directory.names,query,nameDistance);
+  if(!names.length&&query.length>=4&&env.TWITCH_CLIENT_ID&&env.TWITCH_CLIENT_SECRET)try {
+    const snapshot=await fetchPlayerSnapshot(query,env);names.push(snapshot.player.name);
+  }catch{}
+  return {checkedAt:directory.checkedAt,source:'Microscape',results:names.map(name=>({name}))};
 }
 
 async function resolveTwitchPlayer(username, env) {
@@ -287,7 +287,7 @@ export default {
             status: 503, headers: {...headers, "Cache-Control": "no-store"}
           });
         } else {
-          const snapshot = backupFeed ? await fetchBackupSnapshot(env) : playerSearch ? await fetchPlayerSuggestions(query) : playerLookup ? await fetchPlayerSnapshot(username, env)
+          const snapshot = backupFeed ? await fetchBackupSnapshot(env) : playerSearch ? await fetchPlayerSuggestions(query, env) : playerLookup ? await fetchPlayerSnapshot(username, env)
             : twitchStatus ? await fetchTwitchStatus(env) : await fetchSnapshot(8_000);
           response = Response.json(snapshot, {headers: {...headers, "Cache-Control": playerLookup ? "public, max-age=30" : "public, max-age=60"}});
           if (cache) context.waitUntil(cache.put(key, response.clone()).catch(() => {}));

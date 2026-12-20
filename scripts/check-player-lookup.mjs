@@ -43,18 +43,13 @@ globalThis.caches = {default:{
   match:async request => cache.get(request.url)?.clone(),
   put:async (request, response) => {cache.set(request.url, response.clone());}
 }};
-const ids = {alpha:"101", beta:"202", nogame:"303", malformed:"404", mzdunk:"505", gamma:"606"};
+const ids = {alpha:"101", beta:"202", nogame:"303", malformed:"404", mzdunk:"505", gamma:"606", newcomer:"707"};
 let failProfile = false;
 globalThis.fetch = async (input, init = {}) => {
   const url = new URL(input);
   calls.push(url.href);
   if (url.hostname === "microwiki.mhmm.pl") {
-    const q = url.searchParams.get("q");
-    if (q === "down") return Response.json({}, {status:503});
-    return Response.json({results:["mzdun", "mzd", "mz"].includes(q) ? [
-      {displayName:"MzDunk", twitchId:"505"}, {displayName:"mzdunk", twitchId:"505"},
-      {displayName:"<script>", twitchId:"111"}
-    ] : []});
+    throw Error('Player search must never depend on Microwiki.');
   }
   if (url.hostname === "id.twitch.tv") return Response.json({access_token:"test-token", expires_in:3600});
   if (url.pathname === "/helix/users") {
@@ -70,7 +65,7 @@ globalThis.fetch = async (input, init = {}) => {
   if (failProfile) return Response.json({error:"Busy"}, {status:Number.isInteger(failProfile) ? failProfile : 503});
   if (id === "404") return Response.json({result:{data:{id,name:"malformed"}}});
   return Response.json({result:{data:{
-    id, name:id === "101" ? "Alpha" : "Beta", exp:{attack:1154352,strength:0,defense:0,bad:"wrong"},
+    id, name:id === "101" ? "Alpha" : id === "707" ? "Newcomer" : "Beta", exp:{attack:1154352,strength:0,defense:0,bad:"wrong"},
     equipment:{skin:"skin1",weapon:"krakenClub",head:"blackFullHelm",invalid:"../../bad",counter:7},
     isMember:true, pos:{map:"jesters-room",self:{x:17,y:14}}, currentWorldId:id === "101" ? "shared-67" : "../invalid",
     activity:{zone:"jesters-room",skill:"piety",activity:"jesters-chest-large",myState:{privateMarker:"omit"}},
@@ -78,6 +73,11 @@ globalThis.fetch = async (input, init = {}) => {
   }}});
 };
 const env = {TWITCH_CLIENT_ID:"test-id",TWITCH_CLIENT_SECRET:"test-secret"};
+let directoryDown=false;
+const searchEnv={...env,PLAYER_DIRECTORY:{idFromName:name=>name,get:id=>({fetch:async url=>{
+  assert.equal(id,'public-v1');assert.equal(url,'https://directory/names');calls.push(url);
+  return directoryDown?Response.json({error:'down'},{status:503}):Response.json({checkedAt:100,names:['MzDunk','mzdunk','<script>']});
+}})}};
 const context = {waitUntil:promise => pending.push(promise)};
 const request = name => new Request("https://worker.example/player.json?username=" + encodeURIComponent(name), {
   headers:{Origin:"https://microscapewiki.com"}
@@ -130,16 +130,20 @@ try {
   assert.deepEqual(drops.events, []);
   const searchRequest = query => new Request("https://worker.example/player-search.json?query=" + encodeURIComponent(query));
   assert.equal((await worker.fetch(searchRequest("a"), {}, context)).status, 400);
-  const suggestions = await (await worker.fetch(searchRequest("mzdun"), {}, context)).json();
+  const suggestions = await (await worker.fetch(searchRequest("mzdun"), searchEnv, context)).json();
   assert.deepEqual(suggestions.results, [{name:"mzdunk"}], "Return only safe unique names, without Twitch IDs");
   await Promise.all(pending);
   const beforeCachedSearch = calls.length;
-  await worker.fetch(searchRequest("MZDUN"), {}, context);
+  await worker.fetch(searchRequest("MZDUN"), searchEnv, context);
   assert.equal(calls.length, beforeCachedSearch, "Normalize and cache suggestion queries separately");
-  const corrected = await fetchPlayerSuggestions("mzdnuk");
+  const corrected = await fetchPlayerSuggestions("mzdnuk",searchEnv);
   assert.deepEqual(corrected.results, [{name:"mzdunk"}], "Find close spellings when the full fragment has no match");
-  assert.deepEqual((await fetchPlayerSuggestions("zzzzzzzz" )).results, []);
-  await assert.rejects(fetchPlayerSuggestions("down"), /temporarily unavailable/);
+  assert.deepEqual((await fetchPlayerSuggestions("zzzzzzzz",searchEnv)).results, []);
+  assert.deepEqual((await fetchPlayerSuggestions("newcomer",searchEnv)).results,[{name:'Newcomer'}], 'An exact public profile remains discoverable outside leaderboard coverage.');
+  directoryDown=true;
+  assert.deepEqual((await fetchPlayerSuggestions("newcomer",searchEnv)).results,[{name:'Newcomer'}], 'A directory outage must not break exact-profile suggestions.');
+  await assert.rejects(fetchPlayerSuggestions("down",searchEnv), /temporarily unavailable/);
+  directoryDown=false;
   assert([...cache.keys()].some(key => key.endsWith("/player-search.json?query=mzdun")));
   console.log("Passed: partial-name suggestions, spelling corrections, safe unique results, per-query cache, and independent search errors.");
   console.log("Passed: skill math, original sprite layers and hand color, input validation, safe public profile fields, separate player caches, case handling, missing profiles, upstream errors, CORS, and existing live feeds.");

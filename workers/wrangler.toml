@@ -1,4 +1,29 @@
 name = "microscape-live-drops"
-main = "live-drops.mjs"
-compatibility_date = "2026-11-17"
+main = "index.mjs"
+compatibility_date = "2026-11-18"
+compatibility_flags = ["nodejs_compat"]
 workers_dev = true
+preview_urls = false
+
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+invocation_logs = true
+persist = true
+
+[observability.traces]
+enabled = false
+head_sampling_rate = 1
+persist = true
+
+[[durable_objects.bindings]]
+name = "PLAYER_DIRECTORY"
+class_name = "PublicPlayerDirectory"
+
+[[migrations]]
+tag = "public-player-directory-v1"
+new_sqlite_classes = ["PublicPlayerDirectory"]

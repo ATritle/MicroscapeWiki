@@ -16,8 +16,7 @@ node scripts/preview-player-lookup.mjs 8065 ../.seo-site
 To preview Player Lookup locally with real public profiles, run
 `node scripts/preview-player-lookup.mjs 8065` and open
 `http://127.0.0.1:8065/#/player-lookup`. This localhost-only server uses the public
-community ranking index to resolve exact usernames, then reads current profiles
-from Microscape. Unindexed characters may be missing from this preview.
+wiki API for both player suggestions and exact public-profile lookup.
 The production `/player.json` Worker endpoint resolves names directly
 through Twitch using the existing server-side app credentials. Neither command
 publishes changes. Run `node scripts/check-player-lookup.mjs` to check profile
@@ -25,10 +24,24 @@ validation, cache isolation, skill math, sprite layers and existing feed behavio
 The original sprite and activity metadata in `docs/player-reference.json` is built
 by `scripts/build-player-reference.mjs` from a captured public game build.
 
-Name suggestions use the public player index at `microwiki.mhmm.pl` through
-`/player-search.json`, with partial matches and a bounded close-spelling fallback.
-The index may omit new characters; exact username lookup still goes directly
-through Twitch and Microscape. The game's `currentWorldId` is an internal ID,
+Name suggestions at `/player-search.json` use our own directory of public
+Microscape leaderboard names, with partial matches and a bounded close-spelling
+fallback. The `PLAYER_DIRECTORY` Durable Object reads only the official global
+and community overall leaderboards. Each refresh handles at most 24 boards with
+four simultaneous requests; alarms backfill the first pass every minute, then
+refresh batches every five minutes (currently about 30 minutes for a full pass).
+Failed boards retain their last successful names for up to seven days. No private
+profiles, login tokens, inventory, or live game state are collected. The game's
+500-player board limits can omit new or lower-ranked characters; an unmatched
+full name still uses the exact public-profile resolver through Twitch and
+Microscape. Existing name suggestions need no UI or URL changes. Tests:
+`node scripts/check-player-directory.mjs` and `node scripts/check-player-lookup.mjs`.
+Deploy with `wrangler deploy --config workers/wrangler.toml --keep-vars` to retain
+the existing Twitch credentials and backup-feed variable. The configuration adds
+the isolated SQLite Durable Object with its own migration; it does not use the
+private overlay's sessions or storage. No extra Cloudflare API scope is needed.
+
+The game's `currentWorldId` is an internal ID,
 not its displayed world number. The client resolves it through
 `meta.availableWorlds` on the authenticated game socket. No public directory was
 found, so world information is omitted from the page until joinable world
