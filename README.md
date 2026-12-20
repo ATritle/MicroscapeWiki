@@ -264,6 +264,27 @@ settings, cleanup and the repaired Corrupted Druid / Druid Warrior icon links.
 
 ## Bazaar
 
+**History paused December 20, 2026.** Live summaries, buy/sell orders, recent
+completed trades, search, sortable live-price/quantity columns and local
+watchlists remain available. The page hides historical columns, charts and
+history-only controls and makes no history requests. Existing collector and
+chart implementations below are retained for a future resume.
+
+The collector's cron list is empty and `MARKET_HISTORY_PAUSED="true"` is set in
+`workers/market-history.wrangler.toml`. The gateway and collector share a
+fail-closed policy in `api-gateway/history-policy.js`: only the explicit string
+`"false"` enables history. Paused summary/chart/sparkline requests return a
+200 paused response before any cache lookup, service binding or database
+operation. Scheduled events already queued also perform no work. The D1
+database, samples, rollups, metadata and original retention code are retained;
+no retention cleanup runs while paused. New history has a gap during the pause.
+
+To resume deliberately: set the policy variable to `"false"` on **both** the
+gateway and collector, restore the original `*/15 * * * *` cron, set
+`historyEnabled=true` in `docs/bazaar.js`, and deploy those three components.
+Review retention before resuming: the original cleanup will remove samples
+older than its configured retention windows on the first collection.
+
 The Compendium's `#/bazaar` page combines the trading guide with a searchable,
 read-only public market. `docs/bazaar.js` filters and sorts item summaries, then
 loads both order books and recent trades for a selected item. Price sparklines,

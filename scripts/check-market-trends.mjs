@@ -33,7 +33,7 @@ let fail=false,malformed=false;
 globalThis.fetch=async()=>{throw Error("History must use our private service binding, never a third-party network source");};
 globalThis.caches={default:{match:async r=>cache.get(r.url)?.clone(),put:async(r,v)=>cache.set(r.url,v.clone())}};
 const base={checkedAt:1795329000000,lastPoll:1795328900000,collectionStartedAt:1795328800000,source:"MzDunk's Community Wiki"};
-const env={MARKET_HISTORY:{async fetch(request){const url=new URL(request.url);calls.push(url.href);assert.equal(url.origin,"https://market-history.internal");assert.equal(url.pathname,"/history");assert.equal(request.method,"GET");assert.equal(request.headers.get("Cookie"),null);if(fail)return Response.json({error:"Collection unavailable"},{status:503});if(malformed)return Response.json({items:[]});if(url.searchParams.has("ids"))return Response.json({...base,series:{ore:[10,5]}});if(url.searchParams.has("item"))return Response.json({...base,itemId:"ore",points:[{at:1795328800000,price:5}]});return Response.json({...base,items:[{itemId:"ore",avg30d:10}]});}}};
+const env={MARKET_HISTORY_PAUSED:"false",MARKET_HISTORY:{async fetch(request){const url=new URL(request.url);calls.push(url.href);assert.equal(url.origin,"https://market-history.internal");assert.equal(url.pathname,"/history");assert.equal(request.method,"GET");assert.equal(request.headers.get("Cookie"),null);if(fail)return Response.json({error:"Collection unavailable"},{status:503});if(malformed)return Response.json({items:[]});if(url.searchParams.has("ids"))return Response.json({...base,series:{ore:[10,5]}});if(url.searchParams.has("item"))return Response.json({...base,itemId:"ore",points:[{at:1795328800000,price:5}]});return Response.json({...base,items:[{itemId:"ore",avg30d:10}]});}}};
 const context={waitUntil:p=>pending.push(p)},request=query=>new Request("https://microscape-wiki-api.pages.dev/bazaar-history.json"+query,{headers:{Origin:"https://microscapewiki.com"}});
 try{
   cache.set("https://microscape-wiki-api.pages.dev/bazaar-history.json",Response.json({source:"obsolete third-party history"}));
@@ -43,8 +43,14 @@ try{
   assert.deepEqual((await (await gateway.fetch(request("?ids=ore"),env,context)).json()).series,{ore:[10,5]});
   const before=calls.length;for(const query of ["?item=../bad","?item=ore&range=nope","?ids=ore&item=ore","?range=7d","?url=https://bad.test","?item=ore&item=logs","?ids="+Array(31).fill("ore").join(",")])assert.equal((await gateway.fetch(request(query),env,context)).status,400);assert.equal(calls.length,before);
   fail=true;cache.clear();const unavailable=await gateway.fetch(request(""),env,context);assert.equal(unavailable.status,503);assert.equal(unavailable.headers.get("Cache-Control"),"no-store");assert.equal(cache.size,0);
-  fail=false;malformed=true;assert.equal((await gateway.fetch(request(""),env,context)).status,503);assert.equal((await gateway.fetch(request(""),{},context)).status,503);
+  fail=false;malformed=true;assert.equal((await gateway.fetch(request(""),env,context)).status,503);assert.equal((await gateway.fetch(request(""),{MARKET_HISTORY_PAUSED:"false"},context)).status,503);
   assert.equal((await gateway.fetch(new Request("https://example.com/bazaar-history.json",{method:"POST"}),env)).status,405);
   assert.equal((await gateway.fetch(new Request("https://example.com/bazaar-history.json",{headers:{Origin:"https://bad.test"}}),env)).status,403);
+  const beforePause=calls.length;
+  globalThis.caches={get default(){throw Error("Paused history must bypass stale cached charts");}};
+  for(const paused of [{},{MARKET_HISTORY_PAUSED:"true",get MARKET_HISTORY(){throw Error("Paused history must not invoke the collector");}}])for(const query of ["","?item=ore&range=7d","?ids=ore"]){
+    const response=await gateway.fetch(request(query),paused,context);assert.equal(response.status,200);assert.equal(response.headers.get("Cache-Control"),"no-store");assert.equal(response.headers.get("Access-Control-Allow-Origin"),"https://microscapewiki.com");const body=await response.json();assert.equal(body.paused,true);assert.deepEqual(body.items,[]);assert(!body.collectionStartedAt);
+  }
+  assert.equal(calls.length,beforePause,"Legacy summary, chart and sparkline requests must not access the history service while paused");
 }finally{globalThis.fetch=oldFetch;globalThis.caches=oldCaches;}
-console.log("Passed: sortable market columns, direction toggles, numeric/missing/zero values, independent private history service, obsolete cache isolation, no third-party fetches, live/history separation, real timestamp geometry, bounded requests, CORS/method guards and honest uncached failures.");
+console.log("Passed: sortable market columns, retained history/cache behavior, live/history separation, bounded requests, CORS/method guards, and paused legacy chart requests bypassing cache and collector access.");

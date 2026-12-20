@@ -1,5 +1,6 @@
 // This Worker is reached only through the wiki's service binding. Its cron
 // collects public order-book summaries; no character/session data is requested.
+import {marketHistoryPaused,pausedHistory} from "../api-gateway/history-policy.js";
 export const SAMPLE_MS=15*60_000,DAY=86_400_000;
 export const RAW_DAYS=14,DAILY_DAYS=400;
 const source="https://microscape.cc/server/tapi/bazaar.getAllItemSummaries";
@@ -32,6 +33,7 @@ export function normalizeSummaries(data){
   });
 }
 export async function collectMarket(env,{now=Date.now(),scheduledAt=null}={}){
+  if(marketHistoryPaused(env))return {collected:false,paused:true};
   const db=env.MARKET_DB;await ensureSchema(db);
   const bucket=Math.floor(now/SAMPLE_MS)*SAMPLE_MS,day=midnight(now);
   const meta=Object.fromEntries((await rows(db.prepare("SELECT key,value FROM market_meta WHERE key!='summary_cache'"))).map(r=>[r.key,r.value]));
@@ -77,6 +79,7 @@ export function parseHistoryQuery(url){
   if(range!==null)throw new MarketHistoryError("Choose an item for this chart period.",400);return {};
 }
 export async function readMarketHistory(env,url,now=Date.now()){
+  if(marketHistoryPaused(env)){parseHistoryQuery(url);return pausedHistory();}
   const query=parseHistoryQuery(url),db=env.MARKET_DB;await ensureSchema(db);
   let meta=Object.fromEntries((await rows(db.prepare("SELECT key,value FROM market_meta WHERE key!='summary_cache'"))).map(r=>[r.key,r.value]));
   // Bootstrap the empty database once. Subsequent reads never hide a failed
@@ -116,10 +119,11 @@ export default {
   async fetch(request,env){
     if(new URL(request.url).pathname!=="/history")return new Response("Not found",{status:404});
     if(request.method!=="GET")return new Response("Method not allowed",{status:405,headers:{Allow:"GET"}});
-    try{return Response.json(await readMarketHistory(env,new URL(request.url)),{headers:{"Cache-Control":"public, max-age=300","X-Content-Type-Options":"nosniff"}});}
+    try{return Response.json(await readMarketHistory(env,new URL(request.url)),{headers:{"Cache-Control":marketHistoryPaused(env)?"no-store":"public, max-age=300","X-Content-Type-Options":"nosniff"}});}
     catch(error){return Response.json({error:error instanceof MarketHistoryError?error.message:"Our price history is temporarily unavailable. Live orders remain independent."},{status:error instanceof MarketHistoryError?error.status:503,headers:{"Cache-Control":"no-store"}});}
   },
   async scheduled(controller,env){
+    if(marketHistoryPaused(env))return;
     try{const result=await collectMarket(env,{scheduledAt:controller.scheduledTime});console.log("Public market collection",JSON.stringify(result));}
     catch(error){console.error("Public market collection failed",error.message);throw error;}
   }

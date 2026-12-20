@@ -4,7 +4,7 @@ import {renderLeaderboards} from "./leaderboards.js?v=requested-communities-2026
 import {renderAchievementsBook} from "./achievements-book.js?v=patch-20261217";
 import {renderActivityPlanner} from "./queue-planner.js?v=remove-queue-20261218";
 import { guides } from "./guides.js?v=remove-queue-20261218";
-import {renderBazaar} from "./bazaar.js?v=patch-20261217";
+import {renderBazaar} from "./bazaar.js?v=history-paused-20261220";
 import {renderBazaarWalkthrough} from "./bazaar-walkthrough.js?v=patch-20261217";
 import { tutorials } from "./tutorials.js?v=release-20261119";
 import { buildPetEntries } from "./pets.js?v=release-20261119";
@@ -27,7 +27,7 @@ const groups = {
   abilities: { title: "Abilities", icon: "ϟ", blurb: "Equipment requirements and limit break costs." },
   pets: { title: "Pets", icon: "✿", blurb: "Companions, pet maps, eligible tasks and drop odds." },
   achievements: { title: "Achievements", icon: "✦", blurb: "Browse every Tome of Knowledge achievement and feat, with requirements, item rewards and related game entries." },
-  bazaar: { title: "Bazaar", icon: "¤", blurb: "Live buy/sell orders, recorded price trends, interactive market charts and the trading guide." },
+  bazaar: { title: "Bazaar", icon: "¤", blurb: "Live buy/sell orders, recent completed trades and the trading guide. Price history and trend charts are paused." },
   reference: { title: "Game mechanics", icon: "◈", blurb: "Pet maps, titles, healing and equipment bonuses." }
 };
 

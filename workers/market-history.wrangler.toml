@@ -3,8 +3,19 @@ main = "market-history.mjs"
 compatibility_date = "2026-11-22"
 workers_dev = false
 
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+invocation_logs = true
+
+[vars]
+MARKET_HISTORY_PAUSED = "true"
+
 [triggers]
-crons = ["*/15 * * * *"]
+# Retain the database and collector code; restore */15 * * * * only on resume.
+crons = []
 
 [[d1_databases]]
 binding = "MARKET_DB"

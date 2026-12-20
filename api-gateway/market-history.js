@@ -1,5 +1,6 @@
 // The collector is a private Cloudflare service backed by our own D1 database.
 // This gateway never requests another community wiki's historical observations.
+import {marketHistoryPaused,pausedHistory} from "./history-policy.js";
 const idPattern=/^[a-zA-Z0-9_-]{1,80}$/;
 const ranges=new Set(["24h","7d","1m","3m","6m","12m","all"]);
 export class HistoryError extends Error{constructor(message,status=503){super(message);this.status=status;}}
@@ -13,6 +14,7 @@ function query(url){
 }
 export async function fetchMarketHistory(requestUrl,env){
   const q=query(requestUrl),url=new URL("https://market-history.internal/history");
+  if(marketHistoryPaused(env))return pausedHistory();
   if(q.ids)url.searchParams.set("ids",q.ids.join(","));if(q.item){url.searchParams.set("item",q.item);url.searchParams.set("range",q.range);}
   if(!env?.MARKET_HISTORY?.fetch)throw new HistoryError("Our price-history collector is not connected yet. Live orders remain available.");
   const response=await env.MARKET_HISTORY.fetch(new Request(url,{signal:AbortSignal.timeout(15_000)}));
@@ -22,6 +24,9 @@ export async function fetchMarketHistory(requestUrl,env){
 }
 export async function marketHistoryResponse(url,context,env){
   const q=query(url),key=new URL("/.cache/bazaar-history-own-v1",url.origin);
+  // Bypass old cached charts and the private binding during the pause, including
+  // requests from older wiki tabs that still poll the history endpoint.
+  if(marketHistoryPaused(env))return Response.json(pausedHistory(),{headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
   if(q.ids)key.searchParams.set("ids",q.ids.join(","));if(q.item){key.searchParams.set("item",q.item);key.searchParams.set("range",q.range);}
   const cache=globalThis.caches?.default,cached=await cache?.match(new Request(key));if(cached)return cached;
   const data=await fetchMarketHistory(url,env),response=Response.json(data,{headers:{"Cache-Control":"public, max-age=300","X-Content-Type-Options":"nosniff"}});

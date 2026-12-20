@@ -4,7 +4,7 @@ import worker,{collectMarket,readMarketHistory,normalizeSummaries,SAMPLE_MS,DAY,
 // Execute the production SQL in SQLite, adapting only the D1 transport methods.
 const sqlite=new DatabaseSync(":memory:");
 const db={prepare(sql){return {sql,args:[],bind(...args){return {...this,args};},async all(){return {results:sqlite.prepare(this.sql).all(...this.args)};},async run(){return sqlite.prepare(this.sql).run(...this.args);}};},async batch(statements){sqlite.exec("BEGIN");try{const results=[];for(const s of statements){const p=sqlite.prepare(s.sql);results.push(p.columns().length?{results:p.all(...s.args)}:{results:[],meta:p.run(...s.args)});}sqlite.exec("COMMIT");return results;}catch(error){sqlite.exec("ROLLBACK");throw error;}}};
-const env={MARKET_DB:db},oldFetch=globalThis.fetch,calls=[];
+const env={MARKET_DB:db,MARKET_HISTORY_PAUSED:"false"},oldFetch=globalThis.fetch,calls=[];
 let ask=10,bid=8,fail=false;
 globalThis.fetch=async(url,options)=>{calls.push(String(url));assert.equal(String(url),"https://microscape.cc/server/tapi/bazaar.getAllItemSummaries");assert.equal(options.headers.Cookie,undefined);assert.equal(options.headers.Authorization,undefined);assert.equal(options.method,undefined);if(fail)return Response.json({}, {status:503});return Response.json({result:{data:[{itemId:"ore",...(ask===null?{}:{sellSummary:{bestPricePerUnit:ask,quantity:5}}),buySummary:{bestPricePerUnit:bid,quantity:3},sellerId:"PRIVATE"}]}});};
 const t=Date.UTC(2026,10,22,0,0),url=query=>new URL("https://internal/history"+query);
@@ -29,5 +29,15 @@ try{
   for(const query of ["?item=../bad","?ids=ore&item=ore","?range=7d","?item=ore&range=nope","?url=https://example.com","?item=ore&item=x"]){const response=await worker.fetch(new Request(url(query)),env);assert.equal(response.status,400);}
   assert.equal((await worker.fetch(new Request("https://internal/history",{method:"POST"}),env)).status,405);
   assert.equal((await worker.fetch(new Request("https://internal/private"),env)).status,404);
+  const retained=()=>["market_meta","market_samples","market_daily","market_items"].map(table=>sqlite.prepare("SELECT * FROM "+table+" ORDER BY 1,2").all());
+  const saved=retained(),beforePause=calls.length,paused={...env,MARKET_HISTORY_PAUSED:"true"};
+  assert.deepEqual(await collectMarket(paused,{now:t+1000*DAY}),{collected:false,paused:true});
+  for(const query of ["","?item=ore&range=7d","?ids=ore"]){const response=await worker.fetch(new Request(url(query)),paused);assert.equal(response.status,200);assert.equal(response.headers.get("Cache-Control"),"no-store");assert.equal((await response.json()).paused,true);}
+  await worker.scheduled({scheduledTime:t+1000*DAY},paused);
+  const untouched={get MARKET_DB(){throw Error("Paused history must not access the database");}};
+  assert.equal((await readMarketHistory(untouched,url(""))).paused,true);
+  await worker.scheduled({scheduledTime:t+1000*DAY},untouched);
+  assert.equal(calls.length,beforePause,"Paused requests and queued cron events must not contact the game");
+  assert.deepEqual(retained(),saved,"Pause must not change stored samples, summaries, timestamps or retention data");
 }finally{globalThis.fetch=oldFetch;sqlite.close();}
-console.log("Passed: production SQLite schema/SQL, direct official-game collection, duplicate cron idempotency, weighted observed averages, exact 24-hour lows, null asks, scheduled-run metadata, honest stale/failure behavior, raw/daily retention and lifetime lows. No account data or third-party history.");
+console.log("Passed: production SQLite collection, idempotency, weighted averages, exact lows, retention, and paused reads/queued cron with zero game or database access and unchanged stored history.");

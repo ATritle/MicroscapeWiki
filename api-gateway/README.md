@@ -1,5 +1,13 @@
 # Community API gateway
 
+Price history is paused as of December 20, 2026. `/bazaar-history.json` returns
+an explicit paused response without accessing its cache, service binding or
+D1 database. `history-policy.js` defaults to paused unless
+`MARKET_HISTORY_PAUSED` is explicitly `"false"`. The collector's cron is removed;
+its code and stored history are preserved. `/bazaar.json` live listings and
+recent completed trades remain available. The history description below
+documents the retained implementation for a future deliberate resume.
+
 `/player-home-community.json?id=PLAYER_ID` is a public read-only fallback for
 players missing from community leaderboards. It reads the player's public
 allegiance candidates, then requires a positive `user-ranks` overall rank to
