@@ -2,6 +2,23 @@
 
 MzDunk’s community wiki for the Twitch-powered browser idle RPG Microscape. The site uses static HTML, CSS and JavaScript. GitHub Actions renders the `docs` sources into searchable HTML and deploys the generated `.seo-site` directory to GitHub Pages.
 
+## Item activity requirements
+
+Item pages include a generated **Required for** table for explicit combat gates,
+activity ingredients (including exchanges and zero-XP actions), ability supplies,
+pet-map prerequisites, location keys and ammunition tags. Regenerate it from a
+literal extraction of the current public client:
+
+```sh
+node scripts/build-item-uses.mjs GAME_DATA_JSON CLIENT_JS SOURCE_JSON
+```
+
+The source JSON must contain the client `url` and ISO `checkedAt`. The generator
+records a dated evidence file and changes only its own tables and citations.
+Combat gates do not imply a particular consumption rate. Outputs and generic
+`relatedItems` are not treated as requirements. After building, run
+`node scripts/check-item-uses.mjs` to verify coverage and rendered links.
+
 ## Preview locally
 
 From the repository root, install the pinned build dependencies and render the site:
