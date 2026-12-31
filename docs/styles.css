@@ -665,14 +665,20 @@ a.player-gear-slot:hover { border-color: #568d76; background: #192e38; }
 .queue-plan { min-width: 0; }
 .queue-steps { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; }
 .queue-steps > li { padding: 14px; background: #142435; border: 1px solid #2c4455; border-radius: 10px; }
-.queue-row-main { display: flex; align-items: start; gap: 10px; }
+.queue-row-main { display: flex; flex-wrap: wrap; align-items: start; gap: 10px; }
 .queue-step-number { color: #89cfb8; font-size: 14px; padding-top: 4px; font-variant-numeric: tabular-nums; }
-.queue-row-copy { flex: 1; min-width: 0; display: grid; gap: 4px; font-size: 14px; }
+.queue-row-copy { flex: 1 1 140px; min-width: 0; display: grid; gap: 4px; font-size: 14px; }
 .queue-row-copy > strong { color: #f2f7fb; font-size: 16px; }
 .queue-row-copy > span { color: #c5d7e3; }
 .queue-row-copy > a { font-size: 13px; }
-.queue-row-metrics { display: grid; grid-template-columns: auto auto; text-align: right; gap: 4px 9px; font-size: 13px; color: #b1c6d7; white-space: nowrap; }
+.queue-row-metrics { display: grid; grid-template-columns: minmax(0,1fr) auto; margin-left: auto; max-width: 100%; text-align: right; gap: 4px 12px; font-size: 13px; color: #b1c6d7; }
 .queue-row-metrics strong { color: var(--mint); font-size: 15px; }
+.queue-row-skill-gains, .queue-skill-totals { display: grid; gap: 9px; list-style: none; margin: 0; padding: 0; }
+.queue-row-skill-gains > li, .queue-skill-totals > li, .queue-row-time { display: grid; align-content: start; gap: 3px; }
+.queue-row-time { white-space: nowrap; }
+.queue-skill-totals > li { border-bottom: 1px solid #2a4249; padding-bottom: 9px; }
+.queue-skill-totals strong { color: var(--mint); font-size: 15px; }
+.queue-skill-totals span { color: #b1c6d7; font-size: 13px; }
 .queue-row-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 13px; }
 .queue-row-actions .button { min-height: 31px; font-size: 13px; padding: 5px 8px; }
 .queue-row-notes { margin-top: 10px; color: #ddc28c; font-size: 13px; }
@@ -705,7 +711,7 @@ a.player-gear-slot:hover { border-color: #568d76; background: #192e38; }
   .queue-inventory-add button { grid-column: 1 / -1; }
   .queue-profile-form { flex-direction: column; align-items: stretch; }
   .queue-row-main { flex-wrap: wrap; }
-  .queue-row-metrics { display: flex; flex-wrap: wrap; gap: 10px; width: 100%; padding-left: 30px; text-align: left; white-space: normal; }
+  .queue-row-metrics { width: 100%; padding-left: 30px; text-align: left; }
 }
 .training-foe-card dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid #263e45; font-size: 14px; }
 .training-foe-card dt { color: #b2c4d0; }

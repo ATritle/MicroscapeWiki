@@ -7,6 +7,10 @@ const thresholds=[0,0];let points=0;
 for(let n=1;n<99;n++){points+=Math.floor(n+300*2**(n/7));thresholds[n+1]=Math.floor(points/4)*10;}
 export const queueXpThreshold=n=>thresholds[n];
 export function queueLevel(xp){let n=1;while(n<99&&thresholds[n+1]<=xp)n++;return n;}
+const skillGains=(before,after,skills,primary)=>[...skills.filter(s=>s.id===primary),...skills.filter(s=>s.id!==primary)].flatMap(({id})=>{
+  const gained=after[id]-before[id];
+  return gained>0?[{skill:id,xp:gained,startXp:before[id],endXp:after[id],startLevel:queueLevel(before[id]),endLevel:queueLevel(after[id])}]:[];
+});
 const amount=(n,max=1e12)=>Number.isFinite(n)&&n>=0&&n<=max;
 // Training means XP in the activity's listed skill. Cross-skill actions such
 // as Dark Ritual belong with other activities in that skill's picker.
@@ -76,7 +80,7 @@ export function estimateQueue(input,catalog){
   const add=(obj,id,n)=>{obj[id]=(obj[id]||0)+n;};
   let seconds=0,totalXp=0,blocked=false,partial=false;
   for(const [index,step]of plan.steps.entries()){
-    const a=queueActivity(catalog,step),before=levels(),notes=[],row={index,step,activity:a,actions:0,xp:0,seconds:0,notes,startLevel:before[a.skill],endLevel:before[a.skill]};rows.push(row);
+    const a=queueActivity(catalog,step),before=levels(),beforeXp={...xp},notes=[],row={index,step,activity:a,actions:0,xp:0,skillGains:[],seconds:0,notes,startLevel:before[a.skill],endLevel:before[a.skill]};rows.push(row);
     if(blocked){row.unavailable='Follows a step with no finite estimate. Move it earlier or change that step’s target.';partial=true;continue;}
     if(step.goal==='indefinite'){row.unavailable='No end condition. Later steps cannot be reached until you stop this step manually.';blocked=true;partial=true;continue;}
     if(!a.mob&&before[a.skill]<a.level)notes.push('Requires '+catalog.skills.find(s=>s.id===a.skill).name+' '+a.level+'; projected level is '+before[a.skill]+'. Estimate is hypothetical.');
@@ -129,10 +133,10 @@ export function estimateQueue(input,catalog){
     for(const [id,value]of Object.entries(a.otherExp||{}))if(Object.hasOwn(xp,id))xp[id]+=count*value;
     for(const item of a.inputs||[]){const need=item.amount*count,short=Math.max(0,need-(stock[item.id]||0));if(short){add(starting,item.id,short);add(stock,item.id,short);}stock[item.id]=(stock[item.id]||0)-need;add(consumed,item.id,need);}
     for(const item of a.outputs||[]){add(stock,item.id,item.amount*count);add(produced,item.id,item.amount*count);}
-    row.actions=count;row.xp=count*(perXp+Object.values(a.otherExp||{}).reduce((n,v)=>n+v,0));row.seconds=duration;row.endLevel=queueLevel(xp[a.skill]);
+    row.actions=count;row.skillGains=skillGains(beforeXp,xp,catalog.skills,a.skill);row.xp=row.skillGains.reduce((n,gain)=>n+gain.xp,0);row.seconds=duration;row.endLevel=queueLevel(xp[a.skill]);
     seconds+=duration;totalXp+=row.xp;
   }
   if(Object.keys(supplyEstimates).length)warnings.push('Combat supplies are estimated shots/casts before conservation. They are separate from recipe requirements; arrow breakage and food use are not modeled.');
   if(partial)warnings.push('Totals are partial. A step without a finite estimate prevents reliable estimates for subsequent steps.');
-  return {rows,seconds,totalXp,starting,consumed,produced,stock,xp,supplyEstimates,warnings,partial};
+  return {rows,seconds,totalXp,skillGains:skillGains(plan.xp,xp,catalog.skills),starting,consumed,produced,stock,xp,supplyEstimates,warnings,partial};
 }

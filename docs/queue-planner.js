@@ -1,4 +1,4 @@
-import {MAX_STEPS,MAX_ACTIONS,cleanPlan,newPlan,estimateQueue,encodePlan,decodePlan,queueLevel,queueXpThreshold,alchemyItems,queueActivity,activityXpText,activityPlanningNotes,isTrainingActivity} from './queue-model.js?v=activity-filter-20261129';
+import {MAX_STEPS,MAX_ACTIONS,cleanPlan,newPlan,estimateQueue,encodePlan,decodePlan,queueLevel,queueXpThreshold,alchemyItems,queueActivity,activityXpText,activityPlanningNotes,isTrainingActivity} from './queue-model.js?v=multi-skill-xp-v1';
 import {activitiesForSkill} from './activity-comparison.js?v=patch-20261217';
 import {lookupXpPlayer,lookupXpSuggestions} from './xp-player.js?v=hypothetical-20261121';
 const draftKey='microscape-wiki-queue-draft-v1',savesKey='microscape-wiki-queue-saves-v1';
@@ -41,8 +41,9 @@ export function renderActivityPlanner({e,byId,entryUrl}){
     const tools=e('div',{class:'queue-toolbar'},e('label',{},'Plan name',name),e('div',{class:'queue-toolbar-actions'},
       button('Save plan',()=>{plan.name=name.value.trim()||'My activity plan';name.value=plan.name;const i=saved.findIndex(s=>s.plan.name===plan.name),value={updatedAt:Date.now(),plan:cleanPlan(plan,catalog)};if(i>=0)saved[i]=value;else saved.unshift(value);saved=saved.slice(0,30);try{localStorage.setItem(savesKey,JSON.stringify(saved));persist();drawSaves();status.textContent='Saved “'+plan.name+'” on this device.';}catch{fail('This browser could not save the plan. Copy a share link instead.');}}),
       button('Share plan',()=>{try{copy(new URL(location.pathname,location.origin).href+'#plan='+encodePlan(cleanPlan(plan,catalog)),'Plan link copied. It includes steps, starting XP, gear and inventory counts; the lookup name is omitted.');}catch(err){fail(err.message);}}),
-      button('Copy checklist',()=>{const result=estimateQueue(plan,catalog);copy([plan.name,'Enter these steps manually in Microscape:',...result.rows.map((r,i)=>(i+1)+'. '+manualStep(r.step)),
-        (result.partial?'Known totals':'Estimated totals')+': '+fmt(result.totalXp)+' XP · '+queueDuration(result.seconds),
+      button('Copy checklist',()=>{const result=estimateQueue(plan,catalog);copy([plan.name,'Enter these steps manually in Microscape:',...result.rows.map((r,i)=>(i+1)+'. '+manualStep(r.step)+(r.unavailable?' · Not estimated':r.skillGains.length?' · '+r.skillGains.map(skillGainText).join('; '):' · 0 XP')),
+        (result.partial?'Known totals':'Estimated totals')+': '+fmt(result.totalXp)+' XP across all skills · '+queueDuration(result.seconds),
+        ...result.skillGains.map(gain=>'Plan total: '+skillGainText(gain)),
         'Additional materials: '+(Object.entries(result.starting).map(([id,n])=>fmt(n)+' × '+itemName(id)).join(', ')||'None for the estimated recipe steps.'),
         'Base estimates exclude Double Ups, abilities, potions, movement between activities and resource queues.'].join('\n'),'Manual checklist copied.');}),
       button('New plan',()=>{change(()=>{plan=newPlan(catalog);editing=null;});name.value=plan.name;resetProfileLabel('Manual starting stats');drawStartingStats();})));
@@ -122,6 +123,8 @@ export function renderActivityPlanner({e,byId,entryUrl}){
     }));
     function targetText(s){if(s.goal==='indefinite')return 'Until stopped manually';if(s.goal==='level')return 'Reach '+skillName(activity(s.activityId).skill)+' '+s.value;if(s.goal==='items-gte')return 'Have at least '+fmt(s.value)+' × '+itemName(s.itemId);if(s.goal==='items-lte')return 'Use '+itemName(s.itemId)+' down to '+fmt(s.value);return fmt(s.value)+(activity(s.activityId).mob?' kills':' actions');}
     function manualStep(s){const a=activity(s.activityId),where=a.locations?.find(l=>l.wikiId===s.location)?.name;return skillName(a.skill)+': '+a.name+(a.alchemy?' · '+itemName(s.alchemyItemId):'')+(where?' at '+where:'')+' — '+targetText(s)+(a.skill==='evilMagic'?' · '+catalog.spells.find(p=>p.id===s.spellId)?.name:'');}
+    function skillGainText(gain){return fmt(gain.xp)+' '+skillName(gain.skill)+' XP · Lv '+gain.startLevel+' → '+gain.endLevel;}
+    function skillGainList(gains,className){return e('ul',{class:className},...gains.map(gain=>e('li',{},e('strong',{},fmt(gain.xp)+' '+skillName(gain.skill)+' XP'),e('span',{},'Lv '+gain.startLevel+' → '+gain.endLevel))));}
     function materialList(title,values,explanation){
       const section=e('section',{},e('h4',{},title));
       if(explanation)section.append(e('p',{class:'queue-help'},explanation));
@@ -138,10 +141,11 @@ export function renderActivityPlanner({e,byId,entryUrl}){
           button('Top',()=>move(0),{'aria-label':'Move step '+(i+1)+' to top'}),button('Up',()=>move(i-1),{'aria-label':'Move step '+(i+1)+' up'}),button('Down',()=>move(i+1),{'aria-label':'Move step '+(i+1)+' down'}),button('Bottom',()=>move(plan.steps.length-1),{'aria-label':'Move step '+(i+1)+' to bottom'}),button('Remove',()=>change(()=>{plan.steps.splice(i,1);editing=null;}),{'aria-label':'Remove step '+(i+1)}));
         controls.children[1].disabled=controls.children[2].disabled=i===0;controls.children[3].disabled=controls.children[4].disabled=i===plan.steps.length-1;
         return e('li',{},e('div',{class:'queue-row-main'},e('span',{class:'queue-step-number'},String(i+1).padStart(2,'0')),icon(a.icon,38),e('div',{class:'queue-row-copy'},e('strong',{},label(a)),...(a.alchemy?[wikiLink(catalog.items[s.alchemyItemId]?.wikiId,itemName(s.alchemyItemId))]:[]),e('span',{},skillName(a.skill)+' · '+targetText(s)),where?wikiLink(where.wikiId,where.name):e('span',{},'Location: see activity guide')),
-          e('div',{class:'queue-row-metrics'},e('strong',{},r.unavailable?'Not estimated':fmt(r.xp)+' XP'),e('span',{},r.unavailable?'—':queueDuration(r.seconds)),e('span',{},r.unavailable?'':fmt(r.actions)+(a.mob?' kills':' actions')),e('span',{},'Lv '+r.startLevel+' → '+r.endLevel))),
+          e('div',{class:'queue-row-metrics'},r.unavailable?e('strong',{},'Not estimated'):r.skillGains.length?skillGainList(r.skillGains,'queue-row-skill-gains'):e('strong',{},'0 XP'),e('div',{class:'queue-row-time'},e('span',{},r.unavailable?'—':queueDuration(r.seconds)),e('span',{},r.unavailable?'':fmt(r.actions)+(a.mob?' kills':' actions'))))),
           ...(r.unavailable?[e('p',{class:'queue-warning'},r.unavailable)]:[]),...(warnings.length?[e('details',{class:'queue-row-notes'},e('summary',{},warnings.length+' planning note'+(warnings.length===1?'':'s')),e('ul',{},...warnings.map(w=>e('li',{},w))))]:[]),controls);
       }));
-      summary.replaceChildren(e('h3',{},result.partial?'Known plan totals':'Estimated plan totals'),e('dl',{class:'queue-total-metrics'},e('div',{},e('dt',{},'XP gained'),e('dd',{},fmt(result.totalXp))),e('div',{},e('dt',{},'Active time'),e('dd',{},queueDuration(result.seconds)))),
+      summary.replaceChildren(e('h3',{},result.partial?'Known plan totals':'Estimated plan totals'),e('dl',{class:'queue-total-metrics'},e('div',{},e('dt',{},'Total XP (all skills)'),e('dd',{},fmt(result.totalXp))),e('div',{},e('dt',{},'Active time'),e('dd',{},queueDuration(result.seconds)))),
+        ...(result.skillGains.length?[e('h4',{},'XP and projected levels by skill'),skillGainList(result.skillGains,'queue-skill-totals')]:[]),
         e('p',{class:'queue-help'},'Base rates. Movement between activities, resource queues, Double Ups, potions and active abilities are excluded. Explicit boat-trip steps include their base action time. Earlier steps update projected XP and inventory for later steps.'),
         ...result.warnings.map(w=>e('p',{class:'queue-warning'},w)),materialList('Additional supplies needed',result.starting,'After your entered inventory and materials produced by earlier steps. Missing supplies are assumed available when that step needs them.'),
         materialList('Projected items left',result.stock,'Guaranteed products only. Random loot and rare catches are excluded.'),

@@ -9,6 +9,29 @@ const baseline=structuredClone(p),chain=estimateQueue(p,c);
 assert.equal(chain.totalXp,540);assert.equal(chain.seconds,860);assert.deepEqual(chain.starting,{});
 assert.equal(chain.stock.bronzeDagger,10);assert.equal(chain.stock.bronzeBar,0);assert.equal(chain.consumed.copperOre,10);
 assert.equal(chain.xp.mining,300);assert.equal(chain.xp.smithing,240);assert.deepEqual(p,baseline,'Estimation must not mutate saved plans');
+// Superheat awards two skills. Keep both XP pools and their projected levels
+// separate while preserving the total and carrying both pools into later steps.
+for(const [metal,goodMagicXp,smithingXp,goodMagicLevel,smithingLevel]of [
+  ['steel',51840,11520,39,21],['mithril',57600,20160,39,23],['adamantite',138240,55296,41,27]
+]){
+  const plan=newPlan(c);plan.xp.goodMagic=queueXpThreshold(38);plan.xp.smithing=queueXpThreshold(20);
+  plan.steps=[step('goodMagic/superheat-'+metal,576)];
+  const saved=structuredClone(plan),result=estimateQueue(plan,c),row=result.rows[0];
+  assert.deepEqual(row.skillGains,[
+    {skill:'goodMagic',xp:goodMagicXp,startXp:304080,endXp:304080+goodMagicXp,startLevel:38,endLevel:goodMagicLevel},
+    {skill:'smithing',xp:smithingXp,startXp:44700,endXp:44700+smithingXp,startLevel:20,endLevel:smithingLevel}
+  ],metal+' must name each XP pool and project its own level');
+  assert.equal(row.xp,goodMagicXp+smithingXp);assert.equal(result.totalXp,row.xp);
+  assert.deepEqual(result.skillGains,[row.skillGains[1],row.skillGains[0]]);assert.deepEqual(plan,saved);
+}
+p=newPlan(c);p.xp.goodMagic=queueXpThreshold(38);p.xp.smithing=queueXpThreshold(20);
+p.steps=[step('goodMagic/superheat-steel',576),step('smithing/smelt-steel',22,'level')];
+const sequential=estimateQueue(p,c),smithingStep=sequential.rows[1];
+assert.equal(smithingStep.startLevel,21);assert.equal(smithingStep.endLevel,22);
+assert.equal(smithingStep.actions,Math.ceil((queueXpThreshold(22)-44700-11520)/20));
+assert.equal(sequential.skillGains.find(g=>g.skill==='smithing').xp,11520+smithingStep.xp);
+p.steps=[step('goodMagic/superheat-steel',38,'level')];
+assert.deepEqual(estimateQueue(p,c).rows[0].skillGains,[],'An already-met goal must not invent skill gains');
 p=newPlan(c);p.steps=[step('smithing/smelt-bronze')];p.inventory={copperOre:5};
 let r=estimateQueue(p,c);assert.equal(r.starting.copperOre,5);assert.equal(r.starting.tinOre,10);assert.equal(r.stock.bronzeBar,10);
 p=newPlan(c);p.steps=[step('mining/mine-copper',2,'level'),step('mining/mine-tin',2,'level')];
@@ -53,6 +76,7 @@ p=newPlan(c);p.steps=[step('smithing/forge-bronze-dagger',10),step('goodMagic/ca
 p=newPlan(c);p.steps=[step('goodMagic/cast-low-level-alchemy',1,'actions',{alchemyItemId:'fireRune'})];r=estimateQueue(p,c);assert.equal(r.consumed.fireRune,3);assert.deepEqual(c,alchemyBaseline,'Alchemy must not mutate catalog recipes when the selected item is also a required rune');
 for(const alchemyItemId of [undefined,'coins','petAmber','not-an-item','__proto__'])assert.throws(()=>cleanPlan({...p,steps:[step('goodMagic/cast-low-level-alchemy',1,'actions',{alchemyItemId})]},c),/Choose a valid item/);
 p=newPlan(c);p.steps=[step('goodMagic/dark-ritual',10)];r=estimateQueue(p,c);assert.equal(r.totalXp,10000);assert.equal(r.xp.evilMagic,10000);assert.equal(r.xp.goodMagic,0);assert.equal(r.seconds,200);assert.equal(r.consumed.deathRune,10);assert(!r.stock.bloodShard);assert(r.rows[0].notes.some(n=>/Death.*Bargain/.test(n)));
+assert.deepEqual(r.rows[0].skillGains.map(g=>g.skill),['evilMagic'],'Cross-skill-only XP must not appear under the activity picker skill');
 assert.throws(()=>cleanPlan({...p,steps:[step('goodMagic/dark-ritual',2,'level')]},c),/does not award/);
 p.steps=[step('goodMagic/enchant-dragonstone-amulet',1)];r=estimateQueue(p,c);assert.equal(r.totalXp,293652);assert.equal(r.consumed.dragonstoneAmulet,1);assert.equal(r.stock.amuletOfProgress,1);assert(r.rows[0].notes.some(n=>/Single action/.test(n)));
 for(const [id,xp]of [['crafting/craft-dragonstone-amulet',1006113],['crafting/craft-emberstone',450000],['crafting/craft-heartwood-haft',900000],['firemaking/kindle-everflame-core',900000],['smithing/forge-brimstone-axe-head',900000]]){
@@ -69,7 +93,7 @@ p.steps=[step('piety/chest-al-di',2)];r=estimateQueue(p,c);assert.equal(r.stock.
 p.steps=[step('fishing/sail-to-progryn',1),step('fishing/sail-to-tutabay-atoll',1)];r=estimateQueue(p,c);assert.equal(r.totalXp,0);assert.equal(r.seconds,36);assert.equal(r.consumed.ticketToProgryn,1);assert(r.rows[0].notes.some(n=>/Travel to Fencewell Bridge/.test(n)));assert.deepEqual(decodePlan(encodePlan(cleanPlan(p,c)),c),cleanPlan(p,c));
 assert.throws(()=>cleanPlan({...p,steps:[step('fishing/sail-to-progryn',10)]},c),/Travel steps/);assert.throws(()=>cleanPlan({...p,steps:[step('fishing/sail-to-progryn',0,'indefinite')]},c),/Travel steps/);
 p.steps=[step('piety/exchange-audience-favor-for-pet-map-otter',1)];r=estimateQueue(p,c);assert.equal(r.consumed.audienceFavor,15);assert.equal(r.stock.petMapOtter,1);assert.equal(r.totalXp,0);assert(r.rows[0].notes.some(n=>/membership/.test(n)));
-console.log('Passed: full per-skill coverage, five advanced XP recipes, zero-XP material chains, random reward exclusions, explicit travel steps, membership exchanges and share validation.');
+console.log('Passed: per-skill Superheat XP and projected levels, sequential cross-skill gains, full per-skill coverage, five advanced XP recipes, zero-XP material chains, random reward exclusions, explicit travel steps, membership exchanges and share validation.');
 const source=await fs.readFile(new URL('../docs/queue-planner.js',import.meta.url),'utf8');
 assert(!/input:game|new WebSocket|socket\.emit|\/server\/ws|dispatchEvent/.test(source),'The planner must not control the game');
 console.log('Passed: material chains and inventory shortfalls, sequential level goals, item targets, zero-work goals, combat estimates, unmodeled/indefinite steps, immutable inputs, Unicode sharing, invalid imports, 20-step limit and no game-control code.');
