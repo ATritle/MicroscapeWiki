@@ -12,7 +12,7 @@ export function summarizeCommunities(communities, boards, skillId) {
     const totalLevel = players.reduce((sum, player) => sum + player.level, 0);
     if (players.length) rows.push({...names.get(board.communityId), totalLevel, players:players.length,
       averageLevel:totalLevel / players.length, atLimit:players.length >= maxPlayers});
-    else if(names.get(board.communityId).displayWhenUnranked)rows.push({...names.get(board.communityId),totalLevel:0,players:0,averageLevel:null,rank:null,atLimit:false});
+    else if(names.get(board.communityId).displayWhenUnranked)rows.push({...names.get(board.communityId),totalLevel:null,players:null,averageLevel:null,rank:null,atLimit:false});
     for (const player of players) {
       if (!homes.has(player.id)) homes.set(player.id, []);
       homes.get(player.id).push(board.communityId);

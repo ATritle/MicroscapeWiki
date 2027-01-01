@@ -403,8 +403,14 @@ the game's total-skill-level ranking, not a locally calculated XP ordering.
 
 Community lists cache for five minutes in a namespace separate from the former
 unfiltered directory; boards and ranks cache for one minute. Communities without
-ranking entries are excluded using the game's own high-score directory. Old
-links to excluded communities fall back to the global board. Manual Refresh
+ranking entries are excluded using the game's own high-score directory, except
+owner-requested entries in `api-gateway/requested-communities.js`. These verified
+identities remain selectable and appear in community comparisons even when the
+game returns no public board. Their missing player counts, levels and comparison
+ranks remain unavailable; empty boards do not establish zero membership. The
+current requested entries are Placid4U and LordGloom. Entries are merged by ID to
+avoid duplicates if the official directory later includes them. Old links to
+other excluded communities fall back to the global board. Manual Refresh
 also reloads the ranked-community choices.
 Filters and player context use separate cache keys. Queries are allowlisted,
 public fields are normalized, and failures are not cached as empty data. No
@@ -465,7 +471,8 @@ after the ranked-community lists finish. `api-gateway/player-home.js` checks up 
 24 public allegiance candidates, accepting a home only when the game's targeted
 `user-ranks` returns a positive overall rank. An allegiance alone is not proof.
 Small homes link to Twitch because their public boards can be empty; they are not
-added to the ranked-community selector or the community totals. Unconfirmed homes
+added to the ranked-community selector or community comparisons unless explicitly
+included in the requested-community list described above. Unconfirmed homes
 say “Not returned.” The browser requests at most two players at once, reuses
 five-minute results and cancels pending work on navigation. Only confirmed home
 fields are returned, never the raw profile or candidate list. The leaderboard

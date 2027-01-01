@@ -3,7 +3,9 @@ import gateway from "../api-gateway/_worker.js";
 import {fetchRankings} from "../api-gateway/leaderboards.js";
 import {requestedCommunities} from '../api-gateway/requested-communities.js';
 const oldFetch=globalThis.fetch,oldCaches=globalThis.caches,cache=new Map(),pending=[],calls=[];
-let fail=false,malformed=false,expanded=false;
+let fail=false,malformed=false,expanded=false,requestedListed=false;
+const lord=requestedCommunities.find(c=>c.id==='44648359');
+assert.equal(lord?.name,'LordGloom');assert.equal(lord?.channel,'lordgloom');assert.equal(lord?.displayWhenUnranked,true);
 globalThis.caches={default:{match:async r=>cache.get(r.url)?.clone(),put:async(r,v)=>cache.set(r.url,v.clone())}};
 globalThis.fetch=async (input,options)=>{
   const url=new URL(input);calls.push(url);
@@ -11,7 +13,7 @@ globalThis.fetch=async (input,options)=>{
   if(fail)return Response.json({error:"private detail"},{status:503});
   const q=JSON.parse(url.searchParams.get("input")||"null");
   assert(!url.pathname.endsWith("/communities"),"The unfiltered community directory must not supply leaderboard choices");
-  if(url.pathname.endsWith("/communities-with-highscores"))return Response.json({result:{data:[{twitchId:"200",displayName:"Community",streamUrl:"https://www.twitch.tv/community",privateField:"omit"}]}});
+  if(url.pathname.endsWith("/communities-with-highscores"))return Response.json({result:{data:[{twitchId:"200",displayName:"Community",streamUrl:"https://www.twitch.tv/community",privateField:"omit"},...(requestedListed?[{twitchId:lord.id,displayName:lord.name,streamUrl:'https://www.twitch.tv/'+lord.channel}]:[])]}});
   if(url.pathname.endsWith("/user-ranks")){assert.equal(q.communityId,"all");return Response.json({result:{data:q.userId==="999"?{}:{all:302,attack:9,privateField:"omit"}}});}
   assert(url.pathname.endsWith("/leaderboard"));assert(q.userId);assert(q.communityId);assert(q.skillId);
   if(expanded)return Response.json({result:{data:{ranking:Array.from({length:500},(_,i)=>({twitchId:String(i+1),displayName:"Player "+(i+1),rank:i+1,level:i===499?1:500-i}))}}});
@@ -20,8 +22,13 @@ globalThis.fetch=async (input,options)=>{
 const request=q=>new Request("https://microscape-wiki-api.pages.dev/"+q,{headers:{Origin:"https://microscapewiki.com"}}),context={waitUntil:p=>pending.push(p)};
 try {
   cache.set("https://microscape-wiki-api.pages.dev/.cache/rankings-v1/communities.json",Response.json({checkedAt:1,communities:[{id:"999",name:"Unranked old directory entry"}]}));
+  cache.set("https://microscape-wiki-api.pages.dev/.cache/ranked-communities-v3/communities.json",Response.json({checkedAt:1,communities:[requestedCommunities[0]]}));
   const community=await gateway.fetch(request("communities.json"),{},context),directory=await community.json();
-  assert.equal(community.status,200);assert.equal(community.headers.get("Cache-Control"),"public, max-age=300");assert.equal(community.headers.get("Access-Control-Allow-Origin"),"https://microscapewiki.com");assert.deepEqual(directory.communities,[{id:"200",name:"Community",channel:"community"},...requestedCommunities]);
+  assert.equal(community.status,200);assert.equal(community.headers.get("Cache-Control"),"public, max-age=300");assert.equal(community.headers.get("Access-Control-Allow-Origin"),"https://microscapewiki.com");assert.deepEqual(directory.communities,[{id:"200",name:"Community",channel:"community"},...requestedCommunities].sort((a,b)=>a.name.localeCompare(b.name)));
+  requestedListed=true;
+  const merged=await fetchRankings(new URL('https://example.com/communities.json'));
+  assert.equal(merged.communities.filter(c=>c.id===lord.id).length,1,'A requested community must not duplicate when the game lists it later');
+  assert.equal(merged.communities.find(c=>c.id===lord.id).displayWhenUnranked,true);requestedListed=false;
   const board=await gateway.fetch(request("leaderboard.json?community=200&skill=attack&player=500"),{},context),data=await board.json();
   assert.equal(board.headers.get("Cache-Control"),"public, max-age=60");assert.deepEqual(data.ranking.map(r=>r.rank),[1,2,302],"Preserve exact ranks and gaps rather than numbering rows");assert.equal(data.communityId,"200");assert.equal(data.skillId,"attack");assert.equal(data.playerId,"500");assert(!JSON.stringify(data).includes("omit"));
   await Promise.all(pending);const beforeCache=calls.length;

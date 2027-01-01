@@ -63,7 +63,7 @@ export async function fetchRankings(url) {
   return {checkedAt,source:"Microscape",communityId:q.community,skillId:q.skill,playerId:q.player,ranking};
 }
 export async function rankingsResponse(url,context) {
-  const q=parameters(url),key=new URL("/.cache/"+(q.kind==="communities.json"?"ranked-communities-v3/":"rankings-v1/")+q.kind,url.origin);
+  const q=parameters(url),key=new URL("/.cache/"+(q.kind==="communities.json"?"ranked-communities-v4/":"rankings-v1/")+q.kind,url.origin);
   if(q.kind!=="communities.json") { key.searchParams.set("community",q.community);key.searchParams.set("player",q.player);if(q.kind==="leaderboard.json")key.searchParams.set("skill",q.skill); }
   const cache=globalThis.caches?.default,cached=await cache?.match(new Request(key));if(cached)return cached;
   const data=await fetchRankings(url),response=Response.json(data,{headers:{"Cache-Control":"public, max-age="+(["communities.json","player-home-community.json"].includes(q.kind)?300:60),"X-Content-Type-Options":"nosniff"}});

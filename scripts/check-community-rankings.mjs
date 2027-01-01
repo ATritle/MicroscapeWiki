@@ -20,7 +20,7 @@ assert(summary.complete);assert(!summarizeCommunities(communities,boards.slice(0
 const requested={id:'134594618',name:'Placid4U',displayWhenUnranked:true};
 const emptyRequested=summarizeCommunities([...communities,requested],[...boards,board(requested.id,[])],'all');
 assert.equal(emptyRequested.rows.at(-1).name,'Placid4U');
-assert.equal(emptyRequested.rows.at(-1).rank,null);assert.equal(emptyRequested.rows.at(-1).averageLevel,null);assert.equal(emptyRequested.rows.at(-1).players,0);
+assert.equal(emptyRequested.rows.at(-1).rank,null);assert.equal(emptyRequested.rows.at(-1).averageLevel,null);assert.equal(emptyRequested.rows.at(-1).players,null);assert.equal(emptyRequested.rows.at(-1).totalLevel,null,'An empty public board must not fabricate zero membership or combined levels');
 assert.deepEqual(emptyRequested.rows.slice(0,3).map(r=>r.rank),[1,2,3],'An unranked requested community must not change existing ranks.');
 assert.equal(summarizeCommunities([{id:'999',name:'Other empty community'}],[board('999',[])],'all').rows.length,0,'Other empty communities remain hidden.');
 assert.throws(()=>summarizeCommunities(communities,[boards[0],boards[0]],"all"),/unreadable/);
@@ -43,8 +43,9 @@ const old={window:globalThis.window,document:globalThis.document,fetch:globalThi
 const {window,document}=parseHTML("<html><body><main></main></body></html>");
 window.location=new URL("https://microscapewiki.com/leaderboards/");window.history={replaceState(_state,_title,url){window.location=new URL(url,window.location);}};
 globalThis.window=window;globalThis.document=document;globalThis.setInterval=()=>0;globalThis.clearInterval=()=>{};
-let uiReads=0;
-globalThis.fetch=async(input)=>{uiReads++;const u=new URL(input);if(u.pathname.endsWith("communities.json"))return Response.json({checkedAt:100,communities});if(u.pathname.endsWith("player-home-community.json")){const id=u.searchParams.get("id");return Response.json({checkedAt:100,playerId:id,status:id==="99"?"verified":"not-returned",community:id==="99"?{id:"799",name:"Small Home",channel:"small_home",overallRank:1}:null});}const id=u.searchParams.get("community"),data=id==="all"?board("all",[player("10",1,50),player("99",2,45),player("98",3,44)]):boards.find(b=>b.communityId===id);return Response.json({...data,skillId:u.searchParams.get("skill")||"all"});};
+let uiReads=0,includeLord=false;
+const lord={id:'44648359',name:'LordGloom',channel:'lordgloom',displayWhenUnranked:true};
+globalThis.fetch=async(input)=>{uiReads++;const u=new URL(input);if(u.pathname.endsWith("communities.json"))return Response.json({checkedAt:100,communities:includeLord?[...communities,lord]:communities});if(u.pathname.endsWith("player-home-community.json")){const id=u.searchParams.get("id");return Response.json({checkedAt:100,playerId:id,status:id==="99"?"verified":"not-returned",community:id==="99"?{id:"799",name:"Small Home",channel:"small_home",overallRank:1}:null});}const id=u.searchParams.get("community"),data=id===lord.id?board(lord.id,[]):id==="all"?board("all",[player("10",1,50),player("99",2,45),player("98",3,44)]):boards.find(b=>b.communityId===id);return Response.json({...data,skillId:u.searchParams.get("skill")||"all"});};
 const e=(tag,attrs={},...children)=>{const node=document.createElement(tag);for(const [key,value]of Object.entries(attrs))node.setAttribute(key,value);node.append(...children);return node;};
 const main=document.querySelector("main");let dispose;
 try {
@@ -82,5 +83,15 @@ try {
  const refreshButton=[...document.querySelectorAll('button')].find(b=>b.textContent==='Refresh rankings');refreshButton.click();await new Promise(resolve=>setTimeout(resolve,40));assert.deepEqual(names(),["Alpha","Gamma","Beta"],"Refresh preserves sort direction");
  dispose();main.replaceChildren();dispose=renderLeaderboards({main,element:e,crumbs:()=>e('nav'),footer:()=>e('footer'),initialParams:'view=communities&sort=players&order=asc'});await new Promise(resolve=>setTimeout(resolve,40));assert.deepEqual(names(),["Beta","Gamma","Alpha"],"Shared URLs restore sorting");
  dispose();main.replaceChildren();dispose=renderLeaderboards({main,element:e,crumbs:()=>e('nav'),footer:()=>e('footer'),initialParams:'view=communities&sort=invalid&order=invalid'});await new Promise(resolve=>setTimeout(resolve,40));assert.deepEqual(names(),["Beta","Gamma","Alpha"],"Invalid sorts use the default average descending");
+ includeLord=true;dispose();main.replaceChildren();dispose=renderLeaderboards({main,element:e,crumbs:()=>e('nav'),footer:()=>e('footer'),initialParams:'view=communities'});await new Promise(resolve=>setTimeout(resolve,40));
+ assert(document.querySelector('[aria-label="Twitch community"] option[value="44648359"]'),'LordGloom must remain selectable without a public board');
+ assert.deepEqual(names(),['Beta','Gamma','Alpha','LordGloom · Public rankings not returned']);
+ const lordRow=[...document.querySelectorAll('[aria-label="Community rankings"] tbody tr')].find(row=>row.querySelector('a').textContent==='LordGloom');
+ assert.deepEqual([...lordRow.querySelectorAll('td')].map(cell=>cell.textContent),['—','LordGloom · Public rankings not returned','—','Not returned','—']);
+ for(const key of ['players','total','rank','average']){sort(key).click();assert.equal(names().at(-1),'LordGloom · Public rankings not returned');sort(key).click();assert.equal(names().at(-1),'LordGloom · Public rankings not returned','Unavailable numbers stay last in both sort directions');}
+ dispose();main.replaceChildren();window.location=new URL('https://microscapewiki.com/leaderboards/?community=44648359');dispose=renderLeaderboards({main,element:e,crumbs:()=>e('nav'),footer:()=>e('footer'),initialParams:'community=44648359'});await new Promise(resolve=>setTimeout(resolve,40));
+ assert(document.querySelector('.leaderboard-results').textContent.includes('LordGloom'));
+ assert.match(document.querySelector('.leaderboard-results').textContent,/does not establish that the community has no players/);
+ assert.equal(new URL(window.location.href).searchParams.get('community'),'44648359','Requested community links must not fall back to the global board');
 } finally {dispose?.();Object.assign(globalThis,old);}
 console.log("Passed: community totals, ties, averages, top-100 limits, selected-row exclusion, ambiguous homes, partial failures, bounded requests, cache expiry, manual refresh, cancellation, linked home-community column, view switching and ranked search.");
